@@ -7,7 +7,7 @@
 <meta name="description" content="Creative strategy, hooks and ad scripts built from customer research. Case studies, video ad demos and teardowns by Jolly Daniel Tenorio.">
 <meta property="og:title" content="Jolly Daniel Tenorio · Creative Strategist">
 <meta property="og:description" content="Creative strategy, hooks and ad scripts built from customer research.">
-<meta property="og:image" content="https://daniel-rgb-star.github.io/Jolly-s-Portfolio/photo.jpg">
+<meta property="og:image" content="https://daniel-rgb-star.github.io/Jolly-s-Portfolio/photo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
@@ -34,7 +34,7 @@
     color-scheme:dark;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:clip}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .45s ease,color .35s ease;overflow-x:clip}
   h1,h2,h3,h4{font-family:var(--f-head);letter-spacing:-.01em;margin:0;text-wrap:balance}
   p{margin:0;color:var(--ink-dim)}
@@ -53,7 +53,8 @@
   header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--paper) 86%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
-  .brand .glyph{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:var(--accent);color:var(--on-accent)}
+  .brand .glyph{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--accent);color:var(--on-accent);overflow:hidden;box-shadow:0 0 0 2px var(--accent)}
+  .brand .glyph img{width:100%;height:100%;object-fit:cover;display:block}
   .navlinks{display:flex;gap:22px;align-items:center}
   .navlinks a{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink-dim);transition:color .2s}
   .navlinks a:hover,.navlinks a.active{color:var(--ink)}
@@ -88,15 +89,23 @@
   .numbers span{font-size:13.5px;color:var(--ink-dim)}
   .honest{font-size:13px;color:var(--ink-faint);margin-top:12px}
 
-  /* hooks marquee */
-  .marquee{margin-top:56px;border-block:1px solid var(--line);overflow:hidden;padding-block:16px;background:var(--card)}
-  .marquee .track{display:flex;gap:44px;width:max-content;animation:slide 60s linear infinite}
-  .marquee:hover .track{animation-play-state:paused}
-  .marquee span{font-family:var(--f-head);font-weight:600;font-size:18px;white-space:nowrap;color:var(--ink)}
-  .marquee span::before{content:"“";color:var(--accent);margin-right:2px}
-  .marquee span::after{content:"”";color:var(--accent)}
-  .marquee em{font-style:normal;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--accent);align-self:center;white-space:nowrap}
-  @keyframes slide{to{transform:translateX(-50%)}}
+  /* case study chooser */
+  dialog.chooser{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:0;width:min(520px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  dialog.chooser::backdrop{background:rgba(5,7,10,.7);backdrop-filter:blur(4px)}
+  .chooser .ch-head{padding:24px 24px 8px;display:flex;justify-content:space-between;align-items:start;gap:12px}
+  .chooser h3{font-size:22px;margin-top:6px}
+  .chooser .x{background:transparent;border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0}
+  .chooser .opts{padding:16px 24px 24px;display:grid;gap:12px}
+  .opt{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--paper);transition:border-color .2s,transform .2s}
+  .opt:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .opt.main{border-color:var(--accent)}
+  .opt .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+  .opt.main .ic{background:var(--accent);color:var(--on-accent)}
+  .opt b{display:block;font-size:15.5px}
+  .opt small{display:block;font-size:13px;color:var(--ink-dim)}
+  .opt .arr{color:var(--accent);font-weight:700}
+  .ch-sep{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-top:6px}
+  button.more{background:none;border:0;padding:0;cursor:pointer;font-family:var(--f-body)}
 
   /* sections */
   section{padding-block:88px 0}
@@ -183,6 +192,10 @@
   .books{display:grid;gap:16px}
   .book{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
   .book img{width:72px;height:104px;object-fit:cover;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .cover-cash{width:72px;height:104px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25);background:linear-gradient(160deg,#F4C430,#E0A800);color:#141414;padding:7px 6px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .cover-cash small{font-family:var(--f-mono);font-size:5.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+  .cover-cash b{font-family:var(--f-name);font-weight:400;font-size:15px;line-height:.95;letter-spacing:.02em}
+  .cover-cash i{position:absolute;right:4px;bottom:-6px;font-style:normal;font-family:var(--f-name);font-size:40px;color:#1414141f}
   .book h4{font-size:16px}
   .book p{font-size:13.5px}
   .people{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -207,7 +220,7 @@
   .contact h2{font-family:var(--f-name);font-weight:400;text-transform:uppercase;font-size:clamp(44px,7vw,88px);line-height:.95;position:relative}
   .contact h2 span{color:var(--accent)}
   .contact > p{max-width:520px;margin:18px 0 30px;font-size:16.5px;position:relative}
-  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+  .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;position:relative}
   .c-card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--paper);display:grid;gap:10px;align-content:start;min-width:0}
   .c-card .val{font-weight:600;font-size:15.5px;word-break:break-word;color:var(--ink)}
   .c-card .acts{display:flex;gap:8px;flex-wrap:wrap}
@@ -261,11 +274,11 @@
 
 <header>
   <div class="wrap nav">
-    <a href="#top" class="brand"><span class="glyph">JT</span> Jolly Tenorio</a>
+    <a href="#top" class="brand"><span class="glyph"><img src="photo.webp" alt="" onerror="this.replaceWith('JT')"></span> Jolly Tenorio</a>
     <nav class="navlinks" aria-label="Sections">
       <a href="#featured">Hoops AI</a>
-      <a href="#videos">Video ads</a>
       <a href="#work">Work</a>
+      <a href="#videos">Video ads</a>
       <a href="#process">Process</a>
       <a href="#about">About</a>
       <a href="#contact" class="btn primary small">Contact</a>
@@ -289,7 +302,7 @@
       <div class="portrait">
         <div class="ring"></div>
         <div class="photo">
-          <img src="photo.jpg" alt="Jolly Daniel Tenorio" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'initials',textContent:'JT'}))">
+          <img src="photo.webp" alt="Jolly Daniel Tenorio" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'initials',textContent:'JT'}))">
         </div>
         <div class="status"><i></i>Open to work · Remote</div>
       </div>
@@ -302,29 +315,6 @@
       <div><b data-count="2">2</b><span>AI video ad demos</span></div>
     </div>
     <p class="honest">Everything here is spec work and independent research, built the way I would run a live account.</p>
-  </div>
-
-  <div class="marquee" aria-label="Hooks I've written">
-    <div class="track">
-      <em>HOOKS I'VE WRITTEN</em>
-      <span>As a D1 basketball player, I'm done gatekeeping this.</span>
-      <span>Where did that guy go? The one who never ran out of energy?</span>
-      <span>I survived labor, but my skin didn't.</span>
-      <span>You have one summer to go from getting cut to making JV.</span>
-      <span>I almost didn't buy this. Here's why.</span>
-      <span>I keep saying tomorrow, but tomorrow looks the same.</span>
-      <span>Glowing in the morning, completely dull by the afternoon.</span>
-      <span>My 30 day jumper transformation. Zero trainer needed.</span>
-      <em>HOOKS I'VE WRITTEN</em>
-      <span>As a D1 basketball player, I'm done gatekeeping this.</span>
-      <span>Where did that guy go? The one who never ran out of energy?</span>
-      <span>I survived labor, but my skin didn't.</span>
-      <span>You have one summer to go from getting cut to making JV.</span>
-      <span>I almost didn't buy this. Here's why.</span>
-      <span>I keep saying tomorrow, but tomorrow looks the same.</span>
-      <span>Glowing in the morning, completely dull by the afternoon.</span>
-      <span>My 30 day jumper transformation. Zero trainer needed.</span>
-    </div>
   </div>
 
   <div class="wrap">
@@ -381,9 +371,48 @@
         </div>
         <div class="feature-foot">
           <span class="muted-label">Full scripts · shot lists · editing notes · references</span>
-          <a href="./hoops-ai.html" class="btn primary">Read the full case study →</a>
+          <button type="button" class="btn primary" data-case="hoops">Read the full case study →</button>
         </div>
       </article>
+    </section>
+
+    <!-- OTHER WORK -->
+    <section id="work">
+      <div class="sec-head reveal">
+        <span class="label">More work</span>
+        <h2>Case studies and teardowns</h2>
+        <p>Full process every time: customer research, angle, hooks, scripts.</p>
+      </div>
+      <div class="work-grid">
+        <article class="case reveal">
+          <div class="case-top"><span class="avatar">PC</span><div><h3>The Purest Co.</h3><small>DTC supplements · Collagen Glow Berries</small></div></div>
+          <p>Two top of funnel, problem aware concepts: postpartum breakouts, and dull, tired looking skin. Full hooks, scripts and visual direction.</p>
+          <p class="insight">Topical skincare fixed the surface. It didn't bring back the glow other people used to notice. Name that gap before the product shows up.</p>
+          <div class="links"><button type="button" class="more" data-case="purest">Read the full case study →</button></div>
+        </article>
+        <article class="case reveal">
+          <div class="case-top"><span class="avatar">MM</span><div><h3>MarsMen</h3><small>DTC men's health · Song ad concept</small></div></div>
+          <p>A song ad for Ben, 35: an office dad who lost his drive and keeps landing in the same place. Hooks, lyrics, a month by month arc, CTA and editor notes.</p>
+          <p class="insight">"Where did that guy go?" lands harder than "boost your testosterone." Name the private loop first.</p>
+          <div class="links"><button type="button" class="more" data-case="marsmen">Read the full case study →</button></div>
+        </article>
+      </div>
+      <div class="teardowns">
+        <article class="teardown reveal">
+          <span class="label">SaaS · Project management</span>
+          <h4>Monday.com teardown</h4>
+          <p>Messaging patterns, offer structure, and the gap between category claims and customer language.</p>
+          <div class="stat">Heavy on features. Light on the real cost of messy work.</div>
+          <a class="more" href="./monday-com.html">Read the report →</a>
+        </article>
+        <article class="teardown reveal">
+          <span class="label">DTC · Supplements</span>
+          <h4>AgeMate teardown</h4>
+          <p>Offer structure, messaging patterns, and how longevity brands talk about aging.</p>
+          <div class="stat">Strong on science. Room for more emotional language.</div>
+          <a class="more" href="./agemate.html">Read the report →</a>
+        </article>
+      </div>
     </section>
 
     <!-- VIDEO ADS -->
@@ -402,7 +431,7 @@
             <div class="row"><span class="muted-label">Why I wrote it</span><p>Buyers in this space have already tried topical fixes and distrust miracle claims. Opening with doubt matches what they already feel.</p></div>
             <div class="row"><span class="muted-label">Hypothesis</span><p>A creator who almost didn't buy will hold skeptical viewers longer than a creator who opens with praise.</p></div>
           </div>
-          <div class="actions"><a class="more" href="./purest-co.html">Read the case study →</a></div>
+          <div class="actions"><button type="button" class="more" data-case="purest">Read the full case study →</button></div>
         </article>
         <article class="vid reveal">
           <div class="media"><video controls preload="none" playsinline poster="poster-marsmen.jpg"><source src="drive-back-demo.mp4" type="video/mp4">Your browser can't play this video.</video></div>
@@ -412,46 +441,7 @@
             <div class="row"><span class="muted-label">Why I wrote it</span><p>The real tension is the loop: try to change, fail, feel emptier. A song ad lets that loop play out without sounding like a lecture.</p></div>
             <div class="row"><span class="muted-label">Hypothesis</span><p>"Where did that guy go?" will land harder than any lab claim, because the viewer recognizes himself first.</p></div>
           </div>
-          <div class="actions"><a class="more" href="./marsmen.html">Read the case study →</a></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- OTHER WORK -->
-    <section id="work">
-      <div class="sec-head reveal">
-        <span class="label">More work</span>
-        <h2>Case studies and teardowns</h2>
-        <p>Full process every time: customer research, angle, hooks, scripts.</p>
-      </div>
-      <div class="work-grid">
-        <article class="case reveal">
-          <div class="case-top"><span class="avatar">PC</span><div><h3>The Purest Co.</h3><small>DTC supplements · Collagen Glow Berries</small></div></div>
-          <p>Two top of funnel, problem aware concepts: postpartum breakouts, and dull, tired looking skin. Full hooks, scripts and visual direction.</p>
-          <p class="insight">Topical skincare fixed the surface. It didn't bring back the glow other people used to notice. Name that gap before the product shows up.</p>
-          <div class="links"><a href="./purest-co.html">Case study →</a><a href="./purest-co-insight-report.html">Insight report →</a></div>
-        </article>
-        <article class="case reveal">
-          <div class="case-top"><span class="avatar">MM</span><div><h3>MarsMen</h3><small>DTC men's health · Song ad concept</small></div></div>
-          <p>A song ad for Ben, 35: an office dad who lost his drive and keeps landing in the same place. Hooks, lyrics, a month by month arc, CTA and editor notes.</p>
-          <p class="insight">"Where did that guy go?" lands harder than "boost your testosterone." Name the private loop first.</p>
-          <div class="links"><a href="./marsmen.html">Case study →</a><a href="./marsmen-insight-report.html">Insight report →</a><a href="./marsmen-teardown.html">Teardown →</a></div>
-        </article>
-      </div>
-      <div class="teardowns">
-        <article class="teardown reveal">
-          <span class="label">SaaS · Project management</span>
-          <h4>Monday.com teardown</h4>
-          <p>Messaging patterns, offer structure, and the gap between category claims and customer language.</p>
-          <div class="stat">Heavy on features. Light on the real cost of messy work.</div>
-          <a class="more" href="./monday-com.html">Read the report →</a>
-        </article>
-        <article class="teardown reveal">
-          <span class="label">DTC · Supplements</span>
-          <h4>AgeMate teardown</h4>
-          <p>Offer structure, messaging patterns, and how longevity brands talk about aging.</p>
-          <div class="stat">Strong on science. Room for more emotional language.</div>
-          <a class="more" href="./agemate.html">Read the report →</a>
+          <div class="actions"><button type="button" class="more" data-case="marsmen">Read the full case study →</button></div>
         </article>
       </div>
     </section>
@@ -494,6 +484,7 @@
       <div class="shaped">
         <div class="books">
           <div class="book reveal"><img src="book-breakthrough-advertising.jpg" alt="Breakthrough Advertising cover"><div><h4>Breakthrough Advertising</h4><p>Eugene M. Schwartz. A copywriting classic on mass desire and market awareness.</p></div></div>
+          <div class="book reveal"><div class="cover-cash" role="img" aria-label="Cashvertising cover"><small>Drew Eric Whitman</small><b>CASH<br>VERTI<br>SING</b><i>$</i></div><div><h4>Cashvertising</h4><p>Drew Eric Whitman. The psychology behind why people buy, and how to write ads that tap into it.</p></div></div>
           <div class="book reveal"><img src="book-think-and-grow-rich.jpg" alt="Think and Grow Rich cover"><div><h4>Think and Grow Rich</h4><p>Napoleon Hill. A classic on mindset, definite goals and persistence.</p></div></div>
         </div>
         <div>
@@ -535,7 +526,8 @@
       <div class="contact-grid">
         <div class="c-card"><span class="muted-label">Email</span><span class="val">tjollydaniel@gmail.com</span><div class="acts"><button class="btn small primary" type="button" data-copy="tjollydaniel@gmail.com">Copy</button><a class="btn small" href="mailto:tjollydaniel@gmail.com">Email me</a></div></div>
         <div class="c-card"><span class="muted-label">LinkedIn</span><span class="val">Jolly Daniel Tenorio</span><div class="acts"><a class="btn small" href="https://www.linkedin.com/in/jolly-daniel-tenorio-94a239416" target="_blank" rel="noopener">Connect</a></div></div>
-        <div class="c-card"><span class="muted-label">Resume</span><span class="val">PDF or Google Doc</span><div class="acts"><a class="btn small" href="resume.pdf" target="_blank" rel="noopener">PDF</a><a class="btn small" href="https://docs.google.com/document/d/1nbKljvhBgs624KhmjdCryDlY16UyGuy0wbvwzIged-g/edit" target="_blank" rel="noopener">Google Doc</a></div></div>
+        <div class="c-card"><span class="muted-label">WhatsApp</span><span class="val">+63 927 453 2006</span><div class="acts"><a class="btn small primary" href="https://wa.me/639274532006" target="_blank" rel="noopener">Message me</a><button class="btn small" type="button" data-copy="+639274532006" data-label="Number copied">Copy</button></div></div>
+        <div class="c-card"><span class="muted-label">Resume</span><span class="val">Updated PDF</span><div class="acts"><a class="btn small" href="resume.pdf" target="_blank" rel="noopener">View resume</a></div></div>
       </div>
     </div>
   </div>
@@ -543,6 +535,14 @@
 
 <footer><p>© 2026 Jolly Daniel Tenorio</p></footer>
 <div class="toast" id="toast" role="status"></div>
+
+<dialog class="chooser" id="chooser" aria-labelledby="chTitle">
+  <div class="ch-head">
+    <div><span class="label" id="chBrand">Case study</span><h3 id="chTitle">Choose what to open</h3></div>
+    <button type="button" class="x" id="chClose" aria-label="Close">×</button>
+  </div>
+  <div class="opts" id="chOpts"></div>
+</dialog>
 
 <script>
   // Theme toggle (shared lifeMode key with the case study pages)
@@ -573,7 +573,7 @@
   const showToast = t => { toast.textContent = t; toast.classList.add('show'); clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.classList.remove('show'), 1800); };
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.copy;
-    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => showToast('Email copied')).catch(() => showToast(v));
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => showToast(b.dataset.label || 'Email copied')).catch(() => showToast(v));
   }));
 
   // Hook lab
@@ -606,6 +606,33 @@
   };
   adTabs.forEach((b,j) => b.addEventListener('click', () => showAd(j)));
   showAd(0);
+
+  // Case study chooser: the work (Google Doc) first, research pages below
+  const CASES = {
+    hoops: { brand:'Hoops AI', doc:'https://docs.google.com/document/d/1lzSUZUJW9uVRbFDXyhYiEI0JP-nJLQaMn3vZtMy9Uy8/edit?usp=sharing',
+      research:[{href:'./hoops-ai.html', t:'Research & strategy breakdown', d:'Audience, customer language, messaging pillars and testing plan'}] },
+    purest: { brand:'The Purest Co.', doc:'https://docs.google.com/document/d/1A47EZZyEvQmtB5wyzZIWZ6l5bBVkwyCPkIjLEUjSHZA/edit?usp=sharing',
+      research:[{href:'./purest-co-insight-report.html', t:'Product & customer insight report', d:'Avatars, reviews and the core insight behind the concepts'}] },
+    marsmen: { brand:'MarsMen', doc:'https://docs.google.com/document/d/1ZwJ1dQWZiZQyA_XV3zswjKZ_C5litDFNAxZurE3J4us/edit?usp=sharing',
+      research:[{href:'./marsmen-insight-report.html', t:'Product & customer insight report', d:'Who Ben is, what he has tried and why it failed'},
+                {href:'./marsmen-teardown.html', t:'Competitor ad teardown', d:'What the category runs and where the gap is'}] }
+  };
+  const dlg = document.getElementById('chooser'), opts = document.getElementById('chOpts');
+  const optHTML = (href, ic, t, d, main, ext) =>
+    `<a class="opt${main ? ' main' : ''}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="ic">${ic}</span><span><b>${t}</b><small>${d}</small></span><span class="arr">→</span></a>`;
+  const openCase = key => {
+    const c = CASES[key]; if (!c) return;
+    document.getElementById('chBrand').textContent = c.brand;
+    document.getElementById('chTitle').textContent = 'Read the full case study';
+    opts.innerHTML = '<span class="ch-sep">The work</span>' +
+      optHTML(c.doc, 'DOC', 'Hooks, scripts & creative direction', 'The full case study in Google Docs', true, true) +
+      '<span class="ch-sep">The research</span>' +
+      c.research.map(r => optHTML(r.href, 'WEB', r.t, r.d, false, false)).join('');
+    if (dlg.showModal) dlg.showModal(); else window.open(c.doc, '_blank', 'noopener');
+  };
+  document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => openCase(b.dataset.case)));
+  document.getElementById('chClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   // Only one video plays at a time
   const vids = document.querySelectorAll('video');

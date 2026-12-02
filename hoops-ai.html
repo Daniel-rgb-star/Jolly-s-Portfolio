@@ -34,7 +34,8 @@
   header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px}
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
-  .brand .glyph{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:var(--accent);color:var(--on-accent)}
+  .brand .glyph{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--accent);color:var(--on-accent);overflow:hidden;box-shadow:0 0 0 2px var(--accent)}
+  .brand .glyph img{width:100%;height:100%;object-fit:cover;display:block}
   .back{font-size:14px;color:var(--ink-dim);text-decoration:none}
   .back:hover{color:var(--ink)}
 
@@ -142,7 +143,7 @@
 <button class="life-toggle" id="lifeToggle" type="button">Calm</button>
 <header>
   <div class="wrap nav">
-    <a href="./index.html" class="brand"><span class="glyph">JT</span> Jolly Tenorio</a>
+    <a href="./index.html" class="brand"><span class="glyph"><img src="photo.webp" alt="" onerror="this.replaceWith('JT')"></span> Jolly Tenorio</a>
     <a href="./index.html#work" class="back">← Back to portfolio</a>
   </div>
 </header>
@@ -375,8 +376,8 @@
   </section>
 
   <div class="next">
-    <div><span class="mlabel">Next case study</span><h3 style="margin-top:6px">The Purest Co. · "The Skeptic"</h3></div>
-    <a class="btn" href="./purest-co.html">Read it →</a>
+    <div><span class="mlabel">The full work</span><h3 style="margin-top:6px">Read the Hoops AI case study in Google Docs</h3></div>
+    <a class="btn" href="https://docs.google.com/document/d/1lzSUZUJW9uVRbFDXyhYiEI0JP-nJLQaMn3vZtMy9Uy8/edit?usp=sharing" target="_blank" rel="noopener">Open the doc →</a>
   </div>
 </main>
 <footer><p>© 2026 Jolly Daniel Tenorio</p></footer>
