@@ -89,6 +89,28 @@
   .numbers span{font-size:13.5px;color:var(--ink-dim)}
   .honest{font-size:13px;color:var(--ink-faint);margin-top:12px}
 
+  /* short case study cards */
+  .minis{display:grid;gap:22px}
+  .mini{display:grid;grid-template-columns:1.6fr 1fr;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;transition:border-color .3s,box-shadow .3s}
+  .mini:hover{border-color:color-mix(in srgb, var(--accent) 50%, var(--line));box-shadow:0 14px 40px rgba(0,0,0,.18)}
+  .mini-main{padding:28px 30px;display:grid;gap:10px;align-content:start;min-width:0}
+  .mini h3{font-family:var(--f-name);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4vw,46px);line-height:1;margin-top:6px}
+  .mini-main > small{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--ink-faint)}
+  .mini-main > p{font-size:15.5px;max-width:560px}
+  .mini-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:6px}
+  .mini-facts span{display:grid;font-size:12.5px;color:var(--ink-faint)}
+  .mini-facts b{font-family:var(--f-head);font-size:16px;color:var(--ink)}
+  .mini-hook{padding:28px 30px;background:var(--card2);border-left:1px solid var(--line);display:grid;gap:10px;align-content:center;min-width:0}
+  .mini-hook p{font-family:var(--f-head);font-weight:700;font-size:21px;line-height:1.3;color:var(--ink)}
+  .mini-hook small{font-size:13.5px;color:var(--ink-dim)}
+  .mini-foot{grid-column:1 / -1;padding:16px 30px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+  @media (max-width:760px){
+    .mini{grid-template-columns:1fr}
+    .mini-hook{border-left:0;border-top:1px solid var(--line)}
+    .mini-main,.mini-hook,.mini-foot{padding-left:22px;padding-right:22px}
+    .mini-foot{justify-content:flex-start}
+  }
+
   /* static ads */
   .statics{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .static{margin:0;display:grid;gap:14px;align-content:start;min-width:0}
@@ -331,113 +353,42 @@
     <section id="featured">
       <div class="sec-head reveal">
         <span class="label">Latest case studies</span>
-        <h2>Jollie: a Filipina UGC review for a collagen jelly stick</h2>
-        <p>A creator brief built on a teardown of 240 Jollie ads in the Meta Ad Library. One UGC script written in Taglish, with an English version, three hooks and production notes.</p>
+        <h2>New briefs, built on real research</h2>
       </div>
 
-      <article class="feature reveal" id="jollie">
-        <div class="feature-top">
-          <div>
-            <div class="chips"><span class="chip hot">New</span><span class="chip">Creator UGC</span><span class="chip">Taglish</span><span class="chip">Meta · 9:16</span></div>
-            <h3>People don't quit collagen because it fails. They quit because the powder is a chore.</h3>
-            <p>Jollie turns collagen into a jelly stick you open and eat. The ad shows a Filipina creator eating it like a snack, so the habit looks effortless before any benefit is named.</p>
-            <div class="facts">
-              <div><span class="k">Audience</span><span class="v">Women around 25 who are starting to lose collagen and want support, but can't stick to powder mixes</span></div>
-              <div><span class="k">Awareness</span><span class="v">Solution aware, middle of funnel</span></div>
-              <div><span class="k">Market</span><span class="v">Sophistication stage 2 to 3</span></div>
-              <div><span class="k">Research</span><span class="v">240 ads from the Meta Ad Library: formats, copy, personas, offer and positioning</span></div>
-            </div>
+      <div class="minis">
+        <article class="mini reveal" id="jollie">
+          <div class="mini-main">
+            <div class="chips"><span class="chip hot">New</span><span class="chip">Creator UGC</span><span class="chip">Taglish</span></div>
+            <h3>Jollie</h3>
+            <small>Collagen jelly stick · Meta ad brief</small>
+            <p>People don't quit collagen because it fails. They quit because the powder is a chore. A Filipina creator eats the stick like a snack, so the habit looks effortless.</p>
+            <div class="mini-facts"><span><b>Solution aware</b>Awareness</span><span><b>~40 sec</b>UGC script</span><span><b>240 ads</b>Researched</span></div>
           </div>
-          <div>
-            <div class="lab-title"><span class="muted-label">Hooks · Taglish with translation</span></div>
-            <div class="phone">
-              <span class="muted-label">Hook 1 · eats the peach stick in one go</span>
-              <p class="hookline" style="min-height:0">"Yun na yun, ganun lang."</p>
-              <p class="why">That's it, that easy.</p>
-            </div>
-            <div class="phone" style="margin-top:12px">
-              <span class="muted-label">Hook 2 · squeezes the stick, close on the jelly</span>
-              <p class="hookline" style="min-height:0">"Para ka lang kumakain ng Jelly Ace."</p>
-              <p class="why">It's just like eating Jelly Ace.</p>
-            </div>
-            <div class="phone" style="margin-top:12px">
-              <span class="muted-label">Hook 3 · mukbang framing, mic close</span>
-              <p class="hookline" style="min-height:0">"Mmm, lasang lasa mo yung pagka peach niya."</p>
-              <p class="why">You can really taste the peach.</p>
-            </div>
+          <div class="mini-hook">
+            <span class="muted-label">Hook</span>
+            <p>"Yun na yun, ganun lang."</p>
+            <small>That's it, that easy.</small>
           </div>
-        </div>
-        <div class="feature-bottom">
-          <div>
-            <span class="label">Why a Filipina creator</span>
-            <h4>Write for the customer you understand best.</h4>
-            <p>Jollie already leans on creator reviews. I kept that format and the brand's messaging, then cast a Filipina creator because I know the problem firsthand: saggy, flaky, flat looking skin and the wish for that Korean glass skin look.</p>
-          </div>
-          <div>
-            <span class="label">Performance note</span>
-            <h4>"If it sounds like reading, reshoot it."</h4>
-            <p>The creator gets the beats, not the exact words. She should stumble once and keep going, and say it the way she would tell a friend.</p>
-          </div>
-        </div>
-        <div class="feature-foot">
-          <span class="muted-label">Brief · Taglish and English script · hooks · production notes</span>
-          <button type="button" class="btn primary" data-case="jollie">Read the full case study →</button>
-        </div>
-      </article>
+          <div class="mini-foot"><button type="button" class="btn primary small" data-case="jollie">Read the full case study →</button></div>
+        </article>
 
-      <div class="sec-head reveal" style="margin-top:72px">
-        <h2>Hoops AI: two Meta ads for an AI basketball coach</h2>
-        <p>A creative strategy test project. Two paid Meta ad scripts featuring cofounder Roi, a D1 basketball player, with hooks, full scripts, and filming and editing direction.</p>
+        <article class="mini reveal" id="hoops">
+          <div class="mini-main">
+            <div class="chips"><span class="chip">Founder UGC</span><span class="chip">Player story</span></div>
+            <h3>Hoops AI</h3>
+            <small>AI basketball coach app · Two Meta ads</small>
+            <p>Players don't lack effort. They repeat mistakes nobody points out. Two scripts with D1 cofounder Roi show the app catching those mistakes mid shot.</p>
+            <div class="mini-facts"><span><b>Problem aware</b>Awareness</span><span><b>2 scripts</b>40 and 45 sec</span><span><b>6 hooks</b>To test</span></div>
+          </div>
+          <div class="mini-hook">
+            <span class="muted-label">Hook</span>
+            <p>"As a D1 basketball player, I'm done gatekeeping this."</p>
+            <small>Ad 01 · Founder UGC</small>
+          </div>
+          <div class="mini-foot"><button type="button" class="btn primary small" data-case="hoops">Read the full case study →</button></div>
+        </article>
       </div>
-
-      <article class="feature reveal">
-        <div class="feature-top">
-          <div>
-            <div class="chips"><span class="chip">Founder UGC</span><span class="chip">Player story UGC</span><span class="chip">Meta · 9:16</span></div>
-            <h3>The brand is new, so the ads name the problem before they sell the fix.</h3>
-            <p>Most players don't lack effort. They repeat mistakes nobody points out. Hoops AI watches every rep through the phone camera and gives form feedback while the ball is still in the air.</p>
-            <div class="facts">
-              <div><span class="k">Audience</span><span class="v">Players 10 and up chasing rec league, school teams and varsity, training alone or with a parent</span></div>
-              <div><span class="k">Awareness</span><span class="v">Problem aware, top of funnel</span></div>
-              <div><span class="k">Market</span><span class="v">Sophistication stage 2 to 3</span></div>
-              <div><span class="k">Research</span><span class="v">Meta Ad Library competitors, Reddit reviews, messaging pillars</span></div>
-            </div>
-          </div>
-          <div>
-            <div class="lab-title">
-              <span class="muted-label">Hook lab · tap a hook</span>
-              <div class="tabs" role="tablist" aria-label="Choose an ad">
-                <button role="tab" aria-selected="true" data-ad="0">Ad 01</button>
-                <button role="tab" aria-selected="false" data-ad="1">Ad 02</button>
-              </div>
-            </div>
-            <div class="tabs" id="hookTabs" role="tablist" aria-label="Choose a hook"></div>
-            <div class="phone" aria-live="polite">
-              <span class="muted-label" id="hookType">Insider</span>
-              <p class="hookline" id="hookLine"></p>
-              <p class="why" id="hookWhy"></p>
-              <div class="meter">Pattern interrupt <b id="m1"></b></div>
-              <div class="meter">Specificity <b id="m2"></b></div>
-            </div>
-          </div>
-        </div>
-        <div class="feature-bottom">
-          <div>
-            <span class="label">Ad 01 · Founder UGC · 40 sec</span>
-            <h4>"I'm done gatekeeping this."</h4>
-            <p>Roi admits he still trains every day, names the real reason players stall, then shows the app catching the mistake mid shot.</p>
-          </div>
-          <div>
-            <span class="label">Ad 02 · Player story · 45 sec</span>
-            <h4>"One summer to make JV."</h4>
-            <p>Based on a real review: a 16 year old training alone with no one watching his shot. Message: don't just put in more reps, learn from them.</p>
-          </div>
-        </div>
-        <div class="feature-foot">
-          <span class="muted-label">Full scripts · shot lists · editing notes · references</span>
-          <button type="button" class="btn primary" data-case="hoops">Read the full case study →</button>
-        </div>
-      </article>
     </section>
 
     <!-- OTHER WORK -->
@@ -549,8 +500,8 @@
         </div>
         <div>
           <div class="people">
-            <div class="person reveal"><img src="person-alex-hormozi.jpg" alt="Alex Hormozi"><div><h4>Alex Hormozi</h4><p>Scaling and marketing</p></div></div>
-            <div class="person reveal"><img src="person-tyson-4d.jpg" alt="Tyson 4D"><div><h4>Tyson 4D</h4><p>Writing persuasive content</p></div></div>
+            <div class="person reveal"><img src="person-tyson-4d.jpg" alt="Alex Hormozi"><div><h4>Alex Hormozi</h4><p>Scaling and marketing</p></div></div>
+            <div class="person reveal"><img src="person-alex-hormozi.jpg" alt="Tyson 4D"><div><h4>Tyson 4D</h4><p>Writing persuasive content</p></div></div>
             <div class="person reveal"><img src="person-dara-denney.jpg" alt="Dara Denney"><div><h4>Dara Denney</h4><p>Reading performance data</p></div></div>
           </div>
           <p class="fine">I learn from their public videos, courses and books. This is not an endorsement or an affiliation.</p>
@@ -640,37 +591,6 @@
     const v = b.dataset.copy;
     (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => showToast(b.dataset.label || 'Email copied')).catch(() => showToast(v));
   }));
-
-  // Hook lab
-  const ADS = [
-    [
-      {type:'Insider', t:"As a D1 basketball player, I'm done gatekeeping this.", w:"Borrows Roi's authority and opens a curiosity gap: what has a D1 player been keeping to himself?", a:85, b:55},
-      {type:'Specific', t:"As a D1 hooper, I'm done gatekeeping the app that calls out my shot mistakes mid air.", w:"Same authority, but names the mechanism up front, so it filters for players who care about their shot.", a:70, b:90},
-      {type:'Transformation', t:"My 30 day jumper transformation. Zero trainer needed.", w:"Promises a visible result and removes the biggest objection: the cost of a private trainer.", a:65, b:80}
-    ],
-    [
-      {type:'Stakes', t:"You have one summer to go from getting cut to making JV, and you're spending it dribbling around plastic cones?", w:"Calls out the exact situation and the deadline. Any player with tryouts coming feels it.", a:80, b:90},
-      {type:'Contrarian', t:"If a 16 year old only has one summer to make JV, I'm banning him from 90% of the drills he sees on TikTok.", w:"Challenges a habit the audience already has, which earns a second look.", a:95, b:75},
-      {type:'Story', t:"I came across a 16 year old who's trying to make his JV team. He's got one summer to get ready.", w:"A softer story open that works for parents as well as players, and lets the narrative carry the ad.", a:55, b:70}
-    ]
-  ];
-  const adTabs = document.querySelectorAll('[data-ad]'), hookTabs = document.getElementById('hookTabs');
-  const hl = document.getElementById('hookLine'), hw = document.getElementById('hookWhy'), ht = document.getElementById('hookType');
-  const m1 = document.getElementById('m1'), m2 = document.getElementById('m2');
-  let ad = 0;
-  const showHook = i => {
-    [...hookTabs.children].forEach((b,j) => b.setAttribute('aria-selected', String(i===j)));
-    const h = ADS[ad][i]; hl.textContent = '"' + h.t + '"'; hw.textContent = h.w; ht.textContent = h.type + ' hook';
-    m1.style.setProperty('--w', h.a + '%'); m2.style.setProperty('--w', h.b + '%');
-  };
-  const showAd = a => {
-    ad = a; adTabs.forEach((b,j) => b.setAttribute('aria-selected', String(a===j)));
-    hookTabs.innerHTML = '';
-    ADS[a].forEach((h,i) => { const b = document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.textContent = 'Hook ' + 'ABC'[i]; b.onclick = () => showHook(i); hookTabs.appendChild(b); });
-    showHook(0);
-  };
-  adTabs.forEach((b,j) => b.addEventListener('click', () => showAd(j)));
-  showAd(0);
 
   // Static ads lightbox with prev / next and arrow keys
   const zooms = [...document.querySelectorAll('.static .zoom')], lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
