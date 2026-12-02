@@ -4,461 +4,629 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jolly Daniel Tenorio · Creative Strategist</title>
-<meta name="description" content="Competitive research, creative strategy, and copy for DTC and SaaS brands.">
+<meta name="description" content="Creative strategy, hooks and ad scripts built from customer research. Case studies, video ad demos and teardowns by Jolly Daniel Tenorio.">
+<meta property="og:title" content="Jolly Daniel Tenorio · Creative Strategist">
+<meta property="og:description" content="Creative strategy, hooks and ad scripts built from customer research.">
+<meta property="og:image" content="https://daniel-rgb-star.github.io/Jolly-s-Portfolio/photo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  /* Dark ("Ignite") is the default look. The same lifeMode key is used by every case study page. */
+  (function(){
+    var s = null; try { s = localStorage.getItem('lifeMode'); } catch(e){}
+    if (s === null) { s = 'on'; try { localStorage.setItem('lifeMode','on'); } catch(e){} }
+    if (s === 'on') document.documentElement.classList.add('life-pre');
+  })();
+</script>
 <style>
   :root{
-    --paper:#FAFAF8;
-    --card:#FFFFFF;
-    --ink:#17181B;
-    --ink-dim:#54575D;
-    --ink-faint:#8B8E93;
-    --line:#E6E4DD;
-    --accent:#DA4B2A;
-    --accent-dim:#F3DDD5;
-    --radius:12px;
-    --shadow: none;
-    --glow: transparent;
+    --paper:#FAFAF8; --card:#FFFFFF; --card2:#F3F2EE; --ink:#17181B; --ink-dim:#54575D; --ink-faint:#8B8E93;
+    --line:#E6E4DD; --accent:#DA4B2A; --accent-soft:#F7E3DB; --on-accent:#FFFFFF; --glow:transparent;
+    --f-name:'Anton', 'Impact', 'Arial Narrow', sans-serif;
+    --f-head:'Space Grotesk', system-ui, sans-serif;
+    --f-body:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --f-mono:'JetBrains Mono', ui-monospace, Consolas, monospace;
+    --radius:16px;
   }
-  body.life{
-    --paper:#0c0f14;
-    --card:#141a22;
-    --ink:#f2efe8;
-    --ink-dim:#b8b3a8;
-    --ink-faint:#7a756c;
-    --line:#243040;
-    --accent:#ff6b3d;
-    --accent-dim:#3a2218;
-    --shadow: 0 12px 40px rgba(0,0,0,0.35);
-    --glow: 0 0 40px rgba(255,107,61,0.15);
+  html.life-pre body, body.life{
+    --paper:#0B0D11; --card:#13171E; --card2:#181D26; --ink:#F2EFE8; --ink-dim:#B6B1A8; --ink-faint:#7D7A73;
+    --line:#242B36; --accent:#FF6B3D; --accent-soft:#2A1810; --on-accent:#0B0D11; --glow:rgba(255,107,61,.35);
+    color-scheme:dark;
   }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    transition: background .45s ease, color .35s ease;
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .45s ease,color .35s ease;overflow-x:clip}
+  h1,h2,h3,h4{font-family:var(--f-head);letter-spacing:-.01em;margin:0;text-wrap:balance}
+  p{margin:0;color:var(--ink-dim)}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+  .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
+  .label{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .muted-label{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+
+  /* progress + theme toggle */
+  #scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#FFB347);z-index:1001}
+  .life-toggle{position:fixed;right:max(16px, env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:50;writing-mode:vertical-rl;background:var(--card);border:1px solid var(--line);color:var(--ink);font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:18px 11px;border-radius:999px;cursor:pointer;transition:all .3s ease}
+  .life-toggle:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--paper) 86%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+  .brand .glyph{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:var(--accent);color:var(--on-accent)}
+  .navlinks{display:flex;gap:22px;align-items:center}
+  .navlinks a{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink-dim);transition:color .2s}
+  .navlinks a:hover,.navlinks a.active{color:var(--ink)}
+  .navlinks a.active{box-shadow:inset 0 -2px 0 var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:var(--f-body);transition:transform .2s ease,background .25s,border-color .25s,box-shadow .3s}
+  .btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 8px 28px var(--glow)}
+  .btn.small{padding:8px 16px;font-size:13.5px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;padding-block:72px 40px}
+  .hero > *{min-width:0}
+  .name{font-family:var(--f-name);font-weight:400;font-size:clamp(64px,11vw,132px);line-height:.92;letter-spacing:.005em;text-transform:uppercase;margin:18px 0 22px;color:var(--ink)}
+  .name span{display:block;color:var(--accent)}
+  .hero h1{font-size:clamp(22px,2.6vw,30px);line-height:1.25;max-width:560px;margin-bottom:14px}
+  .hero .lede{font-size:16.5px;max-width:520px;margin-bottom:28px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .portrait{position:relative;justify-self:center;width:min(380px,100%);aspect-ratio:1;max-width:100%}
+  .portrait .ring{position:absolute;inset:0;border-radius:50%;padding:6px;background:conic-gradient(from 200deg,var(--accent),#FFB347,var(--accent) 60%,transparent 60%,transparent 70%,var(--accent));box-shadow:0 0 60px var(--glow);animation:spin 14s linear infinite}
+  .portrait .photo{position:absolute;inset:10px;border-radius:50%;overflow:hidden;background:var(--card2);display:grid;place-items:center;border:4px solid var(--paper)}
+  .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+  .portrait .initials{font-family:var(--f-name);font-size:110px;color:var(--accent)}
+  .status{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .status i{width:8px;height:8px;border-radius:50%;background:#2FBF71;box-shadow:0 0 0 4px rgba(47,191,113,.2)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* numbers */
+  .numbers{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+  .numbers div{padding:22px 24px;border-right:1px solid var(--line)}
+  .numbers div:last-child{border-right:0}
+  .numbers b{display:block;font-family:var(--f-name);font-weight:400;font-size:44px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .numbers span{font-size:13.5px;color:var(--ink-dim)}
+  .honest{font-size:13px;color:var(--ink-faint);margin-top:12px}
+
+  /* hooks marquee */
+  .marquee{margin-top:56px;border-block:1px solid var(--line);overflow:hidden;padding-block:16px;background:var(--card)}
+  .marquee .track{display:flex;gap:44px;width:max-content;animation:slide 60s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .marquee span{font-family:var(--f-head);font-weight:600;font-size:18px;white-space:nowrap;color:var(--ink)}
+  .marquee span::before{content:"“";color:var(--accent);margin-right:2px}
+  .marquee span::after{content:"”";color:var(--accent)}
+  .marquee em{font-style:normal;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--accent);align-self:center;white-space:nowrap}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* sections */
+  section{padding-block:88px 0}
+  .sec-head{display:grid;gap:12px;margin-bottom:36px;max-width:680px}
+  .sec-head h2{font-size:clamp(30px,4vw,44px);line-height:1.08}
+  .sec-head p{font-size:16.5px}
+
+  /* featured hoops */
+  .feature{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
+  .feature-top{display:grid;grid-template-columns:1.1fr 1fr;gap:0}
+  .feature-top > div{padding:34px;min-width:0}
+  .feature-top > div + div{border-left:1px solid var(--line);background:var(--card2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--ink-dim)}
+  .chip.hot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .feature h3{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:16px 0 12px}
+  .facts{display:grid;gap:14px;margin-top:22px}
+  .facts div{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:14.5px}
+  .facts dt,.facts .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);padding-top:3px}
+  .facts .v{color:var(--ink)}
+  .lab-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tabs button{font-family:var(--f-mono);font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-dim);cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .phone{margin-top:6px;border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:18px;display:grid;gap:14px}
+  .phone .hookline{font-family:var(--f-head);font-weight:700;font-size:21px;line-height:1.3;color:var(--ink);min-height:84px}
+  .phone .why{font-size:14px}
+  .meter{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase}
+  .meter b{flex:1;height:6px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+  .meter b::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w,30%);background:var(--accent);border-radius:99px;transition:width .5s ease}
+  .feature-bottom{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+  .feature-bottom > div{padding:26px 34px;display:grid;gap:8px;align-content:start;min-width:0}
+  .feature-bottom > div + div{border-left:1px solid var(--line)}
+  .feature-bottom h4{font-size:18px}
+  .feature-foot{padding:20px 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+
+  /* video ads */
+  .vids{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .vid{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+  .vid .media{position:relative;background:#000;aspect-ratio:16/10;max-width:100%}
+  .vid video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+  .vid .body{padding:24px;display:grid;gap:14px;flex:1;align-content:start}
+  .vid h3{font-size:22px}
+  .vid .row{display:grid;gap:4px}
+  .vid .row p{font-size:14.5px}
+  .vid .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding:0 24px 24px}
+
+  /* other work */
+  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .case{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .3s ease,border-color .3s,box-shadow .3s}
+  .case:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--accent) 50%, var(--line));box-shadow:0 14px 40px rgba(0,0,0,.18)}
+  .case-top{display:flex;align-items:center;gap:14px}
+  .avatar{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--f-head);font-weight:700;flex-shrink:0}
+  .case-top h3{font-size:20px}
+  .case-top small{display:block;font-size:13px;color:var(--ink-faint)}
+  .insight{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--ink);font-size:14.5px}
+  .case .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto}
+  .case .links a,.more{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+  .case .links a:hover,.more:hover{text-decoration:underline}
+  .teardowns{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:22px}
+  .teardown{border:1px dashed var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:10px;align-content:start}
+  .teardown h4{font-size:18px}
+  .teardown p{font-size:14px}
+  .teardown .stat{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);background:var(--card2);border-radius:8px;padding:9px 11px}
+
+  /* process */
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+  .step{padding:26px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start;min-width:0}
+  .step:last-child{border-right:0}
+  .step .n{font-family:var(--f-name);font-size:40px;line-height:1;color:var(--accent)}
+  .step h3{font-size:18px}
+  .step p{font-size:14px}
+  .step .tags{display:flex;flex-wrap:wrap;gap:6px}
+
+  /* principles */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .principle{padding:28px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);display:grid;gap:10px;align-content:start}
+  .principle .q{font-family:var(--f-name);font-size:54px;line-height:.6;color:var(--accent);height:26px}
+  .principle h3{font-size:21px}
+  .principle p{font-size:14.5px}
+
+  /* shaped */
+  .shaped{display:grid;grid-template-columns:1fr 1.4fr;gap:22px}
+  .books{display:grid;gap:16px}
+  .book{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+  .book img{width:72px;height:104px;object-fit:cover;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .book h4{font-size:16px}
+  .book p{font-size:13.5px}
+  .people{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .person{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);display:grid;gap:10px;justify-items:start;align-content:start}
+  .person img{width:68px;height:68px;border-radius:50%;object-fit:cover}
+  .person h4{font-size:16px}
+  .person p{font-size:13.5px}
+  .fine{font-size:12.5px;color:var(--ink-faint);margin-top:14px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+  .about > *{min-width:0}
+  .about .copy{display:grid;gap:16px}
+  .about .copy p{font-size:16px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:13.5px;background:var(--card);border:1px solid var(--line);padding:6px 13px;border-radius:999px;color:var(--ink-dim)}
+  .skillset{display:grid;gap:22px}
+
+  /* contact */
+  .contact{margin-top:88px;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}
+  .contact h2{font-family:var(--f-name);font-weight:400;text-transform:uppercase;font-size:clamp(44px,7vw,88px);line-height:.95;position:relative}
+  .contact h2 span{color:var(--accent)}
+  .contact > p{max-width:520px;margin:18px 0 30px;font-size:16.5px;position:relative}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+  .c-card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--paper);display:grid;gap:10px;align-content:start;min-width:0}
+  .c-card .val{font-weight:600;font-size:15.5px;word-break:break-word;color:var(--ink)}
+  .c-card .acts{display:flex;gap:8px;flex-wrap:wrap}
+  footer{padding-block:40px 60px;text-align:center}
+  footer p{font-size:13px;color:var(--ink-faint)}
+  .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;transition:all .3s ease;z-index:60;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .reveal{transition:opacity .7s ease, transform .7s ease}
+  .js .reveal.pending{opacity:0;transform:translateY(18px)}
+
+  @media (max-width:960px){
+    .process{grid-template-columns:1fr 1fr}
+    .step:nth-child(2){border-right:0}
+    .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .principles{grid-template-columns:1fr}
+    .shaped{grid-template-columns:1fr}
   }
-  h1,h2,h3{ font-family:'Space Grotesk',sans-serif; letter-spacing:-0.01em; margin:0; }
-  a{ color:inherit; }
-  .wrap{ max-width:860px; margin:0 auto; padding:0 28px; }
-  p{ margin:0 0 16px; color:var(--ink-dim); font-size:16px; transition: color .35s ease; }
-  .life-toggle{
-    position:fixed; right:18px; bottom:28px; top:auto; transform:none; z-index:50;
-    writing-mode: vertical-rl; text-orientation: mixed;
-    background:var(--card); border:1px solid var(--line); color:var(--ink);
-    font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700;
-    letter-spacing:0.18em; text-transform:uppercase; padding:18px 11px;
-    border-radius:999px; cursor:pointer; box-shadow:var(--shadow); transition: all .35s ease;
+  @media (max-width:760px){
+    .navlinks a:not(.btn){display:none}
+    .hero{grid-template-columns:1fr;padding-top:40px;gap:36px}
+    .portrait{order:-1;width:min(240px,70%)}
+    .portrait .initials{font-size:72px}
+    .numbers{grid-template-columns:1fr 1fr}
+    .numbers div:nth-child(2){border-right:0}
+    .numbers div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .feature-top,.feature-bottom,.vids,.work-grid,.teardowns,.about,.contact-grid{grid-template-columns:1fr}
+    .feature-top > div + div,.feature-bottom > div + div{border-left:0;border-top:1px solid var(--line)}
+    .feature-top > div,.feature-bottom > div,.feature-foot{padding-left:22px;padding-right:22px}
+    .facts div{grid-template-columns:1fr;gap:2px}
+    .process{grid-template-columns:1fr}
+    .step{border-right:0;border-bottom:1px solid var(--line)}
+    .step:last-child{border-bottom:0}
+    .people{grid-template-columns:1fr}
+    .person{grid-template-columns:68px 1fr;align-items:center}
+    .person > div{display:grid;gap:4px}
+    .life-toggle{padding:14px 9px;font-size:10px}
   }
-  .life-toggle:hover{ border-color:var(--accent); color:var(--accent); }
-  body.life .life-toggle{
-    background: linear-gradient(180deg, #ff6b3d, #ff8f5a); color:#0c0f14;
-    border-color:transparent; box-shadow: 0 0 24px rgba(255,107,61,0.45);
-  }
-  header{
-    position:sticky; top:0; z-index:10;
-    background:color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
-    transition: background .45s ease, border-color .35s ease;
-  }
-  .nav{ display:flex; align-items:center; justify-content:space-between; padding:18px 28px; max-width:860px; margin:0 auto; }
-  .mark{
-    display:flex; align-items:center; gap:10px;
-    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px;
-    text-decoration:none; color:var(--ink);
-  }
-  .mark .glyph{
-    width:30px; height:30px; border-radius:8px; color:#fff;
-    display:flex; align-items:center; justify-content:center;
-    font-size:12px; font-weight:700; background:var(--ink);
-    transition: background .35s ease, box-shadow .35s ease;
-  }
-  body.life .mark .glyph{
-    background: linear-gradient(135deg, #ff6b3d, #ff9a5c);
-    box-shadow: 0 0 16px rgba(255,107,61,0.5);
-  }
-  .navlinks{ display:flex; gap:28px; align-items:center; }
-  .navlinks a{ font-size:14px; font-weight:500; text-decoration:none; color:var(--ink-dim); transition: color .2s; }
-  .navlinks a:hover{ color:var(--ink); }
-  .navlinks .cta{
-    background:var(--ink); color:var(--paper); padding:8px 16px; border-radius:8px; font-weight:600;
-    transition: background .25s, box-shadow .35s;
-  }
-  .navlinks .cta:hover{ background:var(--accent); }
-  body.life .navlinks .cta{
-    background: linear-gradient(135deg, #ff6b3d, #ff8f5a); color:#0c0f14;
-    box-shadow: 0 4px 20px rgba(255,107,61,0.35);
-  }
-  .hero{ padding:80px 0 64px; }
-  .eyebrow{
-    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--accent);
-    font-weight:600; margin-bottom:16px; display:block; letter-spacing:0.04em;
-  }
-  .hero h1{ font-size:44px; line-height:1.12; margin-bottom:18px; max-width:640px; }
-  body.life .hero h1{
-    background: linear-gradient(120deg, #fff 30%, #ff8f5a 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .hero .lede{ font-size:18px; color:var(--ink-dim); max-width:560px; margin-bottom:14px; font-weight:500; }
-  .hero .support{ font-size:15px; color:var(--ink-faint); max-width:540px; margin-bottom:26px; }
-  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
-  .btn{
-    display:inline-flex; align-items:center; gap:8px;
-    padding:12px 22px; border-radius:9px; font-weight:600; font-size:14.5px;
-    text-decoration:none; border:1px solid var(--line); transition: all .25s ease;
-  }
-  .btn.primary{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
-  .btn.primary:hover{ background:var(--accent); border-color:var(--accent); }
-  body.life .btn.primary{
-    background: linear-gradient(135deg, #ff6b3d, #ff8f5a); border-color:transparent;
-    color:#0c0f14; box-shadow: 0 6px 24px rgba(255,107,61,0.35);
-  }
-  .btn.ghost{ color:var(--ink); }
-  .btn.ghost:hover{ border-color:var(--ink); }
-  .method-strip{
-    display:flex; gap:0; margin-top:56px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-  }
-  .method-cell{ flex:1; padding:20px 20px 20px 0; border-right:1px solid var(--line); }
-  .method-cell:last-child{ border-right:none; padding-left:20px; }
-  .method-cell:first-child{ padding-left:0; }
-  .method-num{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); font-weight:600; }
-  .method-cell h3{ font-size:15px; margin:8px 0 4px; }
-  .method-cell p{ font-size:13.5px; margin:0; }
-  section{ padding:64px 0; transition: background .45s ease; }
-  section.alt{ background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .sec-label{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--accent); font-weight:600; margin-bottom:10px; display:block; }
-  .sec-title{ font-size:28px; margin-bottom:14px; }
-  .sec-intro{ max-width:600px; margin-bottom:28px; font-size:15.5px; }
-  .case{
-    border:1px solid var(--line); border-radius:var(--radius); background:var(--card);
-    padding:32px; margin-bottom:24px;
-    transition: border-color .3s, box-shadow .35s, transform .3s ease, background .35s ease;
-  }
-  body.life .case:hover{
-    border-color: #ff6b3d55; box-shadow: var(--shadow), var(--glow); transform: translateY(-3px);
-  }
-  .case-top{ display:flex; align-items:center; gap:14px; margin-bottom:18px; }
-  .case-avatar{
-    width:44px; height:44px; border-radius:9px; background:var(--ink); color:var(--paper);
-    display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif;
-    font-weight:700; font-size:14px; flex-shrink:0; transition: background .35s, box-shadow .35s;
-  }
-  body.life .case-avatar{ background: linear-gradient(135deg, #ff6b3d, #ff9a5c); color:#0c0f14; }
-  .case-top h3{ font-size:19px; margin-bottom:2px; }
-  .case-top .tag{ font-size:13px; color:var(--ink-faint); }
-  .case-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:20px; }
-  .case-block h4{
-    font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
-    color:var(--ink-faint); margin:0 0 8px; font-weight:600;
-  }
-  .case-block p{ font-size:14.5px; margin:0; }
-  .finding{
-    margin-top:20px; padding:14px 16px; background:var(--paper); border-radius:8px;
-    font-size:13.5px; color:var(--ink); border:1px solid var(--line);
-    transition: background .35s, border-color .35s, color .35s;
-  }
-  .finding .flabel{
-    font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase;
-    letter-spacing:.05em; color:var(--ink-faint); font-weight:600; display:block; margin-bottom:5px;
-  }
-  .case-link, .teardown-link{
-    display:inline-block; margin-top:18px; font-size:13.5px; font-weight:600;
-    color:var(--accent); text-decoration:none;
-  }
-  .case-link:hover, .teardown-link:hover{ text-decoration:underline; }
-  .teardown-intro{ margin:44px 0 20px; }
-  .teardown-intro h3{ font-size:17px; margin-bottom:6px; }
-  .teardown-intro p{ font-size:14px; margin:0; max-width:560px; }
-  .teardown-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .teardown-card{
-    border:1px solid var(--line); border-radius:var(--radius); padding:18px; background:var(--card);
-    display:flex; flex-direction:column;
-    transition: border-color .3s, box-shadow .35s, transform .3s ease, background .35s ease;
-  }
-  body.life .teardown-card:hover{
-    border-color: #ff6b3d55; box-shadow: var(--shadow); transform: translateY(-2px);
-  }
-  .teardown-card .tag{ font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--accent); text-transform:uppercase; letter-spacing:.03em; font-weight:600; }
-  .teardown-card h4{ font-size:15.5px; margin:8px 0 6px; }
-  .teardown-card p{ font-size:13px; margin:0 0 12px; }
-  .teardown-card .stat{
-    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink);
-    background:var(--paper); border:1px solid var(--line); border-radius:6px;
-    padding:8px 10px; margin-bottom:4px;
-  }
-  .teardown-card .teardown-link{ margin-top:auto; }
-  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:40px; }
-  .skill-group{ margin-bottom:22px; }
-  .skill-group h4{ font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-faint); margin-bottom:10px; font-family:'JetBrains Mono',monospace; font-weight:600; }
-  .pills{ display:flex; flex-wrap:wrap; gap:8px; }
-  .pill{
-    font-size:13px; background:var(--paper); border:1px solid var(--line); padding:5px 12px; border-radius:20px; color:var(--ink-dim);
-  }
-  body.life .pill:hover{ border-color:var(--accent); color:var(--accent); }
-  .contact-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:32px; }
-  @media (min-width:720px){ .contact-grid{ grid-template-columns:repeat(4,1fr); } }
-  .contact-card{
-    border:1px solid var(--line); border-radius:var(--radius); padding:20px; background:var(--card);
-    text-decoration:none; color:var(--ink);
-    transition: border-color .25s, box-shadow .3s, transform .25s, background .35s;
-  }
-  .contact-card:hover{ border-color:var(--accent); }
-  body.life .contact-card:hover{ box-shadow: var(--shadow); transform: translateY(-2px); }
-  .contact-card h4{ font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); margin-bottom:8px; font-weight:600; }
-  .contact-card .val{ font-size:15px; font-weight:600; word-break:break-word; }
-  .shaped{ margin-top:40px; padding-top:32px; border-top:1px solid var(--line); }
-  .shaped h3{ font-size:17px; margin-bottom:6px; }
-  .shaped .shaped-lead{ font-size:14px; color:var(--ink-faint); margin-bottom:18px; }
-  .shaped-grid{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
-  .shaped-list{ list-style:none; padding:0; margin:0; }
-  .shaped-list li{ font-size:14px; color:var(--ink-dim); padding:8px 0; border-bottom:1px solid var(--line); }
-  .shaped-list li:last-child{ border-bottom:none; }
-  .shaped-list b{ color:var(--ink); font-weight:600; }
-  .shaped-list span{ display:block; font-size:12.5px; color:var(--ink-faint); margin-top:2px; }
-  footer{ padding:32px 0 48px; text-align:center; }
-  footer p{ font-size:13px; color:var(--ink-faint); margin:0; }
-  #scroll-progress{
-    position:fixed; top:0; left:0; height:3px; width:0%;
-    background:linear-gradient(90deg,#DA4B2A,#B4791F,#2A5EA8,#6B5CA5);
-    z-index:1001; transition:width .08s linear;
-  }
-  body.life #scroll-progress{ background:linear-gradient(90deg,#ff6b3d,#ffb347,#ff6b3d); }
-  body.life section.alt{ background:#0f141c; border-color:#243040; }
-  body.life .case{ background:#1a222d; border-color:#2a3545; color:var(--ink); }
-  body.life .case p{ color:var(--ink-dim); }
-  body.life .case-top h3{ color:var(--ink); }
-  body.life .finding{ background:#121820; border-color:#2a3545; color:var(--ink); }
-  body.life .teardown-card{ background:#1a222d; border-color:#2a3545; }
-  body.life .teardown-card .stat{ background:#121820; border-color:#2a3545; color:var(--ink); }
-  body.life .sec-title, body.life .teardown-intro h3, body.life h2, body.life h3{ color:var(--ink); }
-  body.life .method-strip, body.life .method-cell{ border-color:#243040; }
-  body.life .contact-card{ background:#1a222d; border-color:#2a3545; }
-  body.life .pill{ background:#121820; border-color:#2a3545; }
-  body.life .shaped{ border-color:#243040; }
-  body.life .shaped-list li{ border-color:#243040; }
-  @media (max-width: 720px){
-    .life-toggle{ right:12px; bottom:20px; padding:14px 9px; font-size:10px; }
-    .navlinks{ display:none; }
-    .hero h1{ font-size:32px; }
-    .method-strip{ flex-direction:column; }
-    .method-cell{ border-right:none; border-bottom:1px solid var(--line); padding:16px 0; }
-    .method-cell:first-child{ padding-top:0; }
-    .method-cell:last-child{ border-bottom:none; padding-bottom:0; padding-left:0; }
-    .case-grid, .teardown-grid, .about-grid, .contact-grid, .shaped-grid{ grid-template-columns:1fr; }
-    .case{ padding:22px; }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .portrait .ring,.marquee .track{animation:none}
+    .js .reveal.pending{opacity:1;transform:none}
+    .btn:hover,.case:hover{transform:none}
   }
 </style>
 </head>
 <body>
+<script>if(document.documentElement.classList.contains('life-pre')){document.body.classList.add('life')}document.documentElement.classList.add('js')</script>
 <div id="scroll-progress"></div>
-<button class="life-toggle" id="lifeToggle" type="button" aria-pressed="false" title="Toggle life mode">Ignite</button>
+<button class="life-toggle" id="lifeToggle" type="button" aria-pressed="true" title="Switch light or dark">Calm</button>
+
 <header>
-  <div class="nav">
-    <a href="#top" class="mark"><span class="glyph">JT</span> Jolly Tenorio</a>
-    <div class="navlinks">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="glyph">JT</span> Jolly Tenorio</a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#featured">Hoops AI</a>
+      <a href="#videos">Video ads</a>
       <a href="#work">Work</a>
+      <a href="#process">Process</a>
       <a href="#about">About</a>
-      <a href="#contact" class="cta">Get in touch</a>
-    </div>
+      <a href="#contact" class="btn primary small">Contact</a>
+    </nav>
   </div>
 </header>
-<div id="top" class="wrap">
-  <div class="hero">
-    <span class="eyebrow">DIRECT RESPONSE COPYWRITER & CREATIVE STRATEGIST</span>
-    <h1>Your next creative strategist.</h1>
-    <p class="lede">I take apart what brands are running, and rebuild it into creative worth testing.</p>
-    <p class="support">100+ Meta ads torn down. Full creative systems for real DTC brands: research, angles, hooks, and scripts ready to test. Research first, strategy second, creative last.</p>
-    <div class="hero-ctas">
-      <a href="#work" class="btn primary">See the work</a>
-      <a href="#contact" class="btn ghost">Get in touch</a>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="label">Creative strategist · Direct response copywriter</span>
+        <p class="name" aria-label="Jolly Tenorio">Jolly<span>Tenorio</span></p>
+        <h1>I write ads that make your customer feel understood before they ever see the product.</h1>
+        <p class="lede">I take apart what brands are running, find the angle their competitors missed, and rebuild it into hooks, scripts and briefs your team can film straight away.</p>
+        <div class="hero-ctas">
+          <a href="#featured" class="btn primary">See the work →</a>
+          <button class="btn" type="button" data-copy="tjollydaniel@gmail.com">Copy my email</button>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="ring"></div>
+        <div class="photo">
+          <img src="photo.jpg" alt="Jolly Daniel Tenorio" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'initials',textContent:'JT'}))">
+        </div>
+        <div class="status"><i></i>Open to work · Remote</div>
+      </div>
     </div>
-    <div class="method-strip">
-      <div class="method-cell">
-        <span class="method-num">01</span>
-        <h3>Customer Research</h3>
-        <p>Reviews, forums, and competitor messaging. Finding the language customers already use.</p>
-      </div>
-      <div class="method-cell">
-        <span class="method-num">02</span>
-        <h3>Creative Strategy</h3>
-        <p>Angles, offer positioning, and a messaging hierarchy built from that research.</p>
-      </div>
-      <div class="method-cell">
-        <span class="method-num">03</span>
-        <h3>Copy & Concepts</h3>
-        <p>Ads, emails, and creative concepts written scene by scene, ready to test.</p>
-      </div>
+
+    <div class="numbers reveal">
+      <div><b data-count="100" data-suffix="+">100+</b><span>Meta ads torn down</span></div>
+      <div><b data-count="3">3</b><span>Full case studies</span></div>
+      <div><b data-count="15">15</b><span>Hooks written in this portfolio</span></div>
+      <div><b data-count="2">2</b><span>AI video ad demos</span></div>
+    </div>
+    <p class="honest">Everything here is spec work and independent research, built the way I would run a live account.</p>
+  </div>
+
+  <div class="marquee" aria-label="Hooks I've written">
+    <div class="track">
+      <em>HOOKS I'VE WRITTEN</em>
+      <span>As a D1 basketball player, I'm done gatekeeping this.</span>
+      <span>Where did that guy go? The one who never ran out of energy?</span>
+      <span>I survived labor, but my skin didn't.</span>
+      <span>You have one summer to go from getting cut to making JV.</span>
+      <span>I almost didn't buy this. Here's why.</span>
+      <span>I keep saying tomorrow, but tomorrow looks the same.</span>
+      <span>Glowing in the morning, completely dull by the afternoon.</span>
+      <span>My 30 day jumper transformation. Zero trainer needed.</span>
+      <em>HOOKS I'VE WRITTEN</em>
+      <span>As a D1 basketball player, I'm done gatekeeping this.</span>
+      <span>Where did that guy go? The one who never ran out of energy?</span>
+      <span>I survived labor, but my skin didn't.</span>
+      <span>You have one summer to go from getting cut to making JV.</span>
+      <span>I almost didn't buy this. Here's why.</span>
+      <span>I keep saying tomorrow, but tomorrow looks the same.</span>
+      <span>Glowing in the morning, completely dull by the afternoon.</span>
+      <span>My 30 day jumper transformation. Zero trainer needed.</span>
     </div>
   </div>
-</div>
-<section id="work" class="alt">
+
   <div class="wrap">
-    <span class="sec-label">SELECTED WORK</span>
-    <h2 class="sec-title">Case studies and teardowns</h2>
-    <p class="sec-intro">Real DTC brands. Full process: customer research, angle, hooks, scripts. Built the way I would run it on a live account.</p>
-    <div class="case">
-      <div class="case-top">
-        <div class="case-avatar">PC</div>
-        <div>
-          <h3>The Purest Co.</h3>
-          <span class="tag">DTC Supplements · Collagen Glow Berries · Product-level concepts</span>
-        </div>
+    <!-- FEATURED: HOOPS AI -->
+    <section id="featured">
+      <div class="sec-head reveal">
+        <span class="label">Latest case study</span>
+        <h2>Hoops AI: two Meta ads for an AI basketball coach</h2>
+        <p>A creative strategy test project. Two paid Meta ad scripts featuring cofounder Roi, a D1 basketball player, with hooks, full scripts, and filming and editing direction.</p>
       </div>
-      <p>Two TOFU, problem-aware concepts for Collagen Glow Berries: postpartum breakouts and dull, tired-looking skin, with full hooks, scripts, and visual direction.</p>
-      <div class="case-grid">
-        <div class="case-block">
-          <h4>What I found</h4>
-          <p>Avatars already tried topical-only fixes. The real tension is glow and firmness from within, plus feeling invisible or "tired" after kids and daily stress.</p>
-        </div>
-        <div class="case-block">
-          <h4>What I proposed</h4>
-          <p>Mom-to-mom and "you look tired" opens, failed-path acknowledgment, product late, soft proof + 90-day risk reversal.</p>
-        </div>
-      </div>
-      <div class="finding">
-        <span class="flabel">The insight it turned on</span>
-        Topical skincare fixed the surface. It didn't bring back the glow or firmness other people used to notice. So name that gap before the product shows up.
-      </div>
-      <a href="./purest-co.html" class="case-link">Read the full case study →</a>
-    </div>
-    <div class="case">
-      <div class="case-top">
-        <div class="case-avatar">MM</div>
-        <div>
-          <h3>MarsMen</h3>
-          <span class="tag">DTC Men's Health · Song ad concept · Problem-aware</span>
-        </div>
-      </div>
-      <p>Song ad for Ben, 35: office dad who lost his drive and keeps landing in the same place when he tries to change. Hooks, lyrics, month-by-month arc, CTA, and editor notes.</p>
-      <div class="case-grid">
-        <div class="case-block">
-          <h4>What I found</h4>
-          <p>The tension is the loop, not the lab claim. Try to change, fail, feel emptier. Everyday recognition beats athlete aspiration for this avatar.</p>
-        </div>
-        <div class="case-block">
-          <h4>What I proposed</h4>
-          <p>Dark-pop song ad. Product late. Day-1 doubt allowed. Gradual energy and presence with family over three months.</p>
-        </div>
-      </div>
-      <div class="finding">
-        <span class="flabel">The insight it turned on</span>
-        "Where did that guy go?" lands harder than "boost your testosterone." Name the private loop first.
-      </div>
-      <a href="./marsmen.html" class="case-link">Read the full case study →</a>
-    </div>
-    <div class="teardown-intro">
-      <h3>Ad teardowns</h3>
-      <p>Shorter competitive reports focused on what is working, what is weak, and where the opportunity sits.</p>
-    </div>
-    <div class="teardown-grid">
-      <div class="teardown-card">
-        <span class="tag">SaaS · Project Management</span>
-        <h4>Monday.com</h4>
-        <p>Messaging patterns, offer structure, and the gap between category claims and customer language.</p>
-        <div class="stat">Heavy on features. Light on the real cost of messy work.</div>
-        <a href="./monday-com.html" class="teardown-link">Read the report →</a>
-      </div>
-      <div class="teardown-card">
-        <span class="tag">DTC · Supplements</span>
-        <h4>AgeMate</h4>
-        <p>Offer structure, messaging patterns, and how longevity brands talk to aging concerns.</p>
-        <div class="stat">Strong on science. Room for more emotional language.</div>
-        <a href="./agemate.html" class="teardown-link">Read the report →</a>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="about">
-  <div class="wrap">
-    <span class="sec-label">ABOUT</span>
-    <h2 class="sec-title">How I work</h2>
-    <div class="about-grid">
-      <div>
-        <p>I start with the customer language. Reviews, forums, competitor ads. Then I turn that into angles and hooks that feel true, not invented.</p>
-        <p>Most of my work is independent case studies built the same way I would run a live account: research first, clear hypothesis, testable creative.</p>
-        <p>I'm looking for a junior creative strategist role where I can learn from a strong team and ship work that actually gets tested.</p>
-      </div>
-      <div>
-        <div class="skill-group">
-          <h4>Skills</h4>
-          <div class="pills">
-            <span class="pill">Customer Research</span>
-            <span class="pill">Angle Development</span>
-            <span class="pill">Hook Writing</span>
-            <span class="pill">Ad Scripting</span>
-            <span class="pill">Messaging Hierarchy</span>
-            <span class="pill">Competitive Teardowns</span>
+
+      <article class="feature reveal">
+        <div class="feature-top">
+          <div>
+            <div class="chips"><span class="chip hot">New</span><span class="chip">Founder UGC</span><span class="chip">Player story UGC</span><span class="chip">Meta · 9:16</span></div>
+            <h3>The brand is new, so the ads name the problem before they sell the fix.</h3>
+            <p>Most players don't lack effort. They repeat mistakes nobody points out. Hoops AI watches every rep through the phone camera and gives form feedback while the ball is still in the air.</p>
+            <div class="facts">
+              <div><span class="k">Audience</span><span class="v">Players 10 and up chasing rec league, school teams and varsity, training alone or with a parent</span></div>
+              <div><span class="k">Awareness</span><span class="v">Problem aware, top of funnel</span></div>
+              <div><span class="k">Market</span><span class="v">Sophistication stage 2 to 3</span></div>
+              <div><span class="k">Research</span><span class="v">Meta Ad Library competitors, Reddit reviews, messaging pillars</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="lab-title">
+              <span class="muted-label">Hook lab · tap a hook</span>
+              <div class="tabs" role="tablist" aria-label="Choose an ad">
+                <button role="tab" aria-selected="true" data-ad="0">Ad 01</button>
+                <button role="tab" aria-selected="false" data-ad="1">Ad 02</button>
+              </div>
+            </div>
+            <div class="tabs" id="hookTabs" role="tablist" aria-label="Choose a hook"></div>
+            <div class="phone" aria-live="polite">
+              <span class="muted-label" id="hookType">Insider</span>
+              <p class="hookline" id="hookLine"></p>
+              <p class="why" id="hookWhy"></p>
+              <div class="meter">Pattern interrupt <b id="m1"></b></div>
+              <div class="meter">Specificity <b id="m2"></b></div>
+            </div>
           </div>
         </div>
-        <div class="skill-group">
-          <h4>Tools</h4>
-          <div class="pills">
-            <span class="pill">Meta Ad Library</span>
-            <span class="pill">ChatGPT</span>
-            <span class="pill">Claude</span>
-            <span class="pill">Canva</span>
-            <span class="pill">CapCut</span>
+        <div class="feature-bottom">
+          <div>
+            <span class="label">Ad 01 · Founder UGC · 40 sec</span>
+            <h4>"I'm done gatekeeping this."</h4>
+            <p>Roi admits he still trains every day, names the real reason players stall, then shows the app catching the mistake mid shot.</p>
+          </div>
+          <div>
+            <span class="label">Ad 02 · Player story · 45 sec</span>
+            <h4>"One summer to make JV."</h4>
+            <p>Based on a real review: a 16 year old training alone with no one watching his shot. Message: don't just put in more reps, learn from them.</p>
           </div>
         </div>
+        <div class="feature-foot">
+          <span class="muted-label">Full scripts · shot lists · editing notes · references</span>
+          <a href="./hoops-ai.html" class="btn primary">Read the full case study →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIDEO ADS -->
+    <section id="videos">
+      <div class="sec-head reveal">
+        <span class="label">Video ads</span>
+        <h2>Concepts I turned into AI video demos</h2>
+        <p>Scripts are easier to judge when you can watch them. I produced these demos to show pacing, visuals and tone.</p>
+      </div>
+      <div class="vids">
+        <article class="vid reveal">
+          <div class="media"><video controls preload="none" playsinline poster="poster.jpg"><source src="skeptic-demo.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+          <div class="body">
+            <span class="label">The Purest Co. · Collagen Glow Berries</span>
+            <h3>"The Skeptic"</h3>
+            <div class="row"><span class="muted-label">Why I wrote it</span><p>Buyers in this space have already tried topical fixes and distrust miracle claims. Opening with doubt matches what they already feel.</p></div>
+            <div class="row"><span class="muted-label">Hypothesis</span><p>A creator who almost didn't buy will hold skeptical viewers longer than a creator who opens with praise.</p></div>
+          </div>
+          <div class="actions"><a class="more" href="./purest-co.html">Read the case study →</a></div>
+        </article>
+        <article class="vid reveal">
+          <div class="media"><video controls preload="none" playsinline poster="poster-marsmen.jpg"><source src="drive-back-demo.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+          <div class="body">
+            <span class="label">MarsMen · Men's health</span>
+            <h3>"I Want My Drive Back"</h3>
+            <div class="row"><span class="muted-label">Why I wrote it</span><p>The real tension is the loop: try to change, fail, feel emptier. A song ad lets that loop play out without sounding like a lecture.</p></div>
+            <div class="row"><span class="muted-label">Hypothesis</span><p>"Where did that guy go?" will land harder than any lab claim, because the viewer recognizes himself first.</p></div>
+          </div>
+          <div class="actions"><a class="more" href="./marsmen.html">Read the case study →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- OTHER WORK -->
+    <section id="work">
+      <div class="sec-head reveal">
+        <span class="label">More work</span>
+        <h2>Case studies and teardowns</h2>
+        <p>Full process every time: customer research, angle, hooks, scripts.</p>
+      </div>
+      <div class="work-grid">
+        <article class="case reveal">
+          <div class="case-top"><span class="avatar">PC</span><div><h3>The Purest Co.</h3><small>DTC supplements · Collagen Glow Berries</small></div></div>
+          <p>Two top of funnel, problem aware concepts: postpartum breakouts, and dull, tired looking skin. Full hooks, scripts and visual direction.</p>
+          <p class="insight">Topical skincare fixed the surface. It didn't bring back the glow other people used to notice. Name that gap before the product shows up.</p>
+          <div class="links"><a href="./purest-co.html">Case study →</a><a href="./purest-co-insight-report.html">Insight report →</a></div>
+        </article>
+        <article class="case reveal">
+          <div class="case-top"><span class="avatar">MM</span><div><h3>MarsMen</h3><small>DTC men's health · Song ad concept</small></div></div>
+          <p>A song ad for Ben, 35: an office dad who lost his drive and keeps landing in the same place. Hooks, lyrics, a month by month arc, CTA and editor notes.</p>
+          <p class="insight">"Where did that guy go?" lands harder than "boost your testosterone." Name the private loop first.</p>
+          <div class="links"><a href="./marsmen.html">Case study →</a><a href="./marsmen-insight-report.html">Insight report →</a><a href="./marsmen-teardown.html">Teardown →</a></div>
+        </article>
+      </div>
+      <div class="teardowns">
+        <article class="teardown reveal">
+          <span class="label">SaaS · Project management</span>
+          <h4>Monday.com teardown</h4>
+          <p>Messaging patterns, offer structure, and the gap between category claims and customer language.</p>
+          <div class="stat">Heavy on features. Light on the real cost of messy work.</div>
+          <a class="more" href="./monday-com.html">Read the report →</a>
+        </article>
+        <article class="teardown reveal">
+          <span class="label">DTC · Supplements</span>
+          <h4>AgeMate teardown</h4>
+          <p>Offer structure, messaging patterns, and how longevity brands talk about aging.</p>
+          <div class="stat">Strong on science. Room for more emotional language.</div>
+          <a class="more" href="./agemate.html">Read the report →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="sec-head reveal">
+        <span class="label">How I work</span>
+        <h2>Research first, strategy second, creative last</h2>
+        <p>Every concept on this site went through the same four steps.</p>
+      </div>
+      <div class="process reveal">
+        <div class="step"><span class="n">01</span><h3>Competitor research</h3><p>Pull what's running in the Meta Ad Library and note the patterns that keep showing up in winning ads.</p></div>
+        <div class="step"><span class="n">02</span><h3>Customer research</h3><div class="tags"><span class="chip">Reddit</span><span class="chip">Reviews</span><span class="chip">Forums</span></div><p>Find the pains, desires and exact words the customer already uses.</p></div>
+        <div class="step"><span class="n">03</span><h3>Angle & hooks</h3><p>Map awareness and market sophistication, pick one belief to shift, then write three hooks per concept.</p></div>
+        <div class="step"><span class="n">04</span><h3>Scripts & briefs</h3><p>Line by line scripts with a visual for every line, plus lighting, framing, B roll and editing notes.</p></div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section id="principles">
+      <div class="sec-head reveal">
+        <span class="label">Principles</span>
+        <h2>Hills I'll die on</h2>
+      </div>
+      <div class="principles">
+        <div class="principle reveal"><span class="q">“</span><h3>Ads should perform, not just look good.</h3><p>A pretty ad that nobody stops for is still a loss. The hook and the angle come before the aesthetics.</p></div>
+        <div class="principle reveal"><span class="q">“</span><h3>The customer already wrote the best line.</h3><p>The strongest copy usually comes from a review, a Reddit thread or a comment. My job is to find it first.</p></div>
+        <div class="principle reveal"><span class="q">“</span><h3>Every loss is a lesson.</h3><p>Test one thing at a time. A loss with a clear reason teaches more than a win nobody can explain.</p></div>
+      </div>
+    </section>
+
+    <!-- SHAPED -->
+    <section id="learning">
+      <div class="sec-head reveal">
+        <span class="label">Where I learned</span>
+        <h2>What shaped how I work</h2>
+        <p>The books I've read and the people I learn from.</p>
+      </div>
+      <div class="shaped">
+        <div class="books">
+          <div class="book reveal"><img src="book-breakthrough-advertising.jpg" alt="Breakthrough Advertising cover"><div><h4>Breakthrough Advertising</h4><p>Eugene M. Schwartz. A copywriting classic on mass desire and market awareness.</p></div></div>
+          <div class="book reveal"><img src="book-think-and-grow-rich.jpg" alt="Think and Grow Rich cover"><div><h4>Think and Grow Rich</h4><p>Napoleon Hill. A classic on mindset, definite goals and persistence.</p></div></div>
+        </div>
+        <div>
+          <div class="people">
+            <div class="person reveal"><img src="person-alex-hormozi.jpg" alt="Alex Hormozi"><div><h4>Alex Hormozi</h4><p>Scaling and marketing</p></div></div>
+            <div class="person reveal"><img src="person-tyson-4d.jpg" alt="Tyson 4D"><div><h4>Tyson 4D</h4><p>Writing persuasive content</p></div></div>
+            <div class="person reveal"><img src="person-dara-denney.jpg" alt="Dara Denney"><div><h4>Dara Denney</h4><p>Reading performance data</p></div></div>
+          </div>
+          <p class="fine">I learn from their public videos, courses and books. This is not an endorsement or an affiliation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="sec-head reveal">
+        <span class="label">About</span>
+        <h2>Who I am</h2>
+      </div>
+      <div class="about">
+        <div class="copy reveal">
+          <p>I'm Jolly, a creative strategist and direct response copywriter. I start with customer language: reviews, forums and competitor ads. Then I turn it into angles and hooks that feel true, not invented.</p>
+          <p>Most of my work is independent case studies built the same way I would run a live account: research first, a clear hypothesis, and creative that's ready to test.</p>
+          <p>I'm looking for a creative strategist role where I can learn from a strong team and ship work that actually gets tested.</p>
+          <div class="hero-ctas"><a class="btn" href="resume.pdf" target="_blank" rel="noopener">View my resume</a></div>
+        </div>
+        <div class="skillset reveal">
+          <div><span class="muted-label">Skills</span><div class="pills" style="margin-top:10px"><span class="pill">Customer research</span><span class="pill">Angle development</span><span class="pill">Hook writing</span><span class="pill">UGC & founder scripts</span><span class="pill">Messaging hierarchy</span><span class="pill">Competitive teardowns</span><span class="pill">Creative briefs</span></div></div>
+          <div><span class="muted-label">Tools</span><div class="pills" style="margin-top:10px"><span class="pill">Meta Ad Library</span><span class="pill">ChatGPT</span><span class="pill">Claude</span><span class="pill">Canva</span><span class="pill">CapCut</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <div id="contact" class="contact reveal">
+      <span class="label">Contact</span>
+      <h2>Let's find your<br><span>next winner</span></h2>
+      <p>Open to creative strategist and performance copywriter roles, part time or full time. Remote preferred.</p>
+      <div class="contact-grid">
+        <div class="c-card"><span class="muted-label">Email</span><span class="val">tjollydaniel@gmail.com</span><div class="acts"><button class="btn small primary" type="button" data-copy="tjollydaniel@gmail.com">Copy</button><a class="btn small" href="mailto:tjollydaniel@gmail.com">Email me</a></div></div>
+        <div class="c-card"><span class="muted-label">LinkedIn</span><span class="val">Jolly Daniel Tenorio</span><div class="acts"><a class="btn small" href="https://www.linkedin.com/in/jolly-daniel-tenorio-94a239416" target="_blank" rel="noopener">Connect</a></div></div>
+        <div class="c-card"><span class="muted-label">Resume</span><span class="val">PDF or Google Doc</span><div class="acts"><a class="btn small" href="resume.pdf" target="_blank" rel="noopener">PDF</a><a class="btn small" href="https://docs.google.com/document/d/1nbKljvhBgs624KhmjdCryDlY16UyGuy0wbvwzIged-g/edit" target="_blank" rel="noopener">Google Doc</a></div></div>
       </div>
     </div>
   </div>
-</section>
-<section id="contact" class="alt">
-  <div class="wrap">
-    <span class="sec-label">CONTACT</span>
-    <h2 class="sec-title">Let's talk</h2>
-    <p class="sec-intro">Open to junior creative strategist and performance copywriter roles. Remote preferred.</p>
-    <div class="contact-grid">
-      <a href="mailto:tjollydaniel@gmail.com" class="contact-card">
-        <h4>Email</h4>
-        <div class="val">tjollydaniel@gmail.com</div>
-      </a>
-      <a href="https://daniel-rgb-star.github.io/Jolly-s-Portfolio/" class="contact-card">
-        <h4>Portfolio</h4>
-        <div class="val">View site</div>
-      </a>
-      <a href="https://www.linkedin.com/in/jolly-daniel-tenorio-94a239416" class="contact-card">
-        <h4>LinkedIn</h4>
-        <div class="val">Connect</div>
-      </a>
-      <a href="https://docs.google.com/document/d/1nbKljvhBgs624KhmjdCryDlY16UyGuy0wbvwzIged-g/edit" class="contact-card">
-        <h4>Resume</h4>
-        <div class="val">Google Doc</div>
-      </a>
-    </div>
-  </div>
-</section>
-<footer>
-  <p>© 2026 Jolly Daniel Tenorio</p>
-</footer>
+</main>
+
+<footer><p>© 2026 Jolly Daniel Tenorio</p></footer>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-  const lifeToggle = document.getElementById('lifeToggle');
-  const body = document.body;
-  const saved = localStorage.getItem('lifeMode');
-  if (saved === 'on') {
-    body.classList.add('life');
-    lifeToggle.textContent = 'Calm';
-    lifeToggle.setAttribute('aria-pressed', 'true');
-  }
-  lifeToggle.addEventListener('click', () => {
+  // Theme toggle (shared lifeMode key with the case study pages)
+  const body = document.body, toggle = document.getElementById('lifeToggle');
+  const setLabel = () => { const on = body.classList.contains('life'); toggle.textContent = on ? 'Calm' : 'Ignite'; toggle.setAttribute('aria-pressed', String(on)); };
+  setLabel();
+  toggle.addEventListener('click', () => {
+    document.documentElement.classList.remove('life-pre');
     body.classList.toggle('life');
-    const on = body.classList.contains('life');
-    lifeToggle.textContent = on ? 'Calm' : 'Ignite';
-    lifeToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-    localStorage.setItem('lifeMode', on ? 'on' : 'off');
+    try { localStorage.setItem('lifeMode', body.classList.contains('life') ? 'on' : 'off'); } catch(e){}
+    setLabel();
   });
-  window.addEventListener('scroll', () => {
+
+  // Scroll progress + active nav link
+  const bar = document.getElementById('scroll-progress');
+  const links = [...document.querySelectorAll('.navlinks a[href^="#"]')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const onScroll = () => {
     const h = document.documentElement;
-    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
-    document.getElementById('scroll-progress').style.width = scrolled + '%';
-  });
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    let cur = null; secs.forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Copy buttons + toast
+  const toast = document.getElementById('toast');
+  const showToast = t => { toast.textContent = t; toast.classList.add('show'); clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.classList.remove('show'), 1800); };
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.copy;
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => showToast('Email copied')).catch(() => showToast(v));
+  }));
+
+  // Hook lab
+  const ADS = [
+    [
+      {type:'Insider', t:"As a D1 basketball player, I'm done gatekeeping this.", w:"Borrows Roi's authority and opens a curiosity gap: what has a D1 player been keeping to himself?", a:85, b:55},
+      {type:'Specific', t:"As a D1 hooper, I'm done gatekeeping the app that calls out my shot mistakes mid air.", w:"Same authority, but names the mechanism up front, so it filters for players who care about their shot.", a:70, b:90},
+      {type:'Transformation', t:"My 30 day jumper transformation. Zero trainer needed.", w:"Promises a visible result and removes the biggest objection: the cost of a private trainer.", a:65, b:80}
+    ],
+    [
+      {type:'Stakes', t:"You have one summer to go from getting cut to making JV, and you're spending it dribbling around plastic cones?", w:"Calls out the exact situation and the deadline. Any player with tryouts coming feels it.", a:80, b:90},
+      {type:'Contrarian', t:"If a 16 year old only has one summer to make JV, I'm banning him from 90% of the drills he sees on TikTok.", w:"Challenges a habit the audience already has, which earns a second look.", a:95, b:75},
+      {type:'Story', t:"I came across a 16 year old who's trying to make his JV team. He's got one summer to get ready.", w:"A softer story open that works for parents as well as players, and lets the narrative carry the ad.", a:55, b:70}
+    ]
+  ];
+  const adTabs = document.querySelectorAll('[data-ad]'), hookTabs = document.getElementById('hookTabs');
+  const hl = document.getElementById('hookLine'), hw = document.getElementById('hookWhy'), ht = document.getElementById('hookType');
+  const m1 = document.getElementById('m1'), m2 = document.getElementById('m2');
+  let ad = 0;
+  const showHook = i => {
+    [...hookTabs.children].forEach((b,j) => b.setAttribute('aria-selected', String(i===j)));
+    const h = ADS[ad][i]; hl.textContent = '"' + h.t + '"'; hw.textContent = h.w; ht.textContent = h.type + ' hook';
+    m1.style.setProperty('--w', h.a + '%'); m2.style.setProperty('--w', h.b + '%');
+  };
+  const showAd = a => {
+    ad = a; adTabs.forEach((b,j) => b.setAttribute('aria-selected', String(a===j)));
+    hookTabs.innerHTML = '';
+    ADS[a].forEach((h,i) => { const b = document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.textContent = 'Hook ' + 'ABC'[i]; b.onclick = () => showHook(i); hookTabs.appendChild(b); });
+    showHook(0);
+  };
+  adTabs.forEach((b,j) => b.addEventListener('click', () => showAd(j)));
+  showAd(0);
+
+  // Only one video plays at a time
+  const vids = document.querySelectorAll('video');
+  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
+
+  // Reveal on scroll + count up (content stays visible without JS)
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    const els = document.querySelectorAll('.reveal');
+    els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pending'); });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el => io.observe(el));
+    const nums = document.querySelectorAll('[data-count]');
+    const nio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; nio.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+      const tick = t => { const p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), {threshold:.6});
+    nums.forEach(n => nio.observe(n));
+  }
 </script>
 </body>
 </html>
