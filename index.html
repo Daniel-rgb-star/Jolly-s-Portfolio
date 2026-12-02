@@ -89,6 +89,22 @@
   .numbers span{font-size:13.5px;color:var(--ink-dim)}
   .honest{font-size:13px;color:var(--ink-faint);margin-top:12px}
 
+  /* static ads */
+  .statics{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .static{margin:0;display:grid;gap:14px;align-content:start;min-width:0}
+  .static .zoom{display:block;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;transition:transform .25s ease,border-color .25s,box-shadow .3s}
+  .static .zoom:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+  .static img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+  .static figcaption{display:grid;gap:6px}
+  .static figcaption b{font-family:var(--f-head);font-size:17px;line-height:1.25;color:var(--ink)}
+  .static figcaption p{font-size:14px}
+  dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(560px,calc(100vw - 32px));width:100%}
+  dialog.lightbox::backdrop{background:rgba(5,7,10,.85);backdrop-filter:blur(4px)}
+  .lightbox img{display:block;width:100%;height:auto;max-height:calc(100vh - 100px);object-fit:contain;border-radius:14px}
+  .lightbox .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+  .lightbox .bar button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-family:var(--f-mono);font-size:12px;font-weight:600;cursor:pointer}
+  @media (max-width:960px){.statics{grid-template-columns:1fr 1fr}}
+
   /* case study chooser */
   dialog.chooser{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:0;width:min(520px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(0,0,0,.45)}
   dialog.chooser::backdrop{background:rgba(5,7,10,.7);backdrop-filter:blur(4px)}
@@ -276,8 +292,9 @@
   <div class="wrap nav">
     <a href="#top" class="brand"><span class="glyph"><img src="photo.webp" alt="" onerror="this.replaceWith('JT')"></span> Jolly Tenorio</a>
     <nav class="navlinks" aria-label="Sections">
-      <a href="#featured">Hoops AI</a>
+      <a href="#featured">Latest</a>
       <a href="#work">Work</a>
+      <a href="#statics">Statics</a>
       <a href="#process">Process</a>
       <a href="#about">About</a>
       <a href="#contact" class="btn primary small">Contact</a>
@@ -310,10 +327,65 @@
   </div>
 
   <div class="wrap">
-    <!-- FEATURED: HOOPS AI -->
+    <!-- FEATURED: JOLLIE + HOOPS AI -->
     <section id="featured">
       <div class="sec-head reveal">
-        <span class="label">Latest case study</span>
+        <span class="label">Latest case studies</span>
+        <h2>Jollie: a Filipina UGC review for a collagen jelly stick</h2>
+        <p>A creator brief built on a teardown of 240 Jollie ads in the Meta Ad Library. One UGC script written in Taglish, with an English version, three hooks and production notes.</p>
+      </div>
+
+      <article class="feature reveal" id="jollie">
+        <div class="feature-top">
+          <div>
+            <div class="chips"><span class="chip hot">New</span><span class="chip">Creator UGC</span><span class="chip">Taglish</span><span class="chip">Meta · 9:16</span></div>
+            <h3>People don't quit collagen because it fails. They quit because the powder is a chore.</h3>
+            <p>Jollie turns collagen into a jelly stick you open and eat. The ad shows a Filipina creator eating it like a snack, so the habit looks effortless before any benefit is named.</p>
+            <div class="facts">
+              <div><span class="k">Audience</span><span class="v">Women around 25 who are starting to lose collagen and want support, but can't stick to powder mixes</span></div>
+              <div><span class="k">Awareness</span><span class="v">Solution aware, middle of funnel</span></div>
+              <div><span class="k">Market</span><span class="v">Sophistication stage 2 to 3</span></div>
+              <div><span class="k">Research</span><span class="v">240 ads from the Meta Ad Library: formats, copy, personas, offer and positioning</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="lab-title"><span class="muted-label">Hooks · Taglish with translation</span></div>
+            <div class="phone">
+              <span class="muted-label">Hook 1 · eats the peach stick in one go</span>
+              <p class="hookline" style="min-height:0">"Yun na yun, ganun lang."</p>
+              <p class="why">That's it, that easy.</p>
+            </div>
+            <div class="phone" style="margin-top:12px">
+              <span class="muted-label">Hook 2 · squeezes the stick, close on the jelly</span>
+              <p class="hookline" style="min-height:0">"Para ka lang kumakain ng Jelly Ace."</p>
+              <p class="why">It's just like eating Jelly Ace.</p>
+            </div>
+            <div class="phone" style="margin-top:12px">
+              <span class="muted-label">Hook 3 · mukbang framing, mic close</span>
+              <p class="hookline" style="min-height:0">"Mmm, lasang lasa mo yung pagka peach niya."</p>
+              <p class="why">You can really taste the peach.</p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-bottom">
+          <div>
+            <span class="label">Why a Filipina creator</span>
+            <h4>Write for the customer you understand best.</h4>
+            <p>Jollie already leans on creator reviews. I kept that format and the brand's messaging, then cast a Filipina creator because I know the problem firsthand: saggy, flaky, flat looking skin and the wish for that Korean glass skin look.</p>
+          </div>
+          <div>
+            <span class="label">Performance note</span>
+            <h4>"If it sounds like reading, reshoot it."</h4>
+            <p>The creator gets the beats, not the exact words. She should stumble once and keep going, and say it the way she would tell a friend.</p>
+          </div>
+        </div>
+        <div class="feature-foot">
+          <span class="muted-label">Brief · Taglish and English script · hooks · production notes</span>
+          <button type="button" class="btn primary" data-case="jollie">Read the full case study →</button>
+        </div>
+      </article>
+
+      <div class="sec-head reveal" style="margin-top:72px">
         <h2>Hoops AI: two Meta ads for an AI basketball coach</h2>
         <p>A creative strategy test project. Two paid Meta ad scripts featuring cofounder Roi, a D1 basketball player, with hooks, full scripts, and filming and editing direction.</p>
       </div>
@@ -321,7 +393,7 @@
       <article class="feature reveal">
         <div class="feature-top">
           <div>
-            <div class="chips"><span class="chip hot">New</span><span class="chip">Founder UGC</span><span class="chip">Player story UGC</span><span class="chip">Meta · 9:16</span></div>
+            <div class="chips"><span class="chip">Founder UGC</span><span class="chip">Player story UGC</span><span class="chip">Meta · 9:16</span></div>
             <h3>The brand is new, so the ads name the problem before they sell the fix.</h3>
             <p>Most players don't lack effort. They repeat mistakes nobody points out. Hoops AI watches every rep through the phone camera and gives form feedback while the ball is still in the air.</p>
             <div class="facts">
@@ -404,6 +476,33 @@
           <div class="stat">Strong on science. Room for more emotional language.</div>
           <a class="more" href="./agemate.html">Read the report →</a>
         </article>
+      </div>
+    </section>
+
+    <!-- STATIC ADS -->
+    <section id="statics">
+      <div class="sec-head reveal">
+        <span class="label">Static ads</span>
+        <h2>Four Jollie statics, four different jobs</h2>
+        <p>Bonus concepts from the Jollie brief. Each static attacks a different reason people stop taking collagen, or never start. Tap one to see it full size.</p>
+      </div>
+      <div class="statics">
+        <figure class="static reveal">
+          <button type="button" class="zoom" data-full="jollie-static-1.png"><img src="jollie-static-1.png" alt="Jollie static: Most collagen dies in the cabinet. A grey powder tub labelled bought in March, used 11 times, beside a Jollie stick labelled opened this morning, day 41 in a row." loading="lazy" width="1080" height="1350"></button>
+          <figcaption><span class="label">Concept 1 · The cabinet</span><b>Most collagen dies in the cabinet.</b><p>Blames the format, not the buyer. The powder tub is the enemy, the stick is the habit she actually keeps.</p></figcaption>
+        </figure>
+        <figure class="static reveal">
+          <button type="button" class="zoom" data-full="jollie-static-2.png"><img src="jollie-static-2.png" alt="Jollie static: Tear, eat, done. Three numbered cards show the stick sealed, opened and finished, with a Try the jelly stick button." loading="lazy" width="1080" height="1350"></button>
+          <figcaption><span class="label">Concept 2 · Tear, eat, done</span><b>Three steps, nothing to mix.</b><p>Shows how easy it is instead of saying it. The whole routine fits in three cards.</p></figcaption>
+        </figure>
+        <figure class="static reveal">
+          <button type="button" class="zoom" data-full="jollie-static-3.png"><img src="jollie-static-3.png" alt="Jollie static: Hair, skin, nails. Five ticked pills list the actives beside the pack, with a 90 day money back guarantee strip." loading="lazy" width="1080" height="1350"></button>
+          <figcaption><span class="label">Concept 3 · Hair, skin, nails</span><b>Every active, one glance.</b><p>For the buyer who compares labels. Lists what's inside and closes with the 90 day guarantee.</p></figcaption>
+        </figure>
+        <figure class="static reveal">
+          <button type="button" class="zoom" data-full="jollie-static-4.png"><img src="jollie-static-4.png" alt="Jollie static: Peach. The collagen that tastes like a snack, not a supplement. A cut peach beside the peach stick and a mango, strawberry, peach flavour selector." loading="lazy" width="1080" height="1350"></button>
+          <figcaption><span class="label">Concept 4 · Peach</span><b>A snack, not a supplement.</b><p>Sells taste first. The flavour selector hints there is one for everyone.</p></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -497,6 +596,11 @@
 <footer><p>© 2026 Jolly Daniel Tenorio</p></footer>
 <div class="toast" id="toast" role="status"></div>
 
+<dialog class="lightbox" id="lightbox" aria-label="Static ad, full size">
+  <img id="lbImg" src="" alt="">
+  <div class="bar"><button type="button" id="lbPrev">← Prev</button><button type="button" id="lbClose">Close ×</button><button type="button" id="lbNext">Next →</button></div>
+</dialog>
+
 <dialog class="chooser" id="chooser" aria-labelledby="chTitle">
   <div class="ch-head">
     <div><span class="label" id="chBrand">Case study</span><h3 id="chTitle">Choose what to open</h3></div>
@@ -568,8 +672,21 @@
   adTabs.forEach((b,j) => b.addEventListener('click', () => showAd(j)));
   showAd(0);
 
+  // Static ads lightbox with prev / next and arrow keys
+  const zooms = [...document.querySelectorAll('.static .zoom')], lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+  let lbI = 0;
+  const showStatic = i => { lbI = (i + zooms.length) % zooms.length; const im = zooms[lbI].querySelector('img'); lbImg.src = zooms[lbI].dataset.full; lbImg.alt = im.alt; };
+  zooms.forEach((z,i) => z.addEventListener('click', () => { showStatic(i); if (lb.showModal) lb.showModal(); }));
+  document.getElementById('lbPrev').onclick = () => showStatic(lbI - 1);
+  document.getElementById('lbNext').onclick = () => showStatic(lbI + 1);
+  document.getElementById('lbClose').onclick = () => lb.close();
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showStatic(lbI - 1); if (e.key === 'ArrowRight') showStatic(lbI + 1); });
+
   // Case study chooser: the work (Google Doc) first, research pages below
   const CASES = {
+    jollie: { brand:'Jollie', doc:'https://docs.google.com/document/d/1bqOfGQeaSfphItrATWEkB_CMPSkPD2fT3Mq3aNPKqa8/edit?usp=sharing',
+      research:[{href:'./jollie-teardown.html', t:'Ad Library teardown', d:'240 ads: formats, copy, personas, offer and positioning'}] },
     hoops: { brand:'Hoops AI', doc:'https://docs.google.com/document/d/1lzSUZUJW9uVRbFDXyhYiEI0JP-nJLQaMn3vZtMy9Uy8/edit?usp=sharing',
       research:[{href:'./hoops-ai.html', t:'Research & strategy breakdown', d:'Audience, customer language, messaging pillars and testing plan'}] },
     purest: { brand:'The Purest Co.', doc:'https://docs.google.com/document/d/1A47EZZyEvQmtB5wyzZIWZ6l5bBVkwyCPkIjLEUjSHZA/edit?usp=sharing',

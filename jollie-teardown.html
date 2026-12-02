@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jollie Ad Library Teardown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plane:#F2F4F7; --surface:#FFFFFF; --surface-2:#FAFBFC;
+  --ink:#16202B; --ink-2:#5A6B7C; --ink-3:#8795A3;
+  --grid:#E3E8EE; --axis:#C2CBD4; --rule:rgba(22,32,43,.11);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --neutral:#AFBAC5;
+  --o1:#84b9f3; --o2:#519ced; --o3:#257de0; --o4:#1b64be; --o5:#0f4a96;
+  --accent:#f47230;
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --maxw:1180px;
+}
+:root[data-theme="dark"]{
+  --plane:#0E1319; --surface:#161D25; --surface-2:#1B232C;
+  --ink:#E8EDF2; --ink-2:#9AA8B5; --ink-3:#73828F;
+  --grid:#263038; --axis:#3C4854; --rule:rgba(255,255,255,.11);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --neutral:#4A5765;
+  --o1:#b6d5f8; --o2:#84b9f3; --o3:#338ced; --o4:#2370cd; --o5:#1757ac;
+  --accent:#e76624;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--plane); color:var(--ink);
+  font-family:var(--serif); font-size:17px; line-height:1.62;
+  font-optical-sizing:auto;
+}
+h1,h2,h3,h4,.ui,th,.num,button,figcaption,caption{font-family:var(--sans)}
+h1,h2,h3,h4{line-height:1.12; letter-spacing:-.021em; margin:0; font-weight:700}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+a{color:var(--s1)}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:60; background:var(--plane);
+  border-bottom:1px solid var(--rule);
+}
+.topbar .wrap{display:flex; align-items:center; gap:20px; height:58px}
+.mark{font-family:var(--sans); font-weight:700; font-size:15px; letter-spacing:-.01em}
+.mark span{color:var(--ink-2); font-weight:500}
+.topnav{margin-left:auto; display:flex; gap:18px; align-items:center}
+.topnav a{
+  font-family:var(--sans); font-size:13.5px; font-weight:500;
+  color:var(--ink-2); text-decoration:none;
+}
+.topnav a:hover{color:var(--ink)}
+.tbtn{
+  font-family:var(--sans); font-size:13px; font-weight:600; cursor:pointer;
+  background:var(--surface); color:var(--ink); border:1px solid var(--rule);
+  border-radius:7px; padding:7px 11px;
+}
+.tbtn:hover{border-color:var(--axis)}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 54px; border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start}
+.kicker{
+  font-family:var(--sans); font-size:13px; font-weight:600; color:var(--accent);
+  margin:0 0 20px;
+}
+.hero h1{font-size:clamp(38px,5.1vw,62px)}
+.hero h1 em{font-style:normal; display:block; color:var(--ink-2); font-weight:400}
+.hero .lede{
+  font-size:19.5px; color:var(--ink-2); margin-top:24px; max-width:46ch;
+}
+.srcline{
+  font-family:var(--sans); font-size:13px; color:var(--ink-3);
+  margin-top:28px; line-height:1.8;
+}
+.srcline b{color:var(--ink-2); font-weight:600}
+
+/* ---------- dot grid hero figure ---------- */
+.figcard{
+  background:var(--surface); border:1px solid var(--rule); border-radius:12px;
+  padding:22px 22px 18px;
+}
+.figcard h3{font-size:15.5px; letter-spacing:-.008em}
+.figcard .sub{font-family:var(--sans); font-size:13px; color:var(--ink-2); margin:5px 0 18px; line-height:1.55}
+.dotgrid{display:grid; grid-template-columns:repeat(20,1fr); gap:3px}
+.dotgrid i{display:block; aspect-ratio:1; border-radius:2px; background:var(--neutral)}
+.legend{display:flex; flex-wrap:wrap; gap:7px 20px; margin-top:18px}
+.legend div{display:flex; align-items:center; gap:7px; font-family:var(--sans); font-size:12.5px; color:var(--ink-2)}
+.legend b{width:10px; height:10px; border-radius:2.5px; flex:none}
+.legend span{color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums}
+
+/* ---------- stat row ---------- */
+.stats{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); border-radius:12px;
+  overflow:hidden; margin:40px 0 0;
+}
+.stat{background:var(--surface); padding:20px 22px}
+.stat .v{font-family:var(--sans); font-size:36px; font-weight:700; letter-spacing:-.03em; line-height:1}
+.stat .k{font-family:var(--sans); font-size:12.5px; color:var(--ink-2); margin-top:9px; line-height:1.45}
+.stat.hl .v{color:var(--accent)}
+
+/* ---------- sections ---------- */
+section.band{padding:66px 0; border-bottom:1px solid var(--rule); scroll-margin-top:72px}
+section.band.alt{background:var(--surface-2)}
+.partbreak{background:var(--ink); color:var(--plane); padding:60px 0; scroll-margin-top:72px}
+.partbreak .n{font-family:var(--sans); font-size:12.5px; font-weight:600; color:var(--accent); display:block; margin-bottom:13px}
+.partbreak h2{font-size:clamp(27px,3.2vw,38px); color:var(--plane)}
+.partbreak p{margin-top:16px; max-width:66ch; font-size:17.5px; opacity:.74}
+:root[data-theme="dark"] .partbreak{background:#060A0E; color:var(--ink)}
+:root[data-theme="dark"] .partbreak h2{color:var(--ink)}
+.toc{border-top:1px solid var(--rule); margin-top:40px; padding-top:26px;
+  display:grid; grid-template-columns:repeat(2,1fr); gap:28px}
+.toc h4{font-family:var(--sans); font-size:12.5px; color:var(--ink-3); font-weight:600; margin:0 0 12px}
+.toc ol{margin:0; padding-left:0; list-style:none; columns:2; column-gap:26px}
+.toc li{font-family:var(--sans); font-size:13.5px; margin-bottom:7px; break-inside:avoid}
+.toc a{color:var(--ink-2); text-decoration:none}
+.toc a:hover{color:var(--ink)}
+.toc a i{font-style:normal; color:var(--ink-3); margin-right:7px; font-variant-numeric:tabular-nums}
+@media (max-width:900px){.toc{grid-template-columns:1fr} .toc ol{columns:1}}
+.shead{max-width:70ch; margin-bottom:38px}
+.shead .n{
+  font-family:var(--sans); font-size:12.5px; font-weight:600; color:var(--ink-3);
+  display:block; margin-bottom:12px;
+}
+.shead h2{font-size:clamp(26px,3vw,35px)}
+.shead p{margin-top:16px; color:var(--ink-2); font-size:18px}
+.prose{max-width:72ch}
+.prose h3{font-size:19px; margin:34px 0 10px}
+.prose h3:first-child{margin-top:0}
+.prose ul{margin:0 0 1em; padding-left:1.15em}
+.prose li{margin-bottom:.45em}
+.prose li::marker{color:var(--ink-3)}
+strong{font-weight:600}
+.quote{
+  font-family:var(--sans); font-size:14.5px; color:var(--ink);
+  background:var(--surface); border-left:2px solid var(--accent);
+  padding:3px 0 3px 13px; display:inline-block; margin:2px 0;
+}
+
+/* ---------- two-col ---------- */
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start}
+.cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:28px; align-items:start}
+
+/* ---------- charts ---------- */
+.chart{width:100%; display:block; overflow:visible}
+.chart text{font-family:var(--sans)}
+.ax-lbl{font-size:11.5px; fill:var(--ink-2)}
+.ax-ttl{font-size:11.5px; fill:var(--ink-2); font-weight:500}
+.val-lbl{font-size:11.5px; fill:var(--ink); font-weight:600}
+.gridline{stroke:var(--grid); stroke-width:1}
+.baseline{stroke:var(--axis); stroke-width:1}
+.mark-hit{fill:transparent; cursor:pointer}
+.mark-hit:focus-visible{outline:2px solid var(--s1); outline-offset:2px}
+figure{margin:0}
+figcaption{font-size:12.5px; color:var(--ink-2); margin-top:14px; line-height:1.55; max-width:62ch}
+
+/* ---------- segmented bar ---------- */
+.segbar{display:flex; height:46px; border-radius:7px; overflow:hidden; gap:2px; background:var(--surface)}
+.segbar div{display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-size:13px; font-weight:600; color:#fff}
+
+/* ---------- tables ---------- */
+details.tbl{margin-top:18px}
+details.tbl summary{
+  font-family:var(--sans); font-size:12.5px; font-weight:600; color:var(--ink-2);
+  cursor:pointer; padding:6px 0;
+}
+details.tbl summary:hover{color:var(--ink)}
+table{border-collapse:collapse; width:100%; font-family:var(--sans); font-size:13px}
+caption{text-align:left; font-size:12.5px; color:var(--ink-2); padding-bottom:9px}
+th,td{text-align:left; padding:8px 12px 8px 0; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-weight:600; color:var(--ink-2); font-size:12px; white-space:nowrap}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; padding-right:16px}
+tbody tr:hover{background:var(--surface-2)}
+.scroller{overflow-x:auto; -webkit-overflow-scrolling:touch}
+
+/* ---------- callout ---------- */
+.callout{
+  background:var(--surface); border:1px solid var(--rule); border-left:3px solid var(--accent);
+  border-radius:9px; padding:20px 22px; font-size:16px;
+}
+.callout h4{font-size:14.5px; margin-bottom:9px}
+.callout p{color:var(--ink-2)}
+
+/* ---------- persona cards ---------- */
+.pcard{background:var(--surface); border:1px solid var(--rule); border-radius:11px; padding:22px}
+.pcard h3{font-size:17px; margin:0 0 4px}
+.pcard .role{font-family:var(--sans); font-size:12.5px; color:var(--accent); font-weight:600; margin-bottom:13px}
+.pcard p{font-size:15.5px; color:var(--ink-2)}
+.pcard dl{margin:14px 0 0; font-family:var(--sans); font-size:12.5px}
+.pcard dt{color:var(--ink-3); margin-top:9px}
+.pcard dd{margin:2px 0 0; color:var(--ink)}
+
+/* ---------- tooltip ---------- */
+#tip{
+  position:fixed; z-index:99; pointer-events:none; opacity:0; transform:translateY(-3px);
+  background:var(--ink); color:var(--plane); font-family:var(--sans); font-size:12.5px;
+  line-height:1.5; padding:8px 11px; border-radius:7px; max-width:260px;
+  box-shadow:0 4px 16px rgba(0,0,0,.18); transition:opacity .09s linear;
+}
+#tip.on{opacity:1}
+#tip b{color:#fff}
+:root[data-theme="dark"] #tip{background:#E8EDF2; color:#0E1319}
+:root[data-theme="dark"] #tip b{color:#000}
+
+footer{padding:44px 0 64px; font-family:var(--sans); font-size:13px; color:var(--ink-3); line-height:1.75}
+
+@media (max-width:900px){
+  .hero-grid,.cols{grid-template-columns:1fr; gap:38px}
+  .cols-3{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:48px 0 38px}
+  section.band{padding:48px 0}
+  body{font-size:16.5px}
+  .topnav a{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+@media print{.topbar,#tip{display:none} body{background:#fff} section.band{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<div class="topbar"><div class="wrap">
+  <div class="mark">Jollie <span>/ Meta Ad Library teardown</span></div>
+  <nav class="topnav">
+    <a href="#format">Ad library</a>
+    <a href="#overview">Company</a>
+    <a href="#offer">Offer</a>
+    <a href="#positioning">Positioning</a>
+    <a href="#journey">Journey</a>
+    <a href="#proof">Proof</a>
+    <a href="#research">Research</a>
+    <a href="#gaps">Gaps</a>
+    <a href="#collect">Data</a>
+  </nav>
+  <button class="tbtn" id="themeBtn" type="button">Dark</button>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="kicker">Competitive creative analysis</p>
+      <h1>240 ads.<em>Eight pieces of copy.</em></h1>
+      <p class="lede">Jollie is running a high-volume, single-message video buy. Every ad traces back to the same argument, and more than half of the library runs one identical block of text. Part two takes the same brand apart as a competitor: offer, funnel, proof and the gaps worth attacking.</p>
+      <p class="srcline">
+        Advertiser <b>Jollie</b> (page id 955924407611985) &nbsp;·&nbsp; captured <b>2 December 2026</b><br>
+        240 library entries covering 258 ad instances &nbsp;·&nbsp; launch window 25 July to 28 November 2026<br>
+        Every figure below was read from the Ad Library listing itself, not estimated.
+      </p>
+    </div>
+    <figure class="figcard">
+      <h3>The whole library, one cell per ad</h3>
+      <p class="sub">240 entries, coloured by which block of primary text they run. Ordered by copy variant, not by date.</p>
+      <div class="dotgrid" id="dotgrid" role="img" aria-label="Grid of 240 cells: 138 run copy variant V1, 54 run V2, 21 run V3, and 27 run one of five other variants."></div>
+      <div class="legend" id="dotlegend"></div>
+    </figure>
+  </div>
+
+  <div class="stats">
+    <div class="stat hl"><div class="v">0</div><div class="k">Partnership ads. Every one of the 240 runs on the brand handle.</div></div>
+    <div class="stat"><div class="v">90%</div><div class="k">Video. 216 of 240, all vertical. No carousels anywhere.</div></div>
+    <div class="stat"><div class="v">57%</div><div class="k">Of the library runs one single block of primary text.</div></div>
+    <div class="stat"><div class="v">4<span style="font-size:19px;font-weight:600"> days</span></div><div class="k">Since the last upload, on 28 November. Nothing has ever been switched off.</div></div>
+  </div>
+
+  <div class="toc">
+    <div>
+      <h4>Part one: the ad library</h4>
+      <ol>
+        <li><a href="#method"><i>00</i>How to read this</a></li>
+        <li><a href="#format"><i>01</i>Format breakdown</a></li>
+        <li><a href="#partnership"><i>02</i>Partnership against brand</a></li>
+        <li><a href="#messaging"><i>03</i>Core messaging</a></li>
+        <li><a href="#personas"><i>04</i>Personas</a></li>
+        <li><a href="#top10"><i>05</i>Top 10 by rank</a></li>
+        <li><a href="#longevity"><i>06</i>Longest running</a></li>
+        <li><a href="#velocity"><i>07</i>Creative velocity</a></li>
+      </ol>
+    </div>
+    <div>
+      <h4>Part two: the competitor research file</h4>
+      <ol>
+        <li><a href="#overview"><i>08</i>Company overview</a></li>
+        <li><a href="#audience"><i>09</i>Target audience</a></li>
+        <li><a href="#offer"><i>10</i>Offer</a></li>
+        <li><a href="#positioning"><i>11</i>Positioning</a></li>
+        <li><a href="#messaging-arch"><i>12</i>Messaging architecture</a></li>
+        <li><a href="#creative-strategy"><i>13</i>Creative strategy</a></li>
+        <li><a href="#journey"><i>14</i>Customer journey</a></li>
+        <li><a href="#proof"><i>15</i>Social proof</a></li>
+        <li><a href="#research"><i>16</i>Customer research</a></li>
+        <li><a href="#gaps"><i>17</i>Strengths, weaknesses, openings</a></li>
+        <li><a href="#collect"><i>18</i>Data you can collect</a></li>
+        <li><a href="#data"><i>19</i>Underlying data</a></li>
+      </ol>
+    </div>
+  </div>
+</div></div>
+
+<section class="band alt" id="method">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">How to read this</span>
+      <h2>What the Ad Library will and will not tell you</h2>
+    </div>
+    <div class="cols">
+      <div class="prose">
+        <p>Everything here comes from Jollie's public Ad Library listing, read on 2 December 2026 with the filter set to all ads and all countries. The library returned 240 entries. Eighteen of those entries are grouped cards covering two ads each, so the real count of running ads is 258. One entry is a dynamic creative with multiple versions behind it.</p>
+        <p>Three things are measured directly and are reliable: the format of each creative, the launch date, and the text. Two things are not.</p>
+      </div>
+      <div>
+        <div class="callout">
+          <h4>The impression caveat, stated plainly</h4>
+          <p>Meta publishes impression numbers only for political and social issue ads, and only in the EU. For a commerce brand like Jollie there are no public impression figures. What the library does give is an ordering: sorted by total impressions, descending. The only hard number anywhere is a <strong>low impression count</strong> flag with the value <strong>under 100</strong>, attached to 31 entries at the bottom of that order.</p>
+          <p style="margin-top:.8em">So the "top 10" in this report is a <strong>rank position, not a measured volume</strong>. It is also cumulative lifetime impressions, which means older ads are flattered by age. Both limits are carried through the analysis rather than hidden.</p>
+        </div>
+        <div class="callout" style="margin-top:18px">
+          <h4>What cannot be seen at all</h4>
+          <p>Spend, audience settings, targeting parameters, country split, landing pages behind the click, and performance. Any persona read in this report is inferred from copy and casting cues in the ads themselves, which is what was asked for, and it is an inference rather than a fact about Jollie's media buying.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="format">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">01 / Format breakdown</span>
+      <h2>A vertical video buy with a static launch phase they abandoned</h2>
+      <p>216 of the 240 entries are video. The 24 static images all come from July and August. Nothing static has gone live since 19 August.</p>
+    </div>
+
+    <div class="cols" style="gap:52px">
+      <figure>
+        <h3 style="font-size:15.5px;margin-bottom:6px">Video against static</h3>
+        <p class="sub" style="font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:0 0 16px">Share of the 240 library entries</p>
+        <div class="segbar">
+          <div style="flex:216;background:var(--s1)">Video&nbsp;&nbsp;216</div>
+          <div style="flex:24;background:var(--s2)">24</div>
+        </div>
+        <div class="legend" style="margin-top:14px">
+          <div><b style="background:var(--s1)"></b>Video <span>216 (90.0%)</span></div>
+          <div><b style="background:var(--s2)"></b>Static image <span>24 (10.0%)</span></div>
+        </div>
+        <figcaption>Every creative renders in a 9:16 vertical frame. There are no square or 4:5 builds, no carousels, no collection or catalogue ads, and one dynamic creative entry.</figcaption>
+        <table style="margin-top:26px">
+          <caption>Creative types across all 240 entries</caption>
+          <thead><tr><th>Creative type</th><th class="num">Entries</th><th>When it ran</th></tr></thead>
+          <tbody>
+            <tr><td>Vertical video</td><td class="num">216</td><td>Throughout, July to November</td></tr>
+            <tr><td>Vertical static image</td><td class="num">24</td><td>25 July to 19 August only</td></tr>
+            <tr><td>Carousel</td><td class="num">0</td><td>Never used</td></tr>
+            <tr><td>Collection or catalogue</td><td class="num">0</td><td>Never used</td></tr>
+            <tr><td>Square or 4:5 build</td><td class="num">0</td><td>Never used</td></tr>
+          </tbody>
+        </table>
+        <p class="srcline" style="margin-top:20px">All 24 statics render at roughly 338&times;600, and all 216 video players at 360&times;640. Both are 9:16.</p>
+      </figure>
+
+      <figure>
+        <h3 style="font-size:15.5px;margin-bottom:6px">Video length</h3>
+        <p class="sub" style="font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:0 0 10px">216 videos by duration band</p>
+        <svg class="chart" id="c-dur" viewBox="0 0 520 250" role="img" aria-label="Bar chart of video duration bands. 0 to 15 seconds 27 ads, 16 to 30 seconds 34, 31 to 60 seconds 87, 61 to 120 seconds 56, over 120 seconds 12."></svg>
+        <figcaption>Median length is 45 seconds, which is long for a cold vertical feed. The spread runs from a 5 second cut to a 4 minute 35 second video. The 61 to 120 second band plus the 12 longest ads make up 68 entries, which is sales letter territory rather than hook testing.</figcaption>
+        <details class="tbl"><summary>Show table</summary><table>
+          <caption>Video duration bands</caption>
+          <thead><tr><th>Band</th><th class="num">Ads</th><th class="num">Share of video</th></tr></thead>
+          <tbody>
+            <tr><td>0 to 15 s</td><td class="num">27</td><td class="num">12.5%</td></tr>
+            <tr><td>16 to 30 s</td><td class="num">34</td><td class="num">15.7%</td></tr>
+            <tr><td>31 to 60 s</td><td class="num">87</td><td class="num">40.3%</td></tr>
+            <tr><td>61 to 120 s</td><td class="num">56</td><td class="num">25.9%</td></tr>
+            <tr><td>over 120 s</td><td class="num">12</td><td class="num">5.6%</td></tr>
+          </tbody></table></details>
+      </figure>
+    </div>
+
+    <div class="cols" style="margin-top:54px;gap:52px">
+      <figure>
+        <h3 style="font-size:15.5px;margin-bottom:6px">Format mix by month</h3>
+        <p class="sub" style="font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:0 0 10px">Entries launched per month</p>
+        <svg class="chart" id="c-fmtmo" viewBox="0 0 520 250" role="img" aria-label="Stacked bars of video and static image launches per month. July 21 video and 3 image, August 100 video and 21 image, September none, October 45 video, November 50 video."></svg>
+        <figcaption>Static testing was concentrated in the opening six weeks and dropped completely after August. From the October restart onward the buy is video only.</figcaption>
+      </figure>
+      <figure>
+        <h3 style="font-size:15.5px;margin-bottom:6px">Median video length is climbing</h3>
+        <p class="sub" style="font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:0 0 10px">Median duration of videos launched that month, in seconds</p>
+        <svg class="chart" id="c-durmo" viewBox="0 0 520 250" role="img" aria-label="Bar chart of median video duration by month. July 46 seconds, August 37, October 59, November 61."></svg>
+        <figcaption>August was the short-form month, when volume peaked. Since the restart the median has risen to roughly a minute, which points to longer story and testimonial builds rather than quick hook cuts.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="partnership">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">02 / Partnership against brand ads</span>
+      <h2>There are no partnership ads. Not one.</h2>
+      <p>A partnership ad shows two profile pictures and the word "with" followed by a creator handle. Across all 240 entries there are zero of either.</p>
+    </div>
+    <div class="cols">
+      <div class="prose">
+        <p>Each entry was checked two ways. First, the advertiser line on every card was read: all 240 show either <strong>Jollie</strong> or <strong>Jollie Brand</strong>, and no card carries a "with" handle. Second, the avatars were counted: every card has exactly one, and all 240 resolve to the same advertiser page id, 61588272966619.</p>
+        <p>The split, then, is <strong>240 brand ads to 0 partnership ads</strong>. There is no creator licensing programme visible in this library.</p>
+        <h3>Why this matters more than it sounds</h3>
+        <p>A library this size with no partnership tags, built almost entirely from vertical video, usually means one of two things. Either the brand genuinely is not working with creators, or it is running creator-style footage on the brand handle without applying the partnership tag.</p>
+        <p>The second is common and worth flagging as a hypothesis rather than a finding, because it cannot be confirmed from the listing. What can be said is that Jollie is not borrowing anyone else's handle, follower graph, or social proof. All the trust has to be built inside the creative.</p>
+        <h3>Two limits on this reading</h3>
+        <ul>
+          <li>If a creator's page were the primary advertiser on a partnership ad, that ad would sit in the creator's library, not Jollie's, and would not appear here.</li>
+          <li>The disclosure only renders when the partnership tag was actually applied in Ads Manager. An untagged collaboration is invisible.</li>
+        </ul>
+      </div>
+      <div>
+        <figure class="figcard">
+          <h3>Advertiser identity on every card</h3>
+          <p class="sub">All 240 entries, by the name shown above the ad</p>
+          <svg class="chart" id="c-name" viewBox="0 0 440 250" role="img" aria-label="Stacked bars by month of the advertiser display name. Jollie Brand appears 22 times in July and 67 in August. Jollie appears 2 times in July, 54 in August, 45 in October and 50 in November."></svg>
+          <figcaption>Two display names, one page id. "Jollie Brand" appears only on July and August ads; everything from October onward reads "Jollie". The most likely explanation is a page rename during August, which the library records per ad. It is not a second advertiser and it is not a partnership.</figcaption>
+        </figure>
+        <div class="callout" style="margin-top:20px">
+          <h4>The opportunity this leaves open</h4>
+          <p>Jollie's whole category argument rests on what Korean women do. That is borrowed authority delivered by the brand's own voice, which is the weakest place to put it. A single tagged creator partnership would carry that claim far better than the brand asserting it 240 times.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="messaging">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">03 / Core messaging strategy</span>
+      <h2>One argument, repeated 240 times, in eight wordings</h2>
+      <p>Only eight distinct blocks of primary text exist in the entire library. The largest covers 138 entries on its own.</p>
+    </div>
+
+    <figure style="margin-bottom:50px">
+      <h3 style="font-size:15.5px;margin-bottom:6px">Copy variants by volume</h3>
+      <p class="sub" style="font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:0 0 10px">Number of library entries running each block of primary text</p>
+      <svg class="chart" id="c-copy" viewBox="0 0 900 300" role="img" aria-label="Ranked horizontal bars of copy variants. V1 138 ads, V2 54, V3 21, V4 17, V5 3, V6 3, V7 3, V8 1."></svg>
+      <figcaption>V1 and V4 are the July and August copy. V2 and V3 are the October and November copy. The five small variants are all August tests, and only one of them was ever scaled.</figcaption>
+      <details class="tbl"><summary>Show table</summary><div class="scroller"><table>
+        <caption>Copy variants, their volume, and when they ran</caption>
+        <thead><tr><th>Variant</th><th>Opening move</th><th class="num">Ads</th><th class="num">Share</th><th>Months live</th></tr></thead>
+        <tbody>
+          <tr><td>V1</td><td>Collagen declines after 25, creams cannot reach it</td><td class="num">138</td><td class="num">57.5%</td><td>Jul, Aug, Oct, Nov</td></tr>
+          <tr><td>V2</td><td>Long form problem list, strawberry, 40% off</td><td class="num">54</td><td class="num">22.5%</td><td>Oct, Nov</td></tr>
+          <tr><td>V3</td><td>Benefit stack, box count, price, guarantee</td><td class="num">21</td><td class="num">8.8%</td><td>Nov</td></tr>
+          <tr><td>V4</td><td>Long form problem list, mango, no discount</td><td class="num">17</td><td class="num">7.1%</td><td>Jul, Aug</td></tr>
+          <tr><td>V5</td><td>The powder in your cabinet for three months</td><td class="num">3</td><td class="num">1.3%</td><td>Aug</td></tr>
+          <tr><td>V6</td><td>Real mango puree, trusted by 10,000+ women</td><td class="num">3</td><td class="num">1.3%</td><td>Aug</td></tr>
+          <tr><td>V7</td><td>Real mango puree, short form</td><td class="num">3</td><td class="num">1.3%</td><td>Aug</td></tr>
+          <tr><td>V8</td><td>Running late, eat it at a red light</td><td class="num">1</td><td class="num">0.4%</td><td>Aug</td></tr>
+        </tbody></table></div></details>
+    </figure>
+
+    <div class="cols">
+      <div class="prose">
+        <h3>The nine moves that repeat</h3>
+        <p>Strip the eight variants down and the same argument is underneath all of them, in the same order.</p>
+        <ul>
+          <li><strong>A mechanism, not a complaint.</strong> Collagen production falls every year after 25. The problem is named as biology, which makes it feel non-negotiable rather than cosmetic.</li>
+          <li><strong>Disqualify the incumbent.</strong> Creams, serums, retinol and eye patches <span class="quote">sit on your skin</span>. The category the reader already spends in is reframed as the wrong layer.</li>
+          <li><strong>Reframe the behaviour.</strong> Do not apply collagen, eat it. The headline <span class="quote">Eat Your Skincare</span> runs on 218 of the 240 entries.</li>
+          <li><strong>Borrow a country as the authority.</strong> Korean women are presented as having solved this already, reinforced by "Made in Korea" and a flag.</li>
+          <li><strong>Name compliance as the real enemy.</strong> This is the sharpest move in the library. The failure is not that collagen does not work, it is the scooping, the mixing, the chalky taste and the shaker bottle you forget to wash.</li>
+          <li><strong>Sell the format as the fix.</strong> Tear, squeeze, eat. Ten to thirty seconds, no water, no blender.</li>
+          <li><strong>Stack ingredients as proof.</strong> 2,000 mg low molecular marine collagen plus hyaluronic acid, glutathione, CoQ10 and probiotics, with biotin added in the November variant.</li>
+          <li><strong>Make taste the retention argument.</strong> It tastes like mango candy, so you will keep doing it. Taste is positioned as adherence, not indulgence.</li>
+          <li><strong>Close on offer, late.</strong> A 40% discount and free shipping appear only from October. Guarantee, box count and price appear only in November.</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>How the argument changed across the four months</h3>
+        <p>The library splits cleanly into two eras with September missing between them.</p>
+        <p><strong>July and August.</strong> Short, mechanism-led copy. Mango only. No discount, no guarantee, no price. The job of the creative is to teach the category reframe.</p>
+        <p><strong>August, briefly.</strong> Four small angle tests go live at one to three ads each: the powder abandoned in the cabinet, the busy morning at a red light, real mango puree, and a volume proof claim about 10,000 women. None was scaled.</p>
+        <p><strong>October and November.</strong> A different shape of ad. Longer problem-first copy, a strawberry flavour introduced on 28 October, and a 40% discount in the text. In November a spec style variant arrives carrying the guarantee, the box count and a price.</p>
+        <p>Read as a sequence, the brand moved from <strong>teaching</strong> to <strong>converting</strong>. The early copy argues the category. The late copy argues the purchase.</p>
+        <div class="callout" style="margin-top:28px">
+          <h4>Claim and evidence note</h4>
+          <p>Several claims run unsubstantiated inside the ads: the 2,000 mg dose, the low molecular absorption implication, "trusted by 10,000+ women", and the implied skin outcomes. None carries a study, a timeframe or a source on the ad. That is a gap in their creative and a standard worth holding yourself to when you build against this brand.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="personas">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">04 / Personas, read from the ads only</span>
+      <h2>Five people are addressed. One of them gets almost all the budget.</h2>
+      <p>These are inferred from copy, price anchors and situational detail in the creative. No targeting data is public, so treat them as the audience the ads are written for rather than the audience Meta is serving.</p>
+    </div>
+    <div class="cols-3">
+      <div class="pcard">
+        <h3>The lapsed collagen user</h3>
+        <div class="role">Primary. Carries the volume.</div>
+        <p>Already believes in collagen and has already bought some. It is sitting unused. Her objection is not the science, it is that she could not keep the routine going.</p>
+        <dl>
+          <dt>Tells in the copy</dt><dd>Powder abandoned after two weeks, three months in the cabinet, the unwashed shaker bottle, <span class="quote">the science is solid</span></dd>
+          <dt>Runs in</dt><dd>V1, V2, V4, V5</dd>
+        </dl>
+      </div>
+      <div class="pcard">
+        <h3>The skincare spender at her ceiling</h3>
+        <div class="role">Secondary. Price anchored.</div>
+        <p>Buys creams, serums and eye patches and is not getting what she paid for. The pitch tells her she has been treating the wrong layer of her own face.</p>
+        <dl>
+          <dt>Tells in the copy</dt><dd>$40 eye patches, a $90 moisturiser, retinol, the phrase about products that only sit on the surface</dd>
+          <dt>Runs in</dt><dd>V1, V2, V4, V6</dd>
+        </dl>
+      </div>
+      <div class="pcard">
+        <h3>The K-beauty follower</h3>
+        <div class="role">Authority layer, not a separate target.</div>
+        <p>Treats a Korean routine as the standard to copy. This runs through every variant rather than being isolated into its own campaign, so it works as the brand's credibility rather than as a distinct audience.</p>
+        <dl>
+          <dt>Tells in the copy</dt><dd>Korean women solved this years ago, Made in Korea with a flag, the eat your skincare framing</dd>
+          <dt>Runs in</dt><dd>All eight variants</dd>
+        </dl>
+      </div>
+      <div class="pcard">
+        <h3>The time-poor mother</h3>
+        <div class="role">Tested once. Never scaled.</div>
+        <p>The only ad in the library with a scene in it. She is late, the coffee is cold, the kids are in the back seat, and the stick lives in the cupholder. Headline: "Collagen At Every Red Light".</p>
+        <dl>
+          <dt>Tells in the copy</dt><dd>Cupholder, purse, centre console, kids in the back seat, done before the light turns green</dd>
+          <dt>Runs in</dt><dd>V8, a single ad from August</dd>
+        </dl>
+      </div>
+      <div class="pcard">
+        <h3>The deal-led buyer</h3>
+        <div class="role">Newest. November only.</div>
+        <p>Gets the spec sheet instead of the story: what is in the box, what it costs, what happens if it does not work. Reads like a colder or retargeted audience that needs the risk removed rather than the category explained.</p>
+        <dl>
+          <dt>Tells in the copy</dt><dd>14 sticks per box, $30, 30 day money back guarantee, free shipping on all orders</dd>
+          <dt>Runs in</dt><dd>V3, 21 ads</dd>
+        </dl>
+      </div>
+      <div class="pcard" style="border-left:3px solid var(--accent)">
+        <h3>Who they never speak to</h3>
+        <div class="role">The negative space</div>
+        <p>Across 240 ads there is no men's angle, no joint, gut, hair or nail benefit, no pregnancy or postpartum, no menopause or 45 plus framing, and no athletic recovery. The age gate is always 25.</p>
+        <dl>
+          <dt>What this means</dt><dd>The brand has chosen one buyer: a woman, 25 to roughly 40, who already spends on her skin and has already failed at a supplement routine.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="top10">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">05 / The top 10 by impression rank</span>
+      <h2>Their best performers are long videos running the oldest copy</h2>
+      <p>These are the first ten entries in the library's own total-impressions ordering. There are no impression numbers attached, so this is position, not volume.</p>
+    </div>
+    <div class="scroller">
+      <table>
+        <caption>Ranks 1 to 10 of 240, sorted by total impressions descending. Durations are the video length shown in the library player.</caption>
+        <thead><tr>
+          <th class="num">#</th><th>Library ID</th><th>Launched</th><th class="num">Days live</th>
+          <th>Format</th><th class="num">Length</th><th>Copy</th><th>Headline</th><th class="num">Placements</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>1587653362995677</td><td>1 Aug</td><td class="num">123</td><td>Video</td><td class="num">0:11</td><td>V1</td><td>Eat Your Skincare, Korean Collagen Jelly</td><td class="num">6</td></tr>
+          <tr><td class="num">2</td><td>1574413767800024</td><td>20 Aug</td><td class="num">104</td><td>Video</td><td class="num">1:27</td><td>V1</td><td>Eat Your Skincare, Korean Collagen Jelly</td><td class="num">6</td></tr>
+          <tr><td class="num">3</td><td>2279496642806842</td><td>12 Aug</td><td class="num">112</td><td>Video</td><td class="num">1:22</td><td>V1</td><td>Eat Your Skincare, Korean Collagen Jelly</td><td class="num">6</td></tr>
+          <tr><td class="num">4</td><td>3234978796711767</td><td>28 Oct</td><td class="num">35</td><td>Video</td><td class="num">1:29</td><td>V2</td><td>Eat Your Skincare</td><td class="num">5</td></tr>
+          <tr><td class="num">5</td><td>1050449360769014</td><td>25 Jul</td><td class="num">130</td><td>Image</td><td class="num">&mdash;</td><td>V4</td><td>Eat Your Skincare</td><td class="num">6</td></tr>
+          <tr><td class="num">6</td><td>2113826955833867</td><td>27 Jul</td><td class="num">128</td><td>Video</td><td class="num">1:36</td><td>V1</td><td>Eat Your Skincare, Korean Collagen Jelly</td><td class="num">6</td></tr>
+          <tr><td class="num">7</td><td>28235855866021573</td><td>27 Jul</td><td class="num">128</td><td>Video</td><td class="num">1:01</td><td>V1</td><td>Eat Your Skincare, Korean Collagen Jelly</td><td class="num">6</td></tr>
+          <tr><td class="num">8</td><td>1429785729353282</td><td>28 Oct</td><td class="num">35</td><td>Video</td><td class="num">1:37</td><td>V2</td><td>Eat Your Skincare</td><td class="num">5</td></tr>
+          <tr><td class="num">9</td><td>990590710736561</td><td>15 Oct</td><td class="num">48</td><td>Video</td><td class="num">1:27</td><td>V1</td><td>Eat Your Skincare, Korean Collagen Jelly</td><td class="num">6</td></tr>
+          <tr><td class="num">10</td><td>1023110640799487</td><td>13 Aug</td><td class="num">111</td><td>Video</td><td class="num">0:20</td><td>V1</td><td>Eat Your Skincare, Korean Collagen Jelly</td><td class="num">6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cols" style="margin-top:46px">
+      <div class="prose">
+        <h3>What the top 10 has in common</h3>
+        <ul>
+          <li><strong>Nine are video, one is static.</strong> The single image at rank 5 is also the oldest ad in the library.</li>
+          <li><strong>Seven of ten run V1,</strong> the same copy that covers 138 entries. Their most duplicated text is also their highest ranked text.</li>
+          <li><strong>Seven of the nine videos run over a minute.</strong> Lengths cluster between 1:01 and 1:37. Only two short cuts make the top ten, at 0:11 and 0:20.</li>
+          <li><strong>Seven of ten carry the same headline,</strong> the Korean Collagen Jelly version of "Eat Your Skincare".</li>
+          <li><strong>Only two mention a discount.</strong> Ranks 4 and 8 are the strawberry 40% off ads. The other eight sell with no offer in the text at all.</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>The part that is easy to misread</h3>
+        <p>This is a cumulative lifetime ordering, so time in market inflates it. The July and August cohort is 60% of the library and takes 70% of the top ten, which is close to what age alone would predict.</p>
+        <p>The genuinely interesting entries are ranks 4, 8 and 9. Those launched on 15 and 28 October, which makes them 35 to 48 days old against competitors running for four months, and they are already inside the top ten. On a per-day basis they are the fastest accumulating creatives in the library.</p>
+        <p>If you were briefing against this brand, those three are the ones to study, not rank 1.</p>
+        <div class="callout" style="margin-top:28px">
+          <h4>The duplication tell</h4>
+          <p>Three entries from 25 July are near-identical static images carrying the same copy and headline. They sit at ranks <strong>5, 38 and 145</strong>. Same creative, same text, same launch day, wildly different delivery. That spread is the clearest evidence in the library that Jollie is letting the auction sort duplicates rather than consolidating budget.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="longevity">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">06 / Longest running ads and the trend</span>
+      <h2>Nothing has ever been switched off</h2>
+      <p>The library returns 240 entries with the filter set to active, 240 with it set to all ads, and zero with it set to inactive. Every ad Jollie has launched since 25 July is still running.</p>
+    </div>
+    <div class="cols">
+      <div class="prose">
+        <p>That makes longest-running identical to oldest. There is no retirement, no pruning and no kill decisions visible anywhere in four months of activity.</p>
+        <h3>The oldest cohort</h3>
+        <ul>
+          <li><strong>130 days.</strong> Three static images launched 25 July, all running V4 mango long-form copy under the headline "Eat Your Skincare". Ranks 5, 38 and 145.</li>
+          <li><strong>128 days.</strong> Fourteen videos launched 27 July, every one of them running V1 copy. Two sit at ranks 6 and 7.</li>
+          <li><strong>The full July cohort is 24 entries,</strong> every one of them still live after more than four months.</li>
+        </ul>
+        <p>Worth noting the contradiction: statics stopped being made after 19 August, but the three oldest ads in the library are statics and they are still running. They stopped producing the format without stopping the format.</p>
+      </div>
+      <div class="prose">
+        <h3>What changed between July and November</h3>
+        <ul>
+          <li><strong>Mango to strawberry.</strong> Mango only through August. Strawberry introduced 28 October and now carries the 54 ad long-form push.</li>
+          <li><strong>Short to long.</strong> Median video length went from 37 seconds in August to 61 seconds in November.</li>
+          <li><strong>No offer to 40% off.</strong> Discounts appear in copy only from October onward.</li>
+          <li><strong>Mixed format to video only.</strong> 21 statics in August, none since.</li>
+          <li><strong>Six placements to five.</strong> Messenger was dropped from 61 of the 95 ads launched in October and November, having been on all 145 before that.</li>
+          <li><strong>Teaching to converting.</strong> Guarantee, box count and price only arrive in the November variant.</li>
+          <li><strong>Jollie Brand to Jollie.</strong> The page display name changed during August.</li>
+        </ul>
+      </div>
+    </div>
+    <figure style="margin-top:46px">
+      <h3 style="font-size:15.5px;margin-bottom:6px">Placements per ad, by month</h3>
+      <p class="sub" style="font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:0 0 10px">Entries on six placements against five</p>
+      <svg class="chart" id="c-plat" viewBox="0 0 700 250" role="img" aria-label="Stacked bars by month. Six placements: July 24, August 121, October 17, November 17. Five placements: October 28, November 33."></svg>
+      <figcaption>Six placements means Facebook, Instagram, Audience Network, Messenger, WhatsApp and Threads. The five placement ads are the same set with Messenger removed. The switch begins in October and now covers roughly two thirds of new launches, which reads as a move off broad automatic placements toward a tighter feed and stories buy.</figcaption>
+      <details class="tbl"><summary>Show table</summary><table>
+        <caption>Placement count by launch month</caption>
+        <thead><tr><th>Month</th><th class="num">Six placements</th><th class="num">Five, no Messenger</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          <tr><td>July 2026</td><td class="num">24</td><td class="num">0</td><td class="num">24</td></tr>
+          <tr><td>August 2026</td><td class="num">121</td><td class="num">0</td><td class="num">121</td></tr>
+          <tr><td>September 2026</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>October 2026</td><td class="num">17</td><td class="num">28</td><td class="num">45</td></tr>
+          <tr><td>November 2026</td><td class="num">17</td><td class="num">33</td><td class="num">50</td></tr>
+        </tbody></table></details>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="velocity">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">07 / Creative velocity</span>
+      <h2>They do not publish steadily. They publish in dumps.</h2>
+      <p>240 entries across a 127 day window averages 1.9 a day, and that average describes nothing. Only 35 of those 127 days saw a single launch.</p>
+    </div>
+
+    <figure>
+      <h3 style="font-size:15.5px;margin-bottom:6px">Every launch day, 25 July to 2 December 2026</h3>
+      <p class="sub" style="font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:0 0 10px">One bar per calendar day. Hover or focus a bar for the count.</p>
+      <svg class="chart" id="c-time" viewBox="0 0 1100 320" role="img" aria-label="Daily launch volume from 25 July to 2 December 2026. Largest days are 12 August with 36 ads and 1 August with 30. No launches at all between 28 August and 15 October."></svg>
+      <figcaption>The 48 day gap in the middle is the whole story of this library. Jollie launched nothing between 28 August and 15 October, which means no new creative went live in September at all.</figcaption>
+    </figure>
+
+    <div class="stats" style="margin-top:42px">
+      <div class="stat"><div class="v">35</div><div class="k">Days out of 127 with any launch at all</div></div>
+      <div class="stat"><div class="v">3</div><div class="k">Median ads on a day they do publish. The mean is 6.9.</div></div>
+      <div class="stat hl"><div class="v">48</div><div class="k">Day blackout, 28 August to 15 October. Nothing in September.</div></div>
+      <div class="stat"><div class="v">27.5%</div><div class="k">Of the entire library went live on just two days</div></div>
+    </div>
+
+    <div class="cols" style="margin-top:50px">
+      <figure>
+        <h3 style="font-size:15.5px;margin-bottom:6px">Monthly launch volume</h3>
+        <p class="sub" style="font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:0 0 10px">New library entries per month</p>
+        <svg class="chart" id="c-mo" viewBox="0 0 520 250" role="img" aria-label="Bar chart of launches per month. July 24, August 121, September 0, October 45, November 50."></svg>
+        <figcaption>August alone is half the library. The restart in October and November runs at a calmer 45 to 50 a month, which is 2.1 a day against August's 3.9.</figcaption>
+        <details class="tbl"><summary>Show table</summary><table>
+          <caption>Launches by month</caption>
+          <thead><tr><th>Month</th><th class="num">Ads</th><th class="num">Share</th><th class="num">Per day</th></tr></thead>
+          <tbody>
+            <tr><td>July 2026 (from 25th)</td><td class="num">24</td><td class="num">10.0%</td><td class="num">3.4</td></tr>
+            <tr><td>August 2026</td><td class="num">121</td><td class="num">50.4%</td><td class="num">3.9</td></tr>
+            <tr><td>September 2026</td><td class="num">0</td><td class="num">0.0%</td><td class="num">0.0</td></tr>
+            <tr><td>October 2026</td><td class="num">45</td><td class="num">18.8%</td><td class="num">1.5</td></tr>
+            <tr><td>November 2026</td><td class="num">50</td><td class="num">20.8%</td><td class="num">1.7</td></tr>
+          </tbody></table></details>
+      </figure>
+      <figure>
+        <h3 style="font-size:15.5px;margin-bottom:6px">The biggest dump days</h3>
+        <p class="sub" style="font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:0 0 10px">Ads launched on a single day</p>
+        <svg class="chart" id="c-burst" viewBox="0 0 520 290" role="img" aria-label="Ranked bars of the largest launch days. 12 August 36 ads, 1 August 30, 30 October 19, 28 October 15, 23 November 15, 27 July 14, 2 August 14, 19 August 12."></svg>
+        <figcaption>12 August and 1 August together account for 66 entries. A dump that size on one day is a batch upload, not a test plan, and it fits the duplication seen in the top 10.</figcaption>
+      </figure>
+    </div>
+
+    <div class="cols" style="margin-top:50px">
+      <div class="prose">
+        <h3>When they upload</h3>
+        <p>Across the 35 launch days the volume concentrates midweek and on Saturday. Wednesday carries 67 entries from only 5 days, and 12 August is one of them. Saturday carries 42 from 4 days, including the 30 ad drop on 1 August.</p>
+        <p>With only 35 data points this is a weak signal and should not be read as a publishing schedule. What it does suggest is batch production finished and uploaded in one sitting, rather than a daily creative habit.</p>
+        <details class="tbl" open><summary>Launch volume by weekday</summary><table>
+          <caption>Entries and distinct launch days per weekday</caption>
+          <thead><tr><th>Weekday</th><th class="num">Ads</th><th class="num">Launch days</th><th class="num">Ads per launch day</th></tr></thead>
+          <tbody>
+            <tr><td>Monday</td><td class="num">35</td><td class="num">5</td><td class="num">7.0</td></tr>
+            <tr><td>Tuesday</td><td class="num">26</td><td class="num">7</td><td class="num">3.7</td></tr>
+            <tr><td>Wednesday</td><td class="num">67</td><td class="num">5</td><td class="num">13.4</td></tr>
+            <tr><td>Thursday</td><td class="num">16</td><td class="num">5</td><td class="num">3.2</td></tr>
+            <tr><td>Friday</td><td class="num">39</td><td class="num">7</td><td class="num">5.6</td></tr>
+            <tr><td>Saturday</td><td class="num">42</td><td class="num">4</td><td class="num">10.5</td></tr>
+            <tr><td>Sunday</td><td class="num">15</td><td class="num">2</td><td class="num">7.5</td></tr>
+          </tbody></table></details>
+      </div>
+      <div class="prose">
+        <h3>Where they are right now</h3>
+        <ul>
+          <li><strong>Last upload: 28 November 2026,</strong> four days before this capture. Eight entries went live that day.</li>
+          <li><strong>Last 30 days: 48 entries.</strong> The account is active and still producing.</li>
+          <li><strong>Since the October restart:</strong> 95 entries in 45 days, 2.1 a day.</li>
+          <li><strong>The November mix is different.</strong> 21 of the 50 November launches are flagged by the library as low impression count, under 100 impressions each. That is the newest copy variant not yet getting delivery.</li>
+        </ul>
+        <h3>The low impression tail</h3>
+        <p>31 entries across the library carry that flag, 25 of them showing under 100 impressions outright. They sit at ranks 209 to 240, and 21 of the 31 are November launches. This is the only genuine performance signal the library gives, and it says the newest batch has not won delivery yet.</p>
+        <details class="tbl"><summary>Low impression flag by month</summary><table>
+          <caption>Entries flagged low impression count, by launch month</caption>
+          <thead><tr><th>Month</th><th class="num">Flagged</th><th class="num">Launched</th><th class="num">Share flagged</th></tr></thead>
+          <tbody>
+            <tr><td>July 2026</td><td class="num">2</td><td class="num">24</td><td class="num">8%</td></tr>
+            <tr><td>August 2026</td><td class="num">5</td><td class="num">121</td><td class="num">4%</td></tr>
+            <tr><td>October 2026</td><td class="num">3</td><td class="num">45</td><td class="num">7%</td></tr>
+            <tr><td>November 2026</td><td class="num">21</td><td class="num">50</td><td class="num">42%</td></tr>
+          </tbody></table></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="partbreak"><div class="wrap">
+  <span class="n">Part two</span>
+  <h2>The competitor research file</h2>
+  <p>Part one read the advertising. This part reads the business behind it: the offer, the funnel, the proof, and what customers say when the brand is not writing the words. Sources are jollienu.com and third-party listings, all checked on 2 December 2026.</p>
+</div></div>
+
+<section class="band" id="overview">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">08 / Company overview</span>
+      <h2>A Florida LLC selling a Korean-made product</h2>
+      <p>The brand's entire authority claim rests on Korea. The company is registered in Miami.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <table>
+          <caption>Verified company facts, from the site's own terms and contact pages</caption>
+          <tbody>
+            <tr><th>Brand</th><td>JOLLIE</td></tr>
+            <tr><th>Legal entity</th><td>WITI WITI LLC, a Florida limited liability company</td></tr>
+            <tr><th>Registered address</th><td>1080 Brickell Avenue, Apt 2309, Miami, FL 33131</td></tr>
+            <tr><th>Support</th><td>support@jollienu.com, info@jollienu.com, +1 224 445 3211</td></tr>
+            <tr><th>Store platform</th><td>Shopify (store-jollie.myshopify.com)</td></tr>
+            <tr><th>Key apps</th><td>Loop Subscriptions for subscribe and save, Loox for verified reviews</td></tr>
+            <tr><th>Manufacturing</th><td>South Korea, stated as third-party lab tested and made in an FDA-registered facility</td></tr>
+            <tr><th>Fulfilment</th><td>US warehouse, stated 2 to 5 business days</td></tr>
+            <tr><th>Category</th><td>Ingestible beauty, marine collagen</td></tr>
+            <tr><th>Meta advertising since</th><td>25 July 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <h3>Where they sell</h3>
+        <ul>
+          <li><strong>Own Shopify store</strong> at jollienu.com, which is where all 240 ads point.</li>
+          <li><strong>Amazon.</strong> A JOLLIE Collagen Jelly Sticks listing exists, sold in a 10 stick pack and described for skin, hair and gut.</li>
+          <li><strong>shop.com marketplace,</strong> carrying a mango listing with its own rating.</li>
+          <li><strong>TikTok.</strong> Heavy creator activity tagging the brand, with TikTok Shop sale hashtags appearing on creator posts.</li>
+        </ul>
+        <h3>Social footprint</h3>
+        <p>Instagram @jollie.glow, TikTok @jollieglow, X @JollieGlow, and the Facebook page whose id, 61588272966619, matches the advertiser page behind all 240 ads. That match is what confirms the ad library and the store are the same business.</p>
+        <h3>The thing worth noticing</h3>
+        <p>There is a <strong>live ambassador programme</strong> on the site, with three tiers, free monthly product, affiliate links and discount codes, paid campaign opportunities, a private Discord, and commission from 30% up to 50%. Hold that next to the finding in part one: zero partnership ads. The creator infrastructure exists and the paid account is not using it.</p>
+        <div class="callout" style="margin-top:24px">
+          <h4>The positioning tension</h4>
+          <p>Every ad says Korean women solved this years ago. The company is a Miami LLC importing a Korean-manufactured product. That is completely legitimate and extremely common, but it means the Korean authority is sourced from the factory, not the founders, and there is no named face or founder story anywhere to anchor it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="audience">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">09 / Target audience</span>
+      <h2>The site targets wider than the ads do</h2>
+      <p>Part one read the personas from the ads alone. Put the site next to them and a gap opens up.</p>
+    </div>
+    <div class="cols">
+      <div class="prose">
+        <h3>Who the site says it is for</h3>
+        <ul>
+          <li><strong>Women, stated explicitly and repeatedly.</strong> The headings say women are switching, the heading on the review block speaks to women, the closing line invites you to join thousands of women.</li>
+          <li><strong>Age anchored at 25,</strong> the same gate the ads use. Collagen loss starting at 25 is the opening line of the founder letter.</li>
+          <li><strong>US based.</strong> Testimonials carry US cities, the warehouse is in the US, shipping copy is US first.</li>
+          <li><strong>People who travel or commute.</strong> Bags, cars, work desks and planes all appear in the review language.</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>The benefits the ads never sell</h3>
+        <p>The site leads with <strong>hair, skin and nails support</strong>. The Amazon listing adds <strong>gut health</strong>. The site sells three flavours including <strong>peach</strong>.</p>
+        <p>None of that appears in any of the 240 ads. The paid account sells skin only, mango and strawberry only. Hair, nails, gut and peach are live on the product and absent from the advertising.</p>
+        <p>That is either deliberate focus or an oversight, and from the outside it reads as an untested audience sitting in plain sight. Hair and nails in particular reach a buyer who does not care about the anti-ageing frame at all.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="offer">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">10 / Offer</span>
+      <h2>A volume-tier offer with a 90 day guarantee, and ads that describe a different deal</h2>
+      <p>The full offer architecture on the site, and the mismatch between it and what the ads promise.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <table>
+          <caption>Offer architecture on jollienu.com, 2 December 2026</caption>
+          <thead><tr><th>Element</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td>Core unit</td><td>10 jelly sticks per box, 2,000&nbsp;mg marine collagen per stick</td></tr>
+            <tr><td>Flavours</td><td>Mango, strawberry, peach</td></tr>
+            <tr><td>One box</td><td>$24.95</td></tr>
+            <tr><td>3 boxes</td><td>$19.96 per box, 20% off, tagged most popular</td></tr>
+            <tr><td>6 boxes</td><td>$18.72 per box, 25% off</td></tr>
+            <tr><td>9 boxes</td><td>$17.47 per box, 30% off, tagged best value</td></tr>
+            <tr><td>Subscription</td><td>20% off, delivered every 2, 4 or 6 weeks, pause skip or cancel</td></tr>
+            <tr><td>Free gift stack</td><td>Presented as $445 of value at $0: free US shipping, 3 discovery sticks, LED mask giveaway entry, tote bag</td></tr>
+            <tr><td>Guarantee</td><td>90 day money back, returns postmarked within 90 days, unused and in original packaging</td></tr>
+            <tr><td>Shipping</td><td>Free US shipping, 2 to 5 business days, tracked. Footer separately states free over $50</td></tr>
+            <tr><td>Urgency</td><td>Countdown timer, a 89% sold bar, a dated ship-by promise, and a scratch to win popup offering 25% off</td></tr>
+            <tr><td>Promotion at capture</td><td>Cyber Monday. Homepage shows 40% off on 3+ boxes, contact page shows up to 45% off</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="callout" style="border-left-color:var(--s2)">
+          <h4>The ads and the site are selling different offers</h4>
+          <p>The November copy variant, V3, is the only one in the whole library that states an offer in detail. Every number in it is wrong against the live site.</p>
+        </div>
+        <table style="margin-top:22px">
+          <caption>What the ads say against what the page delivers</caption>
+          <thead><tr><th>Claim</th><th>In the ads</th><th>On the site</th></tr></thead>
+          <tbody>
+            <tr><td>Pack size</td><td>14 sticks per box</td><td>10 sticks per box</td></tr>
+            <tr><td>Price</td><td>$30</td><td>$24.95</td></tr>
+            <tr><td>Guarantee</td><td>30 day money back</td><td>90 day money back</td></tr>
+            <tr><td>Shipping</td><td>Free on all orders</td><td>Free US, footer says over $50</td></tr>
+            <tr><td>Discount</td><td>40% off in V2 copy</td><td>40% or 45% depending on page</td></tr>
+          </tbody>
+        </table>
+        <div class="prose" style="margin-top:24px">
+          <p>A third pack size exists on the shop.com marketplace listing, which describes 30 sticks and 2,500&nbsp;mg of collagen per stick. So there are three pack sizes and two collagen doses in circulation across the ads, the site and the marketplaces.</p>
+          <p>The guarantee gap is the one that costs them most. The ads advertise 30 days. The site offers 90. They are running the weaker version of their own strongest risk reversal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="positioning">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">11 / Positioning</span>
+      <h2>Positioned against the format, not against other collagen brands</h2>
+    </div>
+    <div class="cols">
+      <div class="prose">
+        <p>Jollie does not fight other collagen companies anywhere in its marketing. It fights <strong>powders and pills</strong>. The site carries an explicit comparison table with Jollie in one column and "Powders &amp; Pills" in the other, scored across absorption, convenience, consistency, taste and routine.</p>
+        <p>The positioning statement is effectively the tagline on the site: the collagen you will actually look forward to. Everything else is built to support that one line.</p>
+        <h3>The position in one sentence</h3>
+        <p class="quote" style="display:block;padding:12px 0 12px 15px;font-size:16px">For women over 25 who already believe in collagen but cannot stick to a powder, Jollie is a Korean jelly stick that makes the daily habit effortless and enjoyable, because consistency is what actually produces results.</p>
+        <p>That is a strong, narrow, defensible position. It is also the one thing the brand executes consistently across ads, site, packaging and the ambassador pitch.</p>
+      </div>
+      <div class="prose">
+        <h3>The proof pillars holding it up</h3>
+        <ul>
+          <li><strong>Format.</strong> Tear, eat, done in 5 seconds. No water, no mixing.</li>
+          <li><strong>Taste.</strong> Real fruit juice, no artificial sweeteners, framed as the reason adherence happens.</li>
+          <li><strong>Absorption.</strong> Low molecular marine collagen, claimed at up to 80% higher absorption than powders.</li>
+          <li><strong>Origin.</strong> Made in Korea, third-party lab tested, FDA-registered facility.</li>
+          <li><strong>Formula.</strong> Five actives in one stick: collagen, hyaluronic acid, probiotics, CoQ10, glutathione.</li>
+        </ul>
+        <h3>Where the position is exposed</h3>
+        <p>Format is copyable. A jelly stick is a manufacturing choice, not a moat, and the category already has Korean and Japanese jelly collagen products. What is defensible is the <strong>adherence argument</strong>, because that is a message position rather than a product one, and Jollie has four months of head start on owning it.</p>
+        <p>The 80% absorption claim carries an asterisk on the homepage with no footnote anywhere on the site, including the disclaimer page. Their single most technical differentiator is unsourced.</p>
+        <p>The site also carries a statistics block, a 30% rise in dryness, a 40% drop in glow, a 30% fall in barrier strength and 80% of people struggling with consistency, with no source given for any of the four. The standard FDA line that these statements have not been evaluated sits in the footer, as it must for a supplement, which makes the unsourced percentages above it a sharper contrast rather than a softer one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="messaging-arch">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">12 / Messaging architecture</span>
+      <h2>The ads and the site are not running the same proof</h2>
+      <p>Part one covered the nine moves inside the ads. This is what happens when you line the ads up against the page they lead to.</p>
+    </div>
+    <div class="scroller">
+      <table>
+        <caption>Message elements, and where each one actually appears</caption>
+        <thead><tr><th>Message element</th><th>In the 240 ads</th><th>On the site</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>Collagen declines after 25</td><td>Yes, in every variant</td><td>Yes, founder letter and science block</td><td>Aligned, and the spine of the brand</td></tr>
+          <tr><td>Creams and serums cannot reach it</td><td>Yes, heavily</td><td>Lightly</td><td>The ads carry this fight, not the page</td></tr>
+          <tr><td>Eat your skincare</td><td>Yes, 218 of 240 headlines</td><td>Only as "skincare you can eat" in a review</td><td>The brand's best line is an ad line, not a site line</td></tr>
+          <tr><td>Korean women figured it out</td><td>Yes, constantly</td><td>Softer, mostly "made in Korea"</td><td>The authority is louder in paid than on the page</td></tr>
+          <tr><td>Compliance is the real enemy</td><td>Yes, the strongest move</td><td>Yes, the comparison table</td><td>Aligned. This is the asset.</td></tr>
+          <tr><td>80% higher absorption</td><td><strong>Zero ads</strong></td><td>Hero badge and reason one</td><td>Their most technical claim is untested in paid</td></tr>
+          <tr><td>Hair, skin and nails</td><td><strong>Zero ads</strong></td><td>Hero subhead</td><td>A whole benefit territory unused in paid</td></tr>
+          <tr><td>Peach flavour</td><td><strong>Zero ads</strong></td><td>One of three flavours</td><td>A third of the range never advertised</td></tr>
+          <tr><td>Subscription</td><td><strong>Zero ads</strong></td><td>Prominent, 20% off</td><td>No acquisition ad sells the retention model</td></tr>
+          <tr><td>90 day guarantee</td><td>No. Ads say 30 days</td><td>Yes, repeated three times</td><td>Weaker risk reversal in the ads than on the page</td></tr>
+          <tr><td>Results timeline</td><td>Implied only</td><td>Explicit 1 week, 1 month, 3 month ladder</td><td>The page sets expectations the ads never do</td></tr>
+          <tr><td>Social proof number</td><td>10,000+ women, 3 ads</td><td>4.9 stars with no count, 1M+ sticks sold</td><td>Different numbers in each place, and no review total anywhere</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:34px;max-width:none">
+      <h4>What the table says</h4>
+      <p>Five of their twelve message elements live only on the site and have never been tested in paid. The ads are running a narrower, older, weaker version of the brand's own argument. For anyone briefing against them, that is not a subtle gap, it is half the message surface sitting unused.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="creative-strategy">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">13 / Creative strategy</span>
+      <h2>High production volume, almost no strategic variation</h2>
+    </div>
+    <div class="cols-3">
+      <div class="pcard">
+        <h3>What they produce</h3>
+        <div class="role">The output</div>
+        <p>240 library entries in four months, 90% vertical video, median 45 seconds and rising toward a minute. Everything 9:16. No carousels, no square builds, one dynamic creative.</p>
+        <dl><dt>Read</dt><dd>A Reels and Stories first buy built on long, script-led video rather than short hook tests.</dd></dl>
+      </div>
+      <div class="pcard">
+        <h3>How they test</h3>
+        <div class="role">The method</div>
+        <p>Eight copy variants across 240 ads, with one covering 138. Bursts of up to 36 ads in a day. Four distinct angles tested once each in August at one to three ads, then dropped.</p>
+        <dl><dt>Read</dt><dd>Creative variation is happening in the edit, not in the argument. They are testing footage against a fixed script.</dd></dl>
+      </div>
+      <div class="pcard">
+        <h3>What they never do</h3>
+        <div class="role">The gaps</div>
+        <p>No partnership ads despite a three tier ambassador programme. No angle-matched landing pages. No ad ever switched off. No static since August.</p>
+        <dl><dt>Read</dt><dd>Production capacity is not the constraint. Strategic range is.</dd></dl>
+      </div>
+    </div>
+    <div class="prose" style="max-width:none;margin-top:34px">
+      <h3>The creator contradiction, stated plainly</h3>
+      <p>Jollie recruits creators actively. The ambassador page offers free monthly product, 30 to 35% commission at entry, paid campaigns and a private community at tier two, and up to 50% commission at tier three. Creator content tagging the brand is visible on TikTok, including posts carrying TikTok Shop sale hashtags.</p>
+      <p>None of that reaches Meta as a partnership ad. Across 240 entries there is not one creator handle. So the creator pipeline feeds organic and affiliate, while the paid account runs brand-voice video only. Whether that is a deliberate channel split or simply a gap, the effect is the same: the most credible asset they have is not being bought against.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="journey">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">14 / Customer journey</span>
+      <h2>Eight different arguments, one landing page</h2>
+      <p>Every one of the 240 ads points at the same URL. There is no angle-matched landing page anywhere in the funnel.</p>
+    </div>
+    <div class="cols">
+      <div class="prose">
+        <h3>The path, step by step</h3>
+        <ol style="padding-left:1.2em">
+          <li><strong>Ad.</strong> Vertical video in Facebook, Instagram, Audience Network and Threads, plus Messenger on pre-October ads. Button reads Shop now on all 221 entries that show one.</li>
+          <li><strong>Click.</strong> Lands on jollienu.com, the site root. Not a campaign landing page, and the same destination for all eight copy variants.</li>
+          <li><strong>The page itself</strong> is a long advertorial and product page in one: promo bar with countdown, hero with four proof badges, scrolling testimonial ticker, four reasons block, review carousel with attribute sub-ratings, then the buy box.</li>
+          <li><strong>Buy box.</strong> Choose box quantity to unlock a tier price, then choose flavours, then choose subscription or one-time, with a free gift stack shown against the subscription.</li>
+          <li><strong>Pressure layer.</strong> A 89% sold bar, a countdown, a dated ship-by promise, and a scratch to win popup offering 25% off.</li>
+          <li><strong>Below the buy box</strong> the page keeps selling: results carousel, comparison table, ingredient breakdown, a one week to three month results ladder, a statistics block, trust badges, city testimonials, founder letter, FAQ, final call to action.</li>
+          <li><strong>Checkout.</strong> Shopify.</li>
+          <li><strong>Retention.</strong> Loop Subscriptions for subscribe and save, email capture framed as a glow up community, and a 90 day guarantee as the backstop.</li>
+        </ol>
+      </div>
+      <div class="prose">
+        <h3>Where the journey leaks</h3>
+        <ul>
+          <li><strong>Scent break at the click.</strong> An ad promising 14 sticks for $30 with a 30 day guarantee lands on a page selling 10 sticks for $24.95 with a 90 day guarantee. The numbers a buyer just read do not appear.</li>
+          <li><strong>One page for eight arguments.</strong> The lapsed powder user, the skincare spender and the deal-led buyer all arrive at identical copy. Nothing on the page continues the specific conversation the ad started.</li>
+          <li><strong>The buy box asks for three decisions</strong> before add to cart: quantity tier, flavour split across three options each starting at zero, and subscription against one-time. That is a lot of thinking for a $24.95 impulse product.</li>
+          <li><strong>Stacked urgency against a clinical frame.</strong> A countdown, a sold-percentage bar and a scratch to win wheel sit on the same page as third-party lab testing and FDA-registered facility badges. The two registers work against each other.</li>
+          <li><strong>Long video to long page.</strong> A 90 second ad followed by a very long page asks a great deal of attention before any price is seen.</li>
+        </ul>
+        <div class="callout" style="margin-top:24px">
+          <h4>The cheapest fix available to them</h4>
+          <p>Three landing pages, one per live angle, each opening with the same sentence the ad closed on. They already have the copy written. It is sitting in the ads.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="proof">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">15 / Social proof</span>
+      <h2>Heavy proof volume, three numbers that do not reconcile</h2>
+    </div>
+    <div class="cols">
+      <div>
+        <table>
+          <caption>Every proof asset the brand controls</caption>
+          <thead><tr><th>Asset</th><th>What it says</th><th>Verifiable?</th></tr></thead>
+          <tbody>
+            <tr><td>Star rating</td><td>4.9 stars</td><td>No platform named, no denominator on the homepage</td></tr>
+            <tr><td>Review count</td><td>None shown anywhere on the site</td><td>The 4.9 has no denominator at any point in the funnel</td></tr>
+            <tr><td>Review engine</td><td>Loox, a Shopify review app, is installed and powering the on-page reviews</td><td>Loox verifies that a reviewer actually ordered, but the brand never names it or shows a total</td></tr>
+            <tr><td>Volume claim</td><td>1M+ jelly sticks sold</td><td>Self reported</td></tr>
+            <tr><td>In the ads</td><td>Trusted by 10,000+ women</td><td>3 ads only. Does not match either site number</td></tr>
+            <tr><td>Testimonials</td><td>Named, first name and last initial, tagged verified buyer</td><td>Not independently checkable</td></tr>
+            <tr><td>Located testimonials</td><td>Austin TX, Miami FL, Portland OR</td><td>Adds realism, still self published</td></tr>
+            <tr><td>Attribute sub-ratings</td><td>Taste, value, absorption, benefits, ingredients, convenience</td><td>Self reported</td></tr>
+            <tr><td>Photo reviews</td><td>Customer photo reviews on the page</td><td>Self published</td></tr>
+            <tr><td>Trust badges</td><td>Third-party lab tested, made in South Korea, FDA-registered facility, clinically studied ingredients</td><td>Asserted, no certificates linked</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <h3>Proof they do not control</h3>
+        <ul>
+          <li><strong>shop.com marketplace listing:</strong> 4.5 from 105 ratings. Independent, and lower than the 4.9 the brand reports.</li>
+          <li><strong>Amazon:</strong> a JOLLIE Collagen Jelly Sticks listing is live in a 10 stick pack. Amazon blocks automated reading, so the rating there was not verified for this report and should be checked by hand.</li>
+          <li><strong>Thingtesting</strong> carries a brand page.</li>
+          <li><strong>TikTok</strong> shows active creator content tagging the brand, some of it carrying TikTok Shop sale hashtags.</li>
+        </ul>
+        <h3>The problem with the proof</h3>
+        <p>The brand runs <strong>Loox</strong>, a Shopify app that ties each review to a real order. That is a genuinely credible system, and they get almost no value from it, because the page never names the platform and never shows a review count. A 4.9 with no denominator is weaker proof than a 4.6 from 800 verified buyers would be.</p>
+        <p>The numbers that are shown do not line up either. The site claims 1M+ sticks sold while three ads claim 10,000+ women, and nothing connects the two. Meanwhile the one independently hosted rating available, 4.5 from 105 ratings on shop.com, is lower than the headline 4.9.</p>
+        <div class="callout" style="margin-top:24px">
+          <h4>The opening</h4>
+          <p>A competitor that shows a real review count from a named, verified platform, and repeats the same number in every ad and on every page, beats this on credibility without spending a cent on creative. Jollie already pays for the tool that would let them do it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">16 / Customer research</span>
+      <h2>What customers say when the brand is not writing the words</h2>
+      <p>Themes below are drawn from review language on the site, which is brand-curated and therefore a selected best case, and from marketplace reviews outside the brand's control, which are not. Both are labelled.</p>
+    </div>
+    <div class="cols">
+      <div class="prose">
+        <h3>Themes in the brand's own reviews</h3>
+        <ul>
+          <li><strong>Taste is the hook, and it recurs more than any other theme.</strong> Reviewers compare it to candy, mention wanting to eat the whole box, and report husbands and children taking sticks.</li>
+          <li><strong>Portability is what drives the habit.</strong> Bags, desks at work, the car on the way to work, planes. The behaviour customers describe is carrying it, not scheduling it.</li>
+          <li><strong>They are switching from powders specifically,</strong> not from nothing. Reviewers reference clumps, chalkiness, and having tried three other collagen brands.</li>
+          <li><strong>The proof moment is somebody else noticing.</strong> A coworker, an aesthetician, a husband. In review after review the evidence of results is a third party commenting, not the mirror.</li>
+          <li><strong>Repeat purchase language is present:</strong> second order, third box, reordering the 3-pack.</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>Themes outside the brand's control</h3>
+        <ul>
+          <li><strong>Shipping is the live complaint.</strong> A marketplace reviewer reported waiting six weeks and emailing twice for updates, and said the wait made them unsure about reordering. That directly contradicts the 2 to 5 business day promise on the site.</li>
+          <li><strong>Price sensitivity is real.</strong> One reviewer said they would enjoy it more if it were cheaper.</li>
+          <li><strong>Efficacy is still open for some buyers.</strong> One review said plainly that whether the collagen works remains to be seen, while still rating the taste highly.</li>
+        </ul>
+        <div class="callout" style="margin-top:24px;border-left-color:var(--s3)">
+          <h4>The single most useful finding in this report</h4>
+          <p>The adherence insight is not just brand copy. Customers independently describe the same thing: they quit powders, they carry these, they have not skipped a day. The strategic bet Jollie made is validated by the language of the people buying it.</p>
+          <p style="margin-top:.8em">And the proof moment customers actually describe, someone else noticing their skin, appears in <strong>zero of the 240 ads</strong>. The most repeated story in their own reviews has never been made into a creative.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="gaps">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">17 / Patterns, strengths, weaknesses and opportunities</span>
+      <h2>The whole picture, and where it is open</h2>
+    </div>
+
+    <div class="cols" style="margin-bottom:46px">
+      <div class="prose">
+        <h3>The patterns</h3>
+        <ul>
+          <li><strong>One argument, executed everywhere.</strong> Ads, site, packaging and the ambassador pitch all say the same thing: collagen works, you quit, the format fixes that.</li>
+          <li><strong>Volume over variation.</strong> They can ship 36 ads in a day and have shipped 240 in four months, built from 8 scripts.</li>
+          <li><strong>Burst and blackout.</strong> 35 active days out of 127, with a 48 day silence covering all of September.</li>
+          <li><strong>Accumulate, never prune.</strong> Zero ads switched off, ever.</li>
+          <li><strong>Offer stacking.</strong> Volume tiers, subscription discount, gift stack, countdown, sold bar and a scratch popup all on one page.</li>
+          <li><strong>Brand voice only.</strong> No creator ever appears as a partner in paid.</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>The strengths, stated fairly</h3>
+        <ul>
+          <li><strong>They found the right enemy.</strong> Fighting compliance rather than efficacy is the best strategic decision in this business, and customer reviews confirm it was the right call.</li>
+          <li><strong>Positional discipline.</strong> Four months and 240 ads with no message drift is rare and genuinely hard.</li>
+          <li><strong>The product fits the claim.</strong> A 5 second jelly stick is a real answer to the problem they named, not a reframe of a commodity.</li>
+          <li><strong>Taste as retention, not indulgence.</strong> A smart framing that stops a candy-flavoured supplement reading as unserious.</li>
+          <li><strong>Strong backend.</strong> Subscription, 90 day guarantee, volume tiers and an ambassador programme are all already built.</li>
+          <li><strong>Production capability.</strong> Whatever else is true, they can make and ship creative fast.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="scroller">
+      <table>
+        <caption>Weaknesses, what each one costs them, and the opening it leaves</caption>
+        <thead><tr><th>Weakness</th><th>What it costs them</th><th>The opening</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Message monoculture.</strong> 8 variants across 240 ads, 57.5% on one block of text</td><td>They cannot learn which argument works, only which edit does</td><td>Run 4 to 6 genuinely distinct angles. The four abandoned August tests are a ready-made brief</td></tr>
+          <tr><td><strong>No partnership ads</strong> despite a three tier ambassador programme paying up to 50%</td><td>The Korean authority claim is made entirely in the brand's own voice, which is the weakest place for it</td><td>Tag and amplify creator content in paid. The pipeline already exists, so this is close to free</td></tr>
+          <tr><td><strong>Ad to site offer mismatch.</strong> 14 sticks, $30, 30 days against 10 sticks, $24.95, 90 days</td><td>Scent break at the most fragile moment in the funnel, and they advertise the weaker guarantee</td><td>Align the numbers and lead with the 90 day guarantee everywhere</td></tr>
+          <tr><td><strong>Strongest claim unused.</strong> 80% higher absorption appears on the site and in zero ads</td><td>Their only technical differentiator is never put in front of cold traffic</td><td>Test it as a hook. Also the hair, nails, gut and peach territories, all absent from paid</td></tr>
+          <tr><td><strong>Nothing switched off.</strong> Three identical creatives sit at ranks 5, 38 and 145</td><td>Budget spread thin across duplicates instead of consolidated behind winners</td><td>Any competitor consolidating spend gets more frequency per dollar against the same audience</td></tr>
+          <tr><td><strong>One landing page for 240 ads</strong></td><td>Eight different conversations all end at identical copy</td><td>Angle-matched landing pages, written from the ad copy they already have</td></tr>
+          <tr><td><strong>Proof is unquantified.</strong> A 4.9 with no review count, 1M+ sticks in one place and 10,000+ women in another, and Loox installed but never surfaced</td><td>A buyer who checks finds an independent 4.5 from 105 ratings instead. The verified-review tool they pay for does no work</td><td>Show a real verified count from a named platform and repeat it everywhere</td></tr>
+          <tr><td><strong>Unsubstantiated claims.</strong> The 80% figure has an asterisk and no footnote; the statistics block cites no sources</td><td>Regulatory exposure and a credibility gap with a sceptical buyer</td><td>Win on transparency. Cite the study, name the test, link the certificate</td></tr>
+          <tr><td><strong>The real proof moment is never dramatised.</strong> Customers say somebody else noticed; no ad shows that</td><td>The most repeated story in their own reviews is absent from 240 creatives</td><td>The strongest untapped creative territory available in this category</td></tr>
+          <tr><td><strong>Shipping complaints unanswered.</strong> A six week wait reported against a 2 to 5 day promise</td><td>Post-purchase churn and marketplace reviews that cold buyers will find</td><td>A competitor that can genuinely deliver fast should say so explicitly</td></tr>
+          <tr><td><strong>Urgency stacked against a clinical frame.</strong> Countdown, sold bar and scratch wheel beside lab-testing badges</td><td>Undercuts the premium positioning the rest of the page is building</td><td>Position as the credible alternative in the same category</td></tr>
+          <tr><td><strong>One narrow persona.</strong> No men, no menopause, no postpartum, no joint or gut angle in paid</td><td>Caps the addressable audience hard</td><td>Adjacent audiences are completely uncontested by this advertiser</td></tr>
+          <tr><td><strong>The 48 day blackout</strong> with nothing live in September</td><td>Reads as a cash, supply or ops constraint rather than a media plan</td><td>They are beatable on consistency. A steady always-on buy compounds against a stop-start one</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="collect">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">18 / Bonus: the data you can actually collect</span>
+      <h2>What is knowable about any competitor, and what never is</h2>
+      <p>A reusable map. Everything marked collected was gathered for this report with no login, no paid tool, and no insider access.</p>
+    </div>
+    <div class="scroller">
+      <table>
+        <caption>Competitor data by source, with what was obtained here</caption>
+        <thead><tr><th>Data point</th><th>Where it comes from</th><th>Got it here?</th></tr></thead>
+        <tbody>
+          <tr><td>Ad count, active and all-time, launch dates</td><td>Meta Ad Library</td><td>Yes</td></tr>
+          <tr><td>Format, video length, aspect ratio</td><td>Meta Ad Library</td><td>Yes</td></tr>
+          <tr><td>Full ad copy, headlines, descriptions, CTA, destination</td><td>Meta Ad Library</td><td>Yes</td></tr>
+          <tr><td>Placements per ad</td><td>Meta Ad Library</td><td>Yes</td></tr>
+          <tr><td>Partnership tags and creator handles</td><td>Meta Ad Library</td><td>Yes, and there were none</td></tr>
+          <tr><td>Relative impression ranking and low impression flags</td><td>Meta Ad Library</td><td>Yes, ordering only</td></tr>
+          <tr><td>Creative longevity and retirement behaviour</td><td>Meta Ad Library, active against inactive filters</td><td>Yes</td></tr>
+          <tr><td>Pricing, tiers, bundles, subscription terms</td><td>The brand's own store</td><td>Yes</td></tr>
+          <tr><td>Guarantee, shipping and returns policy</td><td>Policy pages</td><td>Yes</td></tr>
+          <tr><td>Offer mechanics: gifts, urgency, popups</td><td>The store, viewed as a buyer</td><td>Yes</td></tr>
+          <tr><td>Legal entity, address, contact</td><td>Terms of service and contact pages</td><td>Yes</td></tr>
+          <tr><td>Tech stack and installed apps</td><td>Page source, app signatures</td><td>Yes: Shopify, Loop Subscriptions, Loox</td></tr>
+          <tr><td>Creator and affiliate programme terms</td><td>Ambassador page</td><td>Yes, including commission bands</td></tr>
+          <tr><td>On-site review language and sub-ratings</td><td>The store</td><td>Yes</td></tr>
+          <tr><td>Independent marketplace ratings</td><td>Amazon, shop.com, other marketplaces</td><td>Partly. shop.com yes, Amazon blocks automated reading</td></tr>
+          <tr><td>Organic social presence and creator activity</td><td>Instagram, TikTok, X</td><td>Handles yes, follower counts and cadence not collected</td></tr>
+          <tr><td>Email and SMS flows</td><td>Subscribe and observe over two to three weeks</td><td>No, worth doing</td></tr>
+          <tr><td>Checkout funnel and post-purchase upsells</td><td>Walk it yourself to the payment step</td><td>No, worth doing</td></tr>
+          <tr><td>Landing page variants</td><td>Click several different ads and compare URLs</td><td>Yes, and there is only one destination</td></tr>
+          <tr><td>Traffic estimates and channel mix</td><td>Similarweb and similar</td><td>No, paid tool</td></tr>
+          <tr><td>SEO footprint and paid search</td><td>Ahrefs, Semrush</td><td>No, paid tool</td></tr>
+          <tr><td>Product reviews over time</td><td>Marketplace review feeds, scraped periodically</td><td>No, a snapshot only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols" style="margin-top:40px">
+      <div class="callout" style="border-left-color:var(--s3)">
+        <h4>What you can never know from the outside</h4>
+        <p>Spend, ROAS, CAC, AOV, lifetime value, margin, conversion rate, retention and churn, audience and targeting settings, actual impressions, creative-level performance, and why any decision was made. Any report that states these for a competitor is guessing. Say so instead, and the rest of the work becomes more trustworthy, not less.</p>
+      </div>
+      <div class="callout">
+        <h4>The method in one line</h4>
+        <p>Read the ad library for what they say and how often, read the store for what they sell and how they close, read reviews outside their control for what is actually true, then write down only the gap between those three. The gap is the strategy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="data">
+  <div class="wrap">
+    <div class="shead">
+      <span class="n">19 / Underlying data</span>
+      <h2>Every figure in this report</h2>
+      <p>Read from the Ad Library listing on 2 December 2026. Totals reconcile to 240 entries throughout.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <table>
+          <caption>Library totals</caption>
+          <tbody>
+            <tr><th>Library entries, filter set to active</th><td class="num">240</td></tr>
+            <tr><th>Library entries, filter set to all ads</th><td class="num">240</td></tr>
+            <tr><th>Library entries, filter set to inactive</th><td class="num">0</td></tr>
+            <tr><th>Underlying ad instances</th><td class="num">258</td></tr>
+            <tr><th>Grouped cards covering two ads each</th><td class="num">18</td></tr>
+            <tr><th>Dynamic creative entries</th><td class="num">1</td></tr>
+            <tr><th>Partnership ads</th><td class="num">0</td></tr>
+            <tr><th>Brand ads</th><td class="num">240</td></tr>
+            <tr><th>Video entries</th><td class="num">216</td></tr>
+            <tr><th>Static image entries</th><td class="num">24</td></tr>
+            <tr><th>Carousel or collection entries</th><td class="num">0</td></tr>
+            <tr><th>Distinct blocks of primary text</th><td class="num">8</td></tr>
+            <tr><th>Distinct headlines</th><td class="num">4</td></tr>
+            <tr><th>Entries with a "Shop now" button</th><td class="num">221</td></tr>
+            <tr><th>Entries pointing to jollienu.com</th><td class="num">221</td></tr>
+            <tr><th>Entries flagged low impression count</th><td class="num">31</td></tr>
+            <tr><th>Of those, showing under 100 impressions</th><td class="num">25</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table>
+          <caption>Timing</caption>
+          <tbody>
+            <tr><th>First launch</th><td class="num">25 Jul 2026</td></tr>
+            <tr><th>Most recent launch</th><td class="num">28 Nov 2026</td></tr>
+            <tr><th>Days since most recent launch</th><td class="num">4</td></tr>
+            <tr><th>Launch window</th><td class="num">127 days</td></tr>
+            <tr><th>Days with at least one launch</th><td class="num">35</td></tr>
+            <tr><th>Average per calendar day</th><td class="num">1.89</td></tr>
+            <tr><th>Median on a launch day</th><td class="num">3</td></tr>
+            <tr><th>Mean on a launch day</th><td class="num">6.9</td></tr>
+            <tr><th>Largest single day (12 Aug)</th><td class="num">36</td></tr>
+            <tr><th>Second largest (1 Aug)</th><td class="num">30</td></tr>
+            <tr><th>Longest gap between launches</th><td class="num">48 days</td></tr>
+            <tr><th>Oldest ads still running</th><td class="num">130 days</td></tr>
+            <tr><th>Median video duration</th><td class="num">45 s</td></tr>
+            <tr><th>Shortest video</th><td class="num">5 s</td></tr>
+            <tr><th>Longest video</th><td class="num">4:35</td></tr>
+            <tr><th>Entries launched in the last 30 days</th><td class="num">48</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="srcline" style="margin-top:34px">
+      <b>Sources.</b> Part one: Meta Ad Library, advertiser page Jollie, page id 955924407611985, advertiser page id 61588272966619.
+      Part two: jollienu.com and its terms, contact, disclaimer and ambassador pages; the brand's Amazon and shop.com marketplace listings; and public creator content. All read 2 December 2026.<br>
+      <b>Ad library query.</b> Read 2 December 2026 with active status set to all, ad type all, country all, sorted by total impressions descending.<br>
+      <b>Note on three IDs.</b> Three library IDs at ranks 110, 113 and 231 are omitted from the dataset because the capture tooling redacted them. All other fields for those three entries are included in every count above.<br>
+      <b>Placement names.</b> Five of the six placement icons are identifiable with certainty: Facebook, Instagram, Audience Network, Messenger and Threads. The sixth is read as WhatsApp from its icon and is the one label here that is inferred rather than confirmed.
+    </p>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  Competitive creative analysis prepared by Jolly Daniel Tenorio, 2 December 2026.<br>
+  Independent teardown of publicly available Meta Ad Library data. Not affiliated with or endorsed by Jollie.<br>
+  No performance data, spend, or client results are claimed anywhere in this document.
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+var tip=document.getElementById("tip");
+function cv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function el(t,a){var e=document.createElementNS(NS,t);for(var k in a){if(a[k]!==null&&a[k]!==undefined)e.setAttribute(k,a[k]);}return e;}
+function showTip(html,ev){tip.innerHTML=html;tip.classList.add("on");moveTip(ev);}
+function moveTip(ev){
+  var x,y;
+  if(ev&&ev.clientX!==undefined){x=ev.clientX;y=ev.clientY;}
+  else{var r=ev.target.getBoundingClientRect();x=r.left+r.width/2;y=r.top;}
+  var w=tip.offsetWidth,h=tip.offsetHeight;
+  var left=Math.min(Math.max(8,x-w/2),window.innerWidth-w-8);
+  var top=y-h-12; if(top<8)top=y+18;
+  tip.style.left=left+"px";tip.style.top=top+"px";
+}
+function hideTip(){tip.classList.remove("on");}
+function bind(node,html){
+  node.addEventListener("mouseenter",function(ev){showTip(html,ev);});
+  node.addEventListener("mousemove",moveTip);
+  node.addEventListener("mouseleave",hideTip);
+  node.addEventListener("focus",function(ev){showTip(html,ev);});
+  node.addEventListener("blur",hideTip);
+}
+/* rounded data-end path: vertical bar, 4px rounded top */
+function vbar(x,y,w,h,r){
+  if(h<=0.5) return "";
+  r=Math.min(r,w/2,h);
+  return "M"+x+","+(y+h)+"V"+(y+r)+"a"+r+","+r+" 0 0 1 "+r+",-"+r+"h"+(w-2*r)+"a"+r+","+r+" 0 0 1 "+r+","+r+"V"+(y+h)+"Z";
+}
+function hbar(x,y,w,h,r){
+  if(w<=0.5) return "";
+  r=Math.min(r,h/2,w);
+  return "M"+x+","+y+"h"+(w-r)+"a"+r+","+r+" 0 0 1 "+r+","+r+"v"+(h-2*r)+"a"+r+","+r+" 0 0 1 -"+r+","+r+"H"+x+"Z";
+}
+function sqTop(x,y,w,h){ if(h<=0.5) return ""; return "M"+x+","+y+"h"+w+"v"+h+"h"+(-w)+"Z"; }
+function niceStep(raw){
+  var p=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/p;
+  var s=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10;
+  return s*p;
+}
+function scaleFor(m,n){
+  if(m<=0) return {max:1,ticks:[0,1]};
+  var step=niceStep(m/n), top=Math.ceil(m/step)*step, a=[];
+  for(var v=0;v<=top+1e-9;v+=step)a.push(Math.round(v*1e6)/1e6);
+  return {max:top,ticks:a};
+}
+function niceMax(m){return scaleFor(m,4).max;}
+
+/* ---------- vertical bar chart (single or stacked) ---------- */
+function barChart(id,o){
+  var svg=document.getElementById(id); if(!svg)return;
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var vb=svg.getAttribute("viewBox").split(" ").map(Number),W=vb[2],H=vb[3];
+  var m=o.margin||{t:16,r:14,b:44,l:40};
+  var pw=W-m.l-m.r, ph=H-m.t-m.b;
+  var series=o.series, cats=o.cats;
+  var totals=cats.map(function(_,i){return series.reduce(function(s,se){return s+(se.values[i]||0);},0);});
+  var sc=scaleFor(Math.max.apply(null,totals),o.tickCount||4);
+  var max=o.max!==undefined?o.max:sc.max;
+  var tk=o.max!==undefined?scaleFor(o.max,o.tickCount||4).ticks:sc.ticks;
+  tk.forEach(function(t){
+    var y=m.t+ph-(t/max)*ph;
+    svg.appendChild(el("line",{x1:m.l,x2:m.l+pw,y1:y,y2:y,"class":t===0?"baseline":"gridline"}));
+    var lb=el("text",{x:m.l-8,y:y+4,"class":"ax-lbl","text-anchor":"end"});
+    lb.textContent=o.tickFmt?o.tickFmt(t):String(Math.round(t));
+    svg.appendChild(lb);
+  });
+  if(o.yTitle){var yt=el("text",{x:m.l-8,y:m.t-6,"class":"ax-ttl","text-anchor":"end"});yt.textContent=o.yTitle;svg.appendChild(yt);}
+  var step=pw/cats.length, bw=Math.min(o.maxBarW||56,step*0.62);
+  cats.forEach(function(c,i){
+    var cx=m.l+step*i+step/2, x=cx-bw/2, acc=0;
+    var stack=[];
+    series.forEach(function(se){
+      var v=se.values[i]||0; if(v<=0)return;
+      stack.push({se:se,v:v});
+    });
+    stack.forEach(function(s,si){
+      var h=(s.v/max)*ph;
+      var gap=si<stack.length-1?2:0;
+      var y=m.t+ph-((acc+s.v)/max)*ph;
+      var hh=Math.max(0,h-gap);
+      var isTop=si===stack.length-1;
+      var d=isTop?vbar(x,y,bw,hh,4):sqTop(x,y+gap,bw,hh);
+      if(d){
+        var p=el("path",{d:d,fill:cv(s.se.color)});
+        svg.appendChild(p);
+      }
+      acc+=s.v;
+    });
+    /* direct label on total */
+    if(o.directLabels!==false&&totals[i]>0){
+      var ly=m.t+ph-(totals[i]/max)*ph-7;
+      var tl=el("text",{x:cx,y:ly,"class":"val-lbl","text-anchor":"middle"});
+      tl.textContent=o.valFmt?o.valFmt(totals[i]):totals[i];
+      svg.appendChild(tl);
+    }
+    /* x label */
+    var xl=el("text",{x:cx,y:m.t+ph+19,"class":"ax-lbl","text-anchor":"middle"});
+    xl.textContent=c;
+    svg.appendChild(xl);
+    if(o.subLabels&&o.subLabels[i]){
+      var sl=el("text",{x:cx,y:m.t+ph+34,"class":"ax-lbl","text-anchor":"middle"});
+      sl.setAttribute("opacity",".75"); sl.textContent=o.subLabels[i]; svg.appendChild(sl);
+    }
+    /* hit area */
+    var hit=el("rect",{x:cx-step/2,y:m.t,width:step,height:ph,"class":"mark-hit",tabindex:0,role:"img"});
+    var rows=series.filter(function(se){return (se.values[i]||0)>0;}).map(function(se){
+      return se.name+": <b>"+(o.valFmt?o.valFmt(se.values[i]):se.values[i])+"</b>";
+    });
+    var body=series.length>1?rows.join("<br>")+(totals[i]>0?"<br>Total: <b>"+totals[i]+"</b>":""):(totals[i]>0?"<b>"+(o.valFmt?o.valFmt(totals[i]):totals[i])+"</b>":"none");
+    var html="<b>"+(o.fullCats?o.fullCats[i]:c)+"</b><br>"+(totals[i]>0?body:(o.zeroText||"No launches"));
+    hit.setAttribute("aria-label",(o.fullCats?o.fullCats[i]:c)+": "+(totals[i]>0?totals[i]:"none"));
+    bind(hit,html);
+    svg.appendChild(hit);
+  });
+}
+
+/* ---------- horizontal ranked bars ---------- */
+function hbarChart(id,o){
+  var svg=document.getElementById(id); if(!svg)return;
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var vb=svg.getAttribute("viewBox").split(" ").map(Number),W=vb[2],H=vb[3];
+  var m=o.margin||{t:10,r:60,b:12,l:210};
+  var pw=W-m.l-m.r, ph=H-m.t-m.b;
+  var d=o.data, max=o.max!==undefined?o.max:niceMax(Math.max.apply(null,d.map(function(x){return x.value;})));
+  var step=ph/d.length, bh=Math.min(o.maxBarH||26,step*0.68);
+  svg.appendChild(el("line",{x1:m.l,x2:m.l,y1:m.t,y2:m.t+ph,"class":"baseline"}));
+  d.forEach(function(r,i){
+    var cy=m.t+step*i+step/2, y=cy-bh/2, w=(r.value/max)*pw;
+    svg.appendChild(el("path",{d:hbar(m.l,y,w,bh,4),fill:cv(r.color||"--s1")}));
+    var lb=el("text",{x:m.l-12,y:cy+4.5,"class":"ax-lbl","text-anchor":"end"});
+    lb.textContent=r.label; svg.appendChild(lb);
+    var vl=el("text",{x:m.l+w+9,y:cy+4.5,"class":"val-lbl"});
+    vl.textContent=o.valFmt?o.valFmt(r.value):r.value; svg.appendChild(vl);
+    var hit=el("rect",{x:m.l,y:cy-step/2,width:pw+m.r,height:step,"class":"mark-hit",tabindex:0,role:"img"});
+    hit.setAttribute("aria-label",(r.full||r.label)+": "+r.value);
+    bind(hit,"<b>"+(r.full||r.label)+"</b><br>"+(o.tipLabel||"Ads")+": <b>"+r.value+"</b>"+(r.note?"<br>"+r.note:""));
+    svg.appendChild(hit);
+  });
+}
+
+/* ---------- daily timeline ---------- */
+function timeline(id,o){
+  var svg=document.getElementById(id); if(!svg)return;
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var vb=svg.getAttribute("viewBox").split(" ").map(Number),W=vb[2],H=vb[3];
+  var m={t:30,r:16,b:50,l:42}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+  var d0=new Date(o.start+"T00:00:00Z"), d1=new Date(o.end+"T00:00:00Z");
+  var days=Math.round((d1-d0)/864e5)+1, step=pw/days;
+  var tsc=scaleFor(Math.max.apply(null,Object.keys(o.data).map(function(k){return o.data[k];})),4);
+  var max=tsc.max;
+  tsc.ticks.forEach(function(t){
+    var y=m.t+ph-(t/max)*ph;
+    svg.appendChild(el("line",{x1:m.l,x2:m.l+pw,y1:y,y2:y,"class":t===0?"baseline":"gridline"}));
+    var lb=el("text",{x:m.l-8,y:y+4,"class":"ax-lbl","text-anchor":"end"});lb.textContent=Math.round(t);svg.appendChild(lb);
+  });
+  var yt=el("text",{x:m.l-8,y:m.t-12,"class":"ax-ttl","text-anchor":"end"});yt.textContent="ads";svg.appendChild(yt);
+  /* blackout band */
+  if(o.band){
+    var b0=Math.round((new Date(o.band[0]+"T00:00:00Z")-d0)/864e5);
+    var b1=Math.round((new Date(o.band[1]+"T00:00:00Z")-d0)/864e5);
+    svg.appendChild(el("rect",{x:m.l+b0*step,y:m.t,width:(b1-b0)*step,height:ph,fill:cv("--grid"),opacity:".55"}));
+    var bl=el("text",{x:m.l+(b0+(b1-b0)/2)*step,y:m.t-12,"class":"ax-ttl","text-anchor":"middle"});
+    bl.textContent=o.bandLabel; svg.appendChild(bl);
+  }
+  var bw=Math.max(3,step-2.2);
+  var keys=Object.keys(o.data);
+  keys.forEach(function(k){
+    var v=o.data[k]; if(!v)return;
+    var i=Math.round((new Date(k+"T00:00:00Z")-d0)/864e5);
+    var h=(v/max)*ph, x=m.l+i*step+(step-bw)/2, y=m.t+ph-h;
+    svg.appendChild(el("path",{d:vbar(x,y,bw,h,2.5),fill:cv("--s1")}));
+  });
+  /* month ticks */
+  (o.monthTicks||[]).forEach(function(mt){
+    var i=Math.round((new Date(mt.d+"T00:00:00Z")-d0)/864e5);
+    var x=m.l+i*step;
+    svg.appendChild(el("line",{x1:x,x2:x,y1:m.t+ph,y2:m.t+ph+5,"class":"baseline"}));
+    var lb=el("text",{x:x,y:m.t+ph+20,"class":"ax-lbl","text-anchor":"middle"});lb.textContent=mt.l;svg.appendChild(lb);
+  });
+  /* peak direct labels */
+  (o.annotate||[]).forEach(function(a){
+    var i=Math.round((new Date(a.d+"T00:00:00Z")-d0)/864e5);
+    var v=o.data[a.d], x=m.l+i*step+step/2, y=m.t+ph-(v/max)*ph-8;
+    var t=el("text",{x:x,y:y,"class":"val-lbl","text-anchor":a.anchor||"middle"});
+    t.textContent=a.text; svg.appendChild(t);
+  });
+  /* nearest-point overlay */
+  var ov=el("rect",{x:m.l,y:m.t,width:pw,height:ph,"class":"mark-hit"});
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function at(ev){
+    var r=svg.getBoundingClientRect();
+    var sx=(ev.clientX-r.left)/r.width*W;
+    var i=Math.floor((sx-m.l)/step);
+    if(i<0)i=0; if(i>=days)i=days-1;
+    var dt=new Date(d0.getTime()+i*864e5);
+    var key=dt.toISOString().slice(0,10);
+    var v=o.data[key]||0;
+    var label=dt.getUTCDate()+" "+MON[dt.getUTCMonth()]+" 2026";
+    showTip("<b>"+label+"</b><br>"+(v?("New ads: <b>"+v+"</b>"):"No launches"),ev);
+  }
+  ov.addEventListener("mouseenter",at);
+  ov.addEventListener("mousemove",at);
+  ov.addEventListener("mouseleave",hideTip);
+  svg.appendChild(ov);
+}
+
+/* ---------- hero dot grid ---------- */
+function dotGrid(){
+  var host=document.getElementById("dotgrid"), leg=document.getElementById("dotlegend");
+  if(!host)return;
+  var groups=[
+    {name:"V1 — collagen declines after 25, creams cannot reach it",short:"V1",n:138,color:"--s1"},
+    {name:"V2 — long form problem list, strawberry, 40% off",short:"V2",n:54,color:"--s2"},
+    {name:"V3 — benefit stack, box count, price, guarantee",short:"V3",n:21,color:"--s3"},
+    {name:"Five other variants, 1 to 17 ads each",short:"Other",n:27,color:"--neutral"}
+  ];
+  host.innerHTML=""; leg.innerHTML="";
+  groups.forEach(function(g){
+    for(var i=0;i<g.n;i++){
+      var c=document.createElement("i");
+      c.style.background="var("+g.color+")";
+      c.setAttribute("tabindex","-1");
+      bind(c,"<b>"+g.short+"</b><br>"+g.name+"<br>Ads: <b>"+g.n+"</b>");
+      host.appendChild(c);
+    }
+    var d=document.createElement("div");
+    d.innerHTML='<b style="background:var('+g.color+')"></b>'+g.short+' <span>'+g.n+'</span>';
+    leg.appendChild(d);
+  });
+}
+
+/* ---------- render all ---------- */
+var MONTHS=["Jul","Aug","Sep","Oct","Nov"];
+var FULLMONTHS=["July 2026","August 2026","September 2026","October 2026","November 2026"];
+function renderAll(){
+  dotGrid();
+
+  barChart("c-dur",{
+    cats:["0–15s","16–30s","31–60s","61–120s","120s+"],
+    fullCats:["0 to 15 seconds","16 to 30 seconds","31 to 60 seconds","61 to 120 seconds","Over 120 seconds"],
+    series:[{name:"Videos",color:"--o3",values:[27,34,87,56,12]}],
+    yTitle:"ads", maxBarW:62
+  });
+  /* re-colour duration bars as an ordinal ramp */
+  (function(){
+    var svg=document.getElementById("c-dur"); if(!svg)return;
+    var ramp=["--o1","--o2","--o3","--o4","--o5"], k=0;
+    Array.prototype.forEach.call(svg.querySelectorAll("path"),function(p){
+      p.setAttribute("fill",cv(ramp[k++]||"--o5"));
+    });
+  })();
+
+  barChart("c-fmtmo",{
+    cats:MONTHS, fullCats:FULLMONTHS,
+    series:[
+      {name:"Video",color:"--s1",values:[21,100,0,45,50]},
+      {name:"Static image",color:"--s2",values:[3,21,0,0,0]}
+    ],
+    yTitle:"ads", maxBarW:54
+  });
+
+  barChart("c-durmo",{
+    cats:MONTHS, fullCats:FULLMONTHS,
+    series:[{name:"Median duration",color:"--s1",values:[46,37,0,59,61]}],
+    yTitle:"seconds", maxBarW:54, valFmt:function(v){return v+"s";},
+    zeroText:"No videos launched"
+  });
+
+  barChart("c-name",{
+    cats:MONTHS, fullCats:FULLMONTHS,
+    series:[
+      {name:"Shown as “Jollie Brand”",color:"--s1",values:[22,67,0,0,0]},
+      {name:"Shown as “Jollie”",color:"--s2",values:[2,54,0,45,50]}
+    ],
+    yTitle:"ads", maxBarW:44, margin:{t:16,r:10,b:44,l:36}
+  });
+
+  barChart("c-plat",{
+    cats:MONTHS, fullCats:FULLMONTHS,
+    series:[
+      {name:"Six placements",color:"--s1",values:[24,121,0,17,17]},
+      {name:"Five, Messenger removed",color:"--s2",values:[0,0,0,28,33]}
+    ],
+    yTitle:"ads", maxBarW:62, margin:{t:16,r:14,b:44,l:42}
+  });
+
+  barChart("c-mo",{
+    cats:MONTHS, fullCats:FULLMONTHS,
+    series:[{name:"New ads",color:"--s1",values:[24,121,0,45,50]}],
+    yTitle:"ads", maxBarW:54,
+    subLabels:["from 25th","","none","",""]
+  });
+
+  hbarChart("c-copy",{
+    margin:{t:10,r:66,b:14,l:330},
+    data:[
+      {label:"V1  collagen declines after 25",full:"V1 — collagen declines after 25, creams cannot reach it",value:138,color:"--s1",note:"Ran in July, August, October and November"},
+      {label:"V2  long form, strawberry, 40% off",full:"V2 — long form problem list, strawberry, 40% off",value:54,color:"--s2",note:"October and November only"},
+      {label:"V3  benefit stack, price, guarantee",full:"V3 — benefit stack, box count, price, guarantee",value:21,color:"--s3",note:"November only"},
+      {label:"V4  long form, mango, no discount",full:"V4 — long form problem list, mango, no discount",value:17,color:"--neutral",note:"July and August only"},
+      {label:"V5  the powder in your cabinet",full:"V5 — the powder in your cabinet for three months",value:3,color:"--neutral",note:"August test, never scaled"},
+      {label:"V6  real mango puree, 10,000+ women",full:"V6 — real mango puree, trusted by 10,000+ women",value:3,color:"--neutral",note:"August test, never scaled"},
+      {label:"V7  real mango puree, short form",full:"V7 — real mango puree, short form",value:3,color:"--neutral",note:"August test, never scaled"},
+      {label:"V8  eat it at a red light",full:"V8 — running late, eat it at a red light",value:1,color:"--neutral",note:"A single August ad. Never scaled."}
+    ]
+  });
+
+  hbarChart("c-burst",{
+    margin:{t:10,r:52,b:14,l:150}, tipLabel:"New ads",
+    data:[
+      {label:"Wed 12 Aug",value:36,color:"--s1"},
+      {label:"Sat 1 Aug",value:30,color:"--s1"},
+      {label:"Fri 30 Oct",value:19,color:"--s1"},
+      {label:"Wed 28 Oct",value:15,color:"--s1"},
+      {label:"Mon 23 Nov",value:15,color:"--s1"},
+      {label:"Mon 27 Jul",value:14,color:"--s1"},
+      {label:"Sun 2 Aug",value:14,color:"--s1"},
+      {label:"Wed 19 Aug",value:12,color:"--s1"}
+    ]
+  });
+
+  timeline("c-time",{
+    start:"2026-07-25", end:"2026-12-02",
+    band:["2026-08-29","2026-10-14"], bandLabel:"48 days, no launches",
+    monthTicks:[{d:"2026-08-01",l:"1 Aug"},{d:"2026-09-01",l:"1 Sep"},{d:"2026-10-01",l:"1 Oct"},{d:"2026-11-01",l:"1 Nov"},{d:"2026-12-01",l:"1 Dec"}],
+    annotate:[{d:"2026-08-12",text:"36"},{d:"2026-08-01",text:"30"},{d:"2026-10-30",text:"19"},{d:"2026-11-23",text:"15"},{d:"2026-11-28",text:"8"}],
+    data:{"2026-07-25":3,"2026-07-27":14,"2026-07-28":3,"2026-07-29":3,"2026-07-31":1,
+      "2026-08-01":30,"2026-08-02":14,"2026-08-03":1,"2026-08-04":1,"2026-08-10":4,"2026-08-11":7,
+      "2026-08-12":36,"2026-08-13":5,"2026-08-14":2,"2026-08-18":5,"2026-08-19":12,"2026-08-20":3,"2026-08-28":1,
+      "2026-10-15":4,"2026-10-16":2,"2026-10-20":1,"2026-10-23":2,"2026-10-28":15,"2026-10-29":2,"2026-10-30":19,
+      "2026-11-01":1,"2026-11-02":1,"2026-11-03":1,"2026-11-05":2,"2026-11-20":12,"2026-11-21":1,
+      "2026-11-23":15,"2026-11-24":8,"2026-11-25":1,"2026-11-28":8}
+  });
+
+  /* legends for multi-series charts */
+  [["c-fmtmo",[["--s1","Video"],["--s2","Static image"]]],
+   ["c-name",[["--s1","“Jollie Brand”"],["--s2","“Jollie”"]]],
+   ["c-plat",[["--s1","Six placements"],["--s2","Five, Messenger removed"]]],
+   ["c-copy",[["--s1","V1"],["--s2","V2"],["--s3","V3"],["--neutral","V4 to V8"]]]
+  ].forEach(function(pair){
+    var svg=document.getElementById(pair[0]); if(!svg)return;
+    var old=svg.parentNode.querySelector(".legend.auto"); if(old)old.remove();
+    var box=document.createElement("div"); box.className="legend auto";
+    pair[1].forEach(function(s){
+      var d=document.createElement("div");
+      d.innerHTML='<b style="background:var('+s[0]+')"></b>'+s[1];
+      box.appendChild(d);
+    });
+    svg.insertAdjacentElement("afterend",box);
+  });
+}
+renderAll();
+
+/* theme toggle */
+var btn=document.getElementById("themeBtn");
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  btn.textContent=t==="dark"?"Light":"Dark";
+  btn.setAttribute("aria-label","Switch to "+(t==="dark"?"light":"dark")+" mode");
+  try{localStorage.setItem("jollie-theme",t);}catch(e){}
+  renderAll();
+}
+var saved=null; try{saved=localStorage.getItem("jollie-theme");}catch(e){}
+if(!saved&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)saved="dark";
+setTheme(saved||"light");
+btn.addEventListener("click",function(){
+  setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+});
+window.addEventListener("resize",function(){hideTip();});
+})();
+</script>
+</body>
+</html>
