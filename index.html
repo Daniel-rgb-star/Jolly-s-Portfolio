@@ -297,9 +297,40 @@
     .person > div{display:grid;gap:4px}
     .life-toggle{padding:14px 9px;font-size:10px}
   }
+  /* motion: hero intro */
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes popIn{from{opacity:0;transform:scale(.86) rotate(-8deg)}to{opacity:1;transform:none}}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sr.show{position:static;width:auto;height:auto;clip:auto;white-space:normal}
+  @keyframes sheen{from{background-position:200% 0}to{background-position:-200% 0}}
+  .js .hero > div:first-child > *{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .js .hero > div:first-child > :nth-child(1){animation-delay:.05s}
+  .js .hero > div:first-child > :nth-child(2){animation-delay:.15s}
+  .js .hero > div:first-child > :nth-child(3){animation-delay:.3s}
+  .js .hero > div:first-child > :nth-child(4){animation-delay:.42s}
+  .js .hero > div:first-child > :nth-child(5){animation-delay:.54s}
+  .js .portrait{animation:popIn 1s cubic-bezier(.2,.8,.2,1) .25s both, float 6s ease-in-out 1.4s infinite}
+  .name span{background:linear-gradient(100deg,var(--accent) 40%,#FFD2A8 50%,var(--accent) 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s linear 1.2s infinite}
+  /* rotating word */
+  .rotator{display:inline-block;color:var(--accent);font-weight:600;white-space:nowrap;transition:opacity .3s ease,transform .3s ease}
+  .rotator.out{opacity:0;transform:translateY(-8px)}
+  .rotator.pre{opacity:0;transform:translateY(8px);transition:none}
+  /* motion: cursor spotlight on cards */
+  .glow{position:relative;isolation:isolate}
+  .glow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb, var(--accent) 16%, transparent),transparent 60%);z-index:1}
+  .glow:hover::after{opacity:1}
+  /* motion: tilt + magnetic */
+  .tilt{transform-style:preserve-3d;will-change:transform;transition:transform .2s ease-out}
+  .magnet{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  /* staggered reveal inside grids */
+  .reveal{transition-delay:var(--d,0s)}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .portrait .ring,.marquee .track{animation:none}
+    .portrait .ring,.marquee .track,.name span{animation:none}
+    .js .hero > div:first-child > *,.js .portrait{animation:none}
+    .rotator span{transition:none}
+    .tilt,.magnet{transform:none!important}
     .js .reveal.pending{opacity:1;transform:none}
     .btn:hover,.case:hover{transform:none}
   }
@@ -331,7 +362,7 @@
         <span class="label">Creative strategist · Direct response copywriter</span>
         <p class="name" aria-label="Jolly Tenorio">Jolly<span>Tenorio</span></p>
         <h1>I write ads that make your customer feel understood before they ever see the product.</h1>
-        <p class="lede">I take apart what brands are running, find the angle their competitors missed, and rebuild it into hooks, scripts and briefs your team can film straight away.</p>
+        <p class="lede">I take apart what brands are running, find the angle their competitors missed, and rebuild it into <span class="rotator" aria-hidden="true" data-words="hooks|UGC scripts|creator briefs|static ads">hooks</span><span class="sr">hooks, scripts and briefs</span> your team can film straight away.</p>
         <div class="hero-ctas">
           <a href="#featured" class="btn primary">See the work →</a>
           <button class="btn" type="button" data-copy="tjollydaniel@gmail.com">Copy my email</button>
@@ -638,10 +669,60 @@
 
   // Reveal on scroll + count up (content stays visible without JS)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Stagger cards that sit in the same grid
+  document.querySelectorAll('.minis, .work-grid, .teardowns, .statics, .principles, .people, .books, .contact-grid').forEach(g => {
+    [...g.children].forEach((c, i) => c.style.setProperty('--d', (i * 0.09) + 's'));
+  });
+
+  // Rotating word in the hero
+  const rot = document.querySelector('.rotator');
+  if (rot && !reduce) {
+    const words = rot.dataset.words.split('|'); let wi = 0;
+    setInterval(() => {
+      rot.classList.add('out');
+      setTimeout(() => {
+        wi = (wi + 1) % words.length; rot.textContent = words[wi];
+        rot.classList.remove('out'); rot.classList.add('pre');
+        void rot.offsetWidth; rot.classList.remove('pre');
+      }, 300);
+    }, 2400);
+  } else if (rot) { rot.hidden = true; document.querySelector('.sr').classList.add('show'); }
+
+  if (finePointer && !reduce) {
+    // Cursor spotlight on cards
+    document.querySelectorAll('.mini, .case, .teardown, .principle, .person, .book, .c-card').forEach(el => {
+      el.classList.add('glow');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+    // 3D tilt on the static ads and the portrait
+    document.querySelectorAll('.static .zoom').forEach(el => {
+      el.classList.add('tilt');
+      const max = 9;
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-4px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+    // Magnetic primary buttons
+    document.querySelectorAll('.btn.primary').forEach(el => {
+      el.classList.add('magnet');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .18).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * .28).toFixed(1)}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
   if ('IntersectionObserver' in window && !reduce) {
     const els = document.querySelectorAll('.reveal');
     els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pending'); });
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.remove('pending'); io.unobserve(t); setTimeout(() => t.style.setProperty('--d', '0s'), 1600); } }), {rootMargin:'0px 0px -8% 0px'});
     els.forEach(el => io.observe(el));
     const nums = document.querySelectorAll('[data-count]');
     const nio = new IntersectionObserver(es => es.forEach(e => {
