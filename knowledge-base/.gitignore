@@ -1,0 +1,6 @@
+# Full transcripts never go into git - they live in ~/kb-transcripts-tmp
+*.txt.partial
+tools/transkripte/.venv/
+__pycache__/
+*.log
+transcripts/
