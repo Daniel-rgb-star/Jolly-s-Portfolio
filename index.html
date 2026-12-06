@@ -27,6 +27,7 @@
     --f-body:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --f-mono:'JetBrains Mono', ui-monospace, Consolas, monospace;
     --radius:16px;
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
   }
   html.life-pre body, body.life{
     --paper:#0B0D11; --card:#13171E; --card2:#181D26; --ink:#F2EFE8; --ink-dim:#B6B1A8; --ink-faint:#7D7A73;
@@ -93,7 +94,6 @@
   .minis{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
   @media (max-width:760px){ .minis{grid-template-columns:1fr} }
   .mini{display:grid;grid-template-columns:1fr;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;transition:border-color .3s,box-shadow .3s}
-  .mini:hover{border-color:color-mix(in srgb, var(--accent) 50%, var(--line));box-shadow:0 14px 40px rgba(0,0,0,.18)}
   .mini-main{padding:28px 30px;display:grid;gap:10px;align-content:start;min-width:0}
   .mini h3{font-family:var(--f-name);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4vw,46px);line-height:1;margin-top:6px}
   .mini-main > small{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--ink-faint)}
@@ -209,7 +209,6 @@
   /* other work */
   .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
   .case{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .3s ease,border-color .3s,box-shadow .3s}
-  .case:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--accent) 50%, var(--line));box-shadow:0 14px 40px rgba(0,0,0,.18)}
   .case-top{display:flex;align-items:center;gap:14px}
   .avatar{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--f-head);font-weight:700;flex-shrink:0}
   .case-top h3{font-size:20px}
@@ -340,6 +339,14 @@
   .magnet{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
   /* staggered reveal inside grids */
   .reveal{transition-delay:var(--d,0s)}
+  /* project cards: entrance runs on `translate`, hover on `transform`, so the two never share a timing */
+  .mini.reveal,.case.reveal,.teardown.reveal{
+    transition:opacity .5s var(--ease-out) var(--d,0s),translate .5s var(--ease-out) var(--d,0s),
+               transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .js .mini.reveal.pending,.js .case.reveal.pending,.js .teardown.reveal.pending{opacity:0;transform:none;translate:0 16px}
+  @media (hover:hover) and (pointer:fine){
+    .mini:hover,.case:hover,.teardown:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 50%, var(--line));box-shadow:0 12px 32px rgba(0,0,0,.14)}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .portrait .ring,.marquee .track,.name span{animation:none}
@@ -347,7 +354,9 @@
     .rotator span{transition:none}
     .tilt,.magnet{transform:none!important}
     .js .reveal.pending{opacity:1;transform:none}
-    .btn:hover,.case:hover{transform:none}
+    /* project cards keep a plain fade, no movement */
+    .js .mini.reveal.pending,.js .case.reveal.pending,.js .teardown.reveal.pending{opacity:0;translate:none}
+    .btn:hover,.mini:hover,.case:hover,.teardown:hover{transform:none}
   }
 </style>
 </head>
@@ -673,7 +682,7 @@
 
   // Stagger cards that sit in the same grid
   document.querySelectorAll('.minis, .work-grid, .teardowns, .statics, .principles, .people, .books, .contact-grid').forEach(g => {
-    [...g.children].forEach((c, i) => c.style.setProperty('--d', (i * 0.09) + 's'));
+    [...g.children].forEach((c, i) => c.style.setProperty('--d', (i * 0.06) + 's'));
   });
 
   // Rotating word in the hero
@@ -719,11 +728,14 @@
       el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
   }
-  if ('IntersectionObserver' in window && !reduce) {
-    const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    // With reduced motion only the project cards fade (CSS drops their movement); everything else shows at once
+    const els = document.querySelectorAll(reduce ? '.mini.reveal, .case.reveal, .teardown.reveal' : '.reveal');
     els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pending'); });
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.remove('pending'); io.unobserve(t); setTimeout(() => t.style.setProperty('--d', '0s'), 1600); } }), {rootMargin:'0px 0px -8% 0px'});
     els.forEach(el => io.observe(el));
+  }
+  if ('IntersectionObserver' in window && !reduce) {
     const nums = document.querySelectorAll('[data-count]');
     const nio = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return; nio.unobserve(e.target);
