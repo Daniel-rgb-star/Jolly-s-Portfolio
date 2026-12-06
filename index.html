@@ -104,6 +104,20 @@
   .mini-hook p{font-family:var(--f-head);font-weight:700;font-size:21px;line-height:1.3;color:var(--ink)}
   .mini-hook small{font-size:13.5px;color:var(--ink-dim)}
   .mini-foot{grid-column:1 / -1;padding:16px 30px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+  .mini-script{grid-column:1 / -1;padding:22px 30px 24px;border-top:1px solid var(--line);display:grid;gap:12px;min-width:0}
+  .script{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .script li{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:baseline;font-size:15.5px;color:var(--ink)}
+  .script li span{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+  .script li.vis{color:var(--ink-dim);font-style:italic}
+  .mini-script small{font-size:13px;color:var(--ink-faint)}
+  .judge{font-size:14px;color:var(--ink-dim);border-left:2px solid var(--accent);padding-left:12px}
+  .judge b{color:var(--ink)}
+  .beliefs{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .beliefs li{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);font-size:14.5px;color:var(--ink-dim)}
+  .beliefs b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
+  .offer{position:relative;margin:-12px 0 26px;padding:16px 18px;border:1px dashed color-mix(in srgb, var(--accent) 60%, var(--line));border-radius:14px;max-width:620px;font-size:15.5px;color:var(--ink)}
+  .offer b{color:var(--accent)}
+  @media (max-width:760px){ .beliefs{grid-template-columns:1fr} .mini-script{padding-left:22px;padding-right:22px} .script li{grid-template-columns:50px 1fr;gap:10px} }
   @media (max-width:760px){
     .mini{grid-template-columns:1fr}
     .mini-hook{border-left:0;border-top:1px solid var(--line)}
@@ -401,6 +415,18 @@
             <p>"Yun na yun, ganun lang."</p>
             <small>That's it, that easy.</small>
           </div>
+          <div class="mini-script">
+            <span class="muted-label">From the script</span>
+            <ol class="script">
+              <li><span>Talk</span>This is the collagen stick I've been using from Jollie. Of course, it's made in Korea.</li>
+              <li><span>Talk</span>It has 2,000 mg of collagen, glutathione and probiotics.</li>
+              <li><span>Talk</span>The best part? You just open it and eat it. No mixing, no preparation.</li>
+              <li class="vis"><span>Visual</span>Peach, mango and strawberry boxes side by side.</li>
+              <li><span>Talk</span>This is already my third box. Just try it first.</li>
+            </ol>
+            <small>English version. The creator says it in Taglish, in her own words.</small>
+            <p class="judge"><b>How I'd judge it:</b> the viewer already knows collagen, so the hook has to stop people who quit powder. Hook rate first, then CTR, then cost per purchase.</p>
+          </div>
           <div class="mini-foot"><button type="button" class="btn primary small" data-case="jollie">Read the full case study →</button></div>
         </article>
 
@@ -416,6 +442,17 @@
             <span class="muted-label">Hook</span>
             <p>"As a D1 basketball player, I'm done gatekeeping this."</p>
             <small>Ad 01 · Founder UGC</small>
+          </div>
+          <div class="mini-script">
+            <span class="muted-label">From the script · Ad 01</span>
+            <ol class="script">
+              <li><span>0:03</span>My name's Roi. I play D1 basketball, and I still train every day.</li>
+              <li><span>0:07</span>The problem most players have isn't that they don't put in the work.</li>
+              <li><span>0:10</span>It's repeating the same mistake they didn't even know was a mistake.</li>
+              <li class="vis"><span>0:26</span>Split screen: the shot on top, the app calling out his release below.</li>
+              <li><span>0:26</span>It sees your release, your arc, your form, and tells you what's off while you're still in the air.</li>
+            </ol>
+            <p class="judge"><b>How I'd judge it:</b> same body, six hooks. Hook rate and hold rate pick the opener, then CTR and cost per install pick the winner.</p>
           </div>
           <div class="mini-foot"><button type="button" class="btn primary small" data-case="hoops">Read the full case study →</button></div>
         </article>
@@ -434,12 +471,14 @@
           <div class="case-top"><span class="avatar">PC</span><div><h3>The Purest Co.</h3><small>DTC supplements · Collagen Glow Berries</small></div></div>
           <p>Two top of funnel, problem aware concepts: postpartum breakouts, and dull, tired looking skin. Full hooks, scripts and visual direction.</p>
           <p class="insight">Topical skincare fixed the surface. It didn't bring back the glow other people used to notice. Name that gap before the product shows up.</p>
+          <p class="judge"><b>How I'd judge it:</b> top of funnel, so the first job is the stop. Hook rate first, then hold rate past the opening, then CTR.</p>
           <div class="links"><button type="button" class="more" data-case="purest">Read the full case study →</button></div>
         </article>
         <article class="case reveal">
           <div class="case-top"><span class="avatar">MM</span><div><h3>MarsMen</h3><small>DTC men's health · Song ad concept</small></div></div>
           <p>A song ad for Ben, 35: an office dad who lost his drive and keeps landing in the same place. Hooks, lyrics, a month by month arc, CTA and editor notes.</p>
           <p class="insight">"Where did that guy go?" lands harder than "boost your testosterone." Name the private loop first.</p>
+          <p class="judge"><b>How I'd judge it:</b> a song ad lives or dies on watch time. Hold rate to the chorus first, then CTR.</p>
           <div class="links"><button type="button" class="more" data-case="marsmen">Read the full case study →</button></div>
         </article>
       </div>
@@ -448,14 +487,14 @@
           <span class="label">SaaS · Project management</span>
           <h4>Monday.com teardown</h4>
           <p>Messaging patterns, offer structure, and the gap between category claims and customer language.</p>
-          <div class="stat">Heavy on features. Light on the real cost of messy work.</div>
+          <div class="stat">Reviews keep calling it overwhelming at first use. I'd test an ad that answers that head on: one board set up in five minutes, shown in real time.</div>
           <a class="more" href="./monday-com.html">Read the report →</a>
         </article>
         <article class="teardown reveal">
           <span class="label">DTC · Supplements</span>
           <h4>AgeMate teardown</h4>
           <p>Offer structure, messaging patterns, and how longevity brands talk about aging.</p>
-          <div class="stat">Strong on science. Room for more emotional language.</div>
+          <div class="stat">Their strongest proof is a number, "87% reported more energy," but the top ad just says "science backed." I'd test the number as the headline.</div>
           <a class="more" href="./agemate.html">Read the report →</a>
         </article>
       </div>
@@ -501,19 +540,11 @@
         <div class="step"><span class="n">03</span><h3>Angle & hooks</h3><p>Map awareness and market sophistication, pick one belief to shift, then write three hooks per concept.</p></div>
         <div class="step"><span class="n">04</span><h3>Scripts & briefs</h3><p>Line by line scripts with a visual for every line, plus lighting, framing, B roll and editing notes.</p></div>
       </div>
-    </section>
-
-    <!-- PRINCIPLES -->
-    <section id="principles">
-      <div class="sec-head reveal">
-        <span class="label">Principles</span>
-        <h2>Hills I'll die on</h2>
-      </div>
-      <div class="principles">
-        <div class="principle reveal"><span class="q">“</span><h3>Ads should perform, not just look good.</h3><p>A pretty ad that nobody stops for is still a loss. The hook and the angle come before the aesthetics.</p></div>
-        <div class="principle reveal"><span class="q">“</span><h3>The customer already wrote the best line.</h3><p>The strongest copy usually comes from a review, a Reddit thread or a comment. My job is to find it first.</p></div>
-        <div class="principle reveal"><span class="q">“</span><h3>Every loss is a lesson.</h3><p>Test one thing at a time. A loss with a clear reason teaches more than a win nobody can explain.</p></div>
-      </div>
+      <ul class="beliefs reveal">
+        <li><b>Ads should perform, not just look good.</b>The hook and the angle come before the aesthetics.</li>
+        <li><b>The customer already wrote the best line.</b>My job is to find it in a review or a comment first.</li>
+        <li><b>Every loss is a lesson.</b>Test one thing at a time so a loss has a clear reason.</li>
+      </ul>
     </section>
 
     <!-- SHAPED -->
@@ -565,6 +596,7 @@
       <span class="label">Contact</span>
       <h2>Let's find your<br><span>next winner</span></h2>
       <p>Open to creative strategist and performance copywriter roles, part time or full time. Remote preferred.</p>
+      <p class="offer"><b>Have a product you want ads for?</b> Send me the link and I'll reply with three hooks for it, free.</p>
       <div class="contact-grid">
         <div class="c-card"><span class="muted-label">Email</span><span class="val">tjollydaniel@gmail.com</span><div class="acts"><button class="btn small primary" type="button" data-copy="tjollydaniel@gmail.com">Copy</button><a class="btn small" href="mailto:tjollydaniel@gmail.com">Email me</a></div></div>
         <div class="c-card"><span class="muted-label">LinkedIn</span><span class="val">Jolly Daniel Tenorio</span><div class="acts"><a class="btn small" href="https://www.linkedin.com/in/jolly-daniel-tenorio-94a239416" target="_blank" rel="noopener">Connect</a></div></div>
