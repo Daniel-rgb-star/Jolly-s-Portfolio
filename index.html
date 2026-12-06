@@ -90,8 +90,9 @@
   .honest{font-size:13px;color:var(--ink-faint);margin-top:12px}
 
   /* short case study cards */
-  .minis{display:grid;gap:22px}
-  .mini{display:grid;grid-template-columns:1.6fr 1fr;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;transition:border-color .3s,box-shadow .3s}
+  .minis{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media (max-width:760px){ .minis{grid-template-columns:1fr} }
+  .mini{display:grid;grid-template-columns:1fr;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;transition:border-color .3s,box-shadow .3s}
   .mini:hover{border-color:color-mix(in srgb, var(--accent) 50%, var(--line));box-shadow:0 14px 40px rgba(0,0,0,.18)}
   .mini-main{padding:28px 30px;display:grid;gap:10px;align-content:start;min-width:0}
   .mini h3{font-family:var(--f-name);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4vw,46px);line-height:1;margin-top:6px}
@@ -410,19 +411,6 @@
             <p>People don't quit collagen because it fails. They quit because the powder is a chore.</p>
             <div class="mini-facts"><span><b>Solution aware</b>Awareness</span><span><b>~40 sec</b>UGC script</span><span><b>240 ads</b>Researched</span></div>
           </div>
-          <div class="mini-hook">
-            <span class="muted-label">Hook</span>
-            <p>"Yun na yun, ganun lang."</p>
-            <small>That's it, that easy.</small>
-          </div>
-          <div class="mini-script">
-            <span class="muted-label">From the script · English version</span>
-            <ol class="script">
-              <li><span>Talk</span>You just open it and eat it. No mixing, no preparation.</li>
-              <li><span>Talk</span>This is already my third box. Just try it first.</li>
-            </ol>
-            <p class="judge"><b>How I'd judge it:</b> hook rate, then CTR, then cost per purchase.</p>
-          </div>
           <div class="mini-foot"><button type="button" class="btn primary small" data-case="jollie">Read the full case study →</button></div>
         </article>
 
@@ -433,19 +421,6 @@
             <small>AI basketball coach app · Two Meta ads</small>
             <p>Players don't lack effort. They repeat mistakes nobody points out.</p>
             <div class="mini-facts"><span><b>Problem aware</b>Awareness</span><span><b>2 scripts</b>40 and 45 sec</span><span><b>6 hooks</b>To test</span></div>
-          </div>
-          <div class="mini-hook">
-            <span class="muted-label">Hook</span>
-            <p>"As a D1 basketball player, I'm done gatekeeping this."</p>
-            <small>Ad 01 · Founder UGC</small>
-          </div>
-          <div class="mini-script">
-            <span class="muted-label">From the script · Ad 01</span>
-            <ol class="script">
-              <li><span>0:07</span>The problem most players have isn't that they don't put in the work.</li>
-              <li><span>0:10</span>It's repeating the same mistake they didn't even know was a mistake.</li>
-            </ol>
-            <p class="judge"><b>How I'd judge it:</b> hook rate, hold rate, CTR, then cost per install.</p>
           </div>
           <div class="mini-foot"><button type="button" class="btn primary small" data-case="hoops">Read the full case study →</button></div>
         </article>
