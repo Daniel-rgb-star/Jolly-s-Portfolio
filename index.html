@@ -150,7 +150,7 @@
   .chooser .x{background:transparent;border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0}
   .chooser .opts{padding:16px 24px 24px;display:grid;gap:12px}
   .opt{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--paper);transition:border-color .2s,transform .2s}
-  .opt:hover{border-color:var(--accent);transform:translateY(-2px)}
+  @media (hover:hover) and (pointer:fine){ .opt:hover{border-color:var(--accent);transform:translateY(-2px)} }
   .opt.main{border-color:var(--accent)}
   .opt .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
   .opt.main .ic{background:var(--accent);color:var(--on-accent)}
@@ -666,11 +666,49 @@
       optHTML(c.doc, 'DOC', 'Hooks, scripts & creative direction', 'The full case study in Google Docs', true, true) +
       '<span class="ch-sep">The research</span>' +
       c.research.map(r => optHTML(r.href, 'WEB', r.t, r.d, false, false)).join('');
-    if (dlg.showModal) dlg.showModal(); else window.open(c.doc, '_blank', 'noopener');
+    if (dlg.showModal) openDlg(); else window.open(c.doc, '_blank', 'noopener');
   };
+  // Open on a critically damped spring (no overshoot), close faster with a plain ease-out.
+  // The spring is simulated once and handed to the browser as a CSS linear() easing.
+  const springEase = (duration, bounce) => {
+    const k = (2 * Math.PI / duration) ** 2, damp = 4 * Math.PI * (1 - bounce) / duration;
+    let x = 0, v = 0, t = 0, still = 0; const pts = [0];
+    while (t < 2) {
+      v += (-k * (x - 1) - damp * v) / 1000; x += v / 1000; t += 1 / 1000;
+      if (Math.round(t * 1000) % 16 === 0) pts.push(+x.toFixed(4));
+      still = Math.abs(1 - x) < 0.001 && Math.abs(v) < 0.02 ? still + 1 / 1000 : 0;
+      if (still > 0.03) break;
+    }
+    pts.push(1);
+    return { easing: `linear(${pts.join(',')})`, duration: Math.round(t * 1000) };
+  };
+  const DLG_SPRING = springEase(0.3, 0);
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let closing = false;
+  const openDlg = () => {
+    closing = false;
+    dlg.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    dlg.showModal();
+    dlg.querySelector('.opt.main')?.focus();
+    dlg.animate({ opacity: [0, 1] }, { duration: 180, easing: 'ease-out' });
+    dlg.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out', pseudoElement: '::backdrop' });
+    if (!calm()) dlg.animate({ scale: [0.96, 1] }, DLG_SPRING);
+  };
+  const closeDlg = async () => {
+    if (!dlg.open || closing) return;
+    closing = true;
+    const ease = { duration: 150, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' };
+    dlg.animate({ opacity: [1, 0] }, { ...ease, pseudoElement: '::backdrop' });
+    const out = dlg.animate(calm() ? { opacity: [1, 0] } : { opacity: [1, 0], scale: [1, 0.98] }, ease);
+    try { await out.finished; } catch { return; } // cancelled by a reopen
+    if (!closing) return;
+    dlg.close(); closing = false;
+    dlg.getAnimations({ subtree: true }).forEach(a => a.cancel());
+  };
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closeDlg(); });
   document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => openCase(b.dataset.case)));
-  document.getElementById('chClose').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  document.getElementById('chClose').addEventListener('click', closeDlg);
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
 
   // Only one video plays at a time
   const vids = document.querySelectorAll('video');
