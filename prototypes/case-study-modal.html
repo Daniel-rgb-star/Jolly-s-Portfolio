@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype · Case study modal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Site tokens (dark "Ignite" look, the site's default) */
+  :root{
+    --paper:#0B0D11; --card:#13171E; --card2:#181D26; --ink:#F2EFE8; --ink-dim:#B6B1A8; --ink-faint:#7D7A73;
+    --line:#242B36; --accent:#FF6B3D; --accent-soft:#2A1810; --on-accent:#0B0D11; --glow:rgba(255,107,61,.35);
+    --f-name:'Anton','Impact','Arial Narrow',sans-serif;
+    --f-head:'Space Grotesk',system-ui,sans-serif;
+    --f-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+    --radius:16px;
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h2,h3,h4{font-family:var(--f-head);letter-spacing:-.01em;margin:0}
+  p{margin:0;color:var(--ink-dim)}
+  .wrap{max-width:1120px;margin:0 auto;padding:72px 20px 120px}
+  .label{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .sec-head{display:grid;gap:12px;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(30px,4vw,44px);line-height:1.08}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-weight:600;font-size:13.5px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:var(--f-body);box-shadow:0 8px 28px var(--glow);transition:transform .16s var(--ease-out)}
+  .btn:active{transform:scale(.97)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .minis{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media (max-width:760px){.minis{grid-template-columns:1fr}}
+  .mini{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
+  .mini-main{padding:28px 30px;display:grid;gap:10px}
+  .chips{display:flex;gap:8px}
+  .chip{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--ink-dim)}
+  .chip.hot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .mini h3{font-family:var(--f-name);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4vw,46px);line-height:1;margin-top:6px}
+  .mini small{font-family:var(--f-mono);font-size:12px;color:var(--ink-faint)}
+  .mini-foot{padding:16px 30px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+  .page[inert]{pointer-events:none}
+
+  /* Shared modal pieces */
+  .backdrop{position:fixed;inset:0;background:rgba(5,7,10,.7);backdrop-filter:blur(4px);z-index:100}
+  .sep{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+  .opt{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--paper);transition:border-color .2s ease,transform .2s ease}
+  @media (hover:hover) and (pointer:fine){.opt:hover{border-color:var(--accent);transform:translateY(-2px)}}
+  .opt.main{border-color:var(--accent)}
+  .opt .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+  .opt.main .ic{background:var(--accent);color:var(--on-accent)}
+  .opt b{display:block;font-size:15.5px}
+  .opt small{display:block;font-size:13px;color:var(--ink-dim)}
+  .opt .arr{color:var(--accent);font-weight:700}
+  .x{background:transparent;border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0}
+
+  /* 1 · Quiet: centred card, today's layout */
+  .m-quiet{position:fixed;z-index:101;left:50%;top:50%;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:0;translate:-50% -50%;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .m-quiet .head{padding:24px 24px 8px;display:flex;justify-content:space-between;align-items:start;gap:12px}
+  .m-quiet h3{font-size:22px;margin-top:6px}
+  .m-quiet .opts{padding:16px 24px 24px;display:grid;gap:12px}
+
+  /* 2 · Drawer: tall panel from the right, drag to dismiss */
+  .m-drawer{position:fixed;z-index:101;top:12px;right:12px;bottom:12px;width:min(440px,calc(100vw - 24px));display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:-20px 0 60px rgba(0,0,0,.4);overflow:hidden;touch-action:pan-y}
+  .m-drawer .grip{position:absolute;left:8px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:99px;background:var(--line);cursor:grab}
+  .m-drawer .top{padding:28px 28px 22px;border-bottom:1px solid var(--line);background:var(--card2);display:grid;gap:10px}
+  .m-drawer .top-row{display:flex;justify-content:space-between;align-items:start}
+  .m-drawer h3{font-family:var(--f-name);font-weight:400;text-transform:uppercase;font-size:44px;line-height:1}
+  .m-drawer .sub{font-family:var(--f-mono);font-size:12px;color:var(--ink-faint)}
+  .m-drawer .hook{font-family:var(--f-head);font-weight:600;font-size:17px;line-height:1.35;color:var(--ink)}
+  .m-drawer .facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--ink-faint)}
+  .m-drawer .facts b{display:block;font-family:var(--f-head);font-size:15px;color:var(--ink)}
+  .m-drawer .opts{padding:22px 28px 28px;display:grid;gap:12px;overflow:auto;align-content:start}
+
+  /* 3 · Spotlight: wide two-column, grows from the clicked button */
+  .m-spot{position:fixed;z-index:101;left:50%;top:50%;width:min(820px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;translate:-50% -50%;display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--line);border-radius:26px;background:var(--card);box-shadow:0 40px 100px rgba(0,0,0,.5)}
+  .m-spot .work{padding:34px;display:grid;gap:16px;align-content:start;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 60%),var(--card2);border-right:1px solid var(--line)}
+  .m-spot h3{font-family:var(--f-name);font-weight:400;text-transform:uppercase;font-size:clamp(44px,6vw,64px);line-height:.95}
+  .m-spot .hook{font-family:var(--f-head);font-weight:700;font-size:21px;line-height:1.3;color:var(--ink)}
+  .m-spot .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:18px 20px;border-radius:16px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;transition:transform .16s var(--ease-out)}
+  .m-spot .cta small{display:block;font-weight:500;opacity:.8;font-size:13px}
+  .m-spot .cta:active{transform:scale(.98)}
+  .m-spot .research{padding:34px 28px;display:grid;gap:12px;align-content:start}
+  .m-spot .research-head{display:flex;align-items:center;min-height:36px;margin-bottom:6px}
+  .m-spot .x{position:absolute;top:22px;right:22px}
+  @media (max-width:760px){
+    .m-spot{grid-template-columns:1fr}
+    .m-spot .work{border-right:0;border-bottom:1px solid var(--line);padding-right:70px}
+  }
+
+  /* Picker: harness chrome, verbatim from the spec */
+  .proto-picker{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,10,0.82);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,0.08) inset,0 8px 24px rgba(0,0,0,0.24),0 2px 6px rgba(0,0,0,0.12);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+  .proto-picker-highlight{position:absolute;top:4px;left:0;height:28px;border-radius:999px;background:rgba(255,255,255,0.12)}
+  .proto-picker[data-ready] .proto-picker-highlight{transition:transform 250ms cubic-bezier(0.23,1,0.32,1),width 250ms cubic-bezier(0.23,1,0.32,1)}
+  @media (prefers-reduced-motion:reduce){.proto-picker[data-ready] .proto-picker-highlight{transition:none}}
+  .proto-picker-item{position:relative;display:flex;align-items:center;height:28px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,0.55);font:inherit;cursor:pointer;transition:color 150ms ease-out,transform 160ms cubic-bezier(0.23,1,0.32,1)}
+  @media (hover:hover) and (pointer:fine){.proto-picker-item:hover{color:rgba(255,255,255,0.85)}}
+  .proto-picker-item:active{transform:scale(0.97)}
+  .proto-picker-item:focus-visible{outline:2px solid rgba(255,255,255,0.4);outline-offset:2px}
+  .proto-picker-item[data-active]{color:#fff}
+  .proto-picker-divider{width:1px;height:16px;margin:0 4px;background:rgba(255,255,255,0.12)}
+  .proto-picker-replay{padding:0 10px;font-size:14px}
+  .proto-picker[data-position="top"]{bottom:auto;top:24px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<nav class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Quiet</button>
+  <button class="proto-picker-item">Drawer</button>
+  <button class="proto-picker-item">Spotlight</button>
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+</nav>
+
+<script>
+/* ---------- Content (same data as the live site) ---------- */
+const CASES = {
+  jollie: { brand:'Jollie', sub:'Collagen jelly stick · Meta ad brief', hook:"People don't quit collagen because it fails. They quit because the powder is a chore.",
+    facts:[['Solution aware','Awareness'],['~40 sec','UGC script'],['240 ads','Researched']],
+    doc:'https://docs.google.com/document/d/1bqOfGQeaSfphItrATWEkB_CMPSkPD2fT3Mq3aNPKqa8/edit?usp=sharing',
+    research:[{href:'../jollie-teardown.html', t:'Ad Library teardown', d:'240 ads: formats, copy, personas, offer and positioning'}] },
+  hoops: { brand:'Hoops AI', sub:'AI basketball coach app · Two Meta ads', hook:"Players don't lack effort. They repeat mistakes nobody points out.",
+    facts:[['Problem aware','Awareness'],['2 scripts','40 and 45 sec'],['6 hooks','To test']],
+    doc:'https://docs.google.com/document/d/1lzSUZUJW9uVRbFDXyhYiEI0JP-nJLQaMn3vZtMy9Uy8/edit?usp=sharing',
+    research:[{href:'../hoops-ai.html', t:'Research & strategy breakdown', d:'Audience, customer language, messaging pillars and testing plan'}] }
+};
+const opt = (href, ic, t, d, main, ext) =>
+  `<a class="opt${main ? ' main' : ''}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="ic">${ic}</span><span><b>${t}</b><small>${d}</small></span><span class="arr">→</span></a>`;
+const researchOpts = c => c.research.map(r => opt(r.href, 'WEB', r.t, r.d)).join('');
+
+const page = () => `<div class="page"><div class="wrap">
+  <div class="sec-head"><span class="label">Latest case studies</span><h2>New briefs, built on real research</h2></div>
+  <div class="minis">${Object.entries(CASES).map(([k, c]) => `
+    <article class="mini"><div class="mini-main">
+      <div class="chips"><span class="chip hot">New</span></div>
+      <h3>${c.brand}</h3><small>${c.sub}</small><p>${c.hook}</p></div>
+      <div class="mini-foot"><button type="button" class="btn" data-case="${k}">Read the full case study →</button></div>
+    </article>`).join('')}
+  </div></div></div>`;
+
+/* ---------- Spring → CSS linear() easing ----------
+   Apple-style config (duration, bounce) → stiffness/damping, simulated and sampled.
+   v0 is the starting velocity in "progress per second", so a flick carries into the spring. */
+function spring({ duration = 0.4, bounce = 0, v0 = 0 } = {}) {
+  const k = (2 * Math.PI / duration) ** 2, c = 4 * Math.PI * (1 - bounce) / duration;
+  let x = 0, v = v0, t = 0, still = 0; const dt = 1 / 1000, pts = [0];
+  while (t < 3) {
+    v += (-k * (x - 1) - c * v) * dt; x += v * dt; t += dt;
+    if (Math.round(t * 1000) % 16 === 0) pts.push(+x.toFixed(4));
+    still = Math.abs(1 - x) < 0.001 && Math.abs(v) < 0.02 ? still + dt : 0;
+    if (still > 0.03) break;
+  }
+  pts.push(1);
+  return { easing: `linear(${pts.join(',')})`, duration: Math.round(t * 1000) };
+}
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Shared modal plumbing: backdrop, focus, Esc, return focus ---------- */
+function makeModal({ html, enter, exit }) {
+  const stage = document.getElementById('stage');
+  let open = null, opener = null;
+  function show(key, from) {
+    if (open) return;
+    opener = from;
+    const c = CASES[key];
+    const bd = document.createElement('div'); bd.className = 'backdrop';
+    const wrap = document.createElement('div'); wrap.innerHTML = html(c);
+    const el = wrap.firstElementChild;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `${c.brand} case study`);
+    stage.append(bd, el);
+    stage.querySelector('.page').inert = true;
+    bd.addEventListener('click', hide);
+    el.querySelector('.x').addEventListener('click', hide);
+    open = { el, bd };
+    bd.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out' });
+    enter(el, from, open);
+    (el.querySelector('.opt.main') || el.querySelector('.cta')).focus({ preventScroll: true });
+  }
+  async function hide() {
+    if (!open || open.closing) return;
+    const { el, bd } = open; open.closing = true;
+    bd.animate({ opacity: [1, 0] }, { duration: 160, easing: 'ease-out', fill: 'forwards' });
+    await exit(el, opener, open);
+    el.remove(); bd.remove();
+    stage.querySelector('.page').inert = false;
+    opener?.focus({ preventScroll: true });
+    open = null;
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { e.stopPropagation(); hide(); } }, { signal: abort.signal });
+  stage.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => show(b.dataset.case, b)));
+  // Open on mount so the entrance plays (and replays with R)
+  const first = stage.querySelector('[data-case]');
+  setTimeout(() => show(first.dataset.case, first), 350);
+}
+
+/* ---------- 1 · Quiet: critically damped (bounce 0), scale .96 → 1 ---------- */
+const quiet = {
+  html: c => `<div class="m-quiet">
+    <div class="head"><div><span class="label">${c.brand}</span><h3>Read the full case study</h3></div>
+      <button type="button" class="x" aria-label="Close">×</button></div>
+    <div class="opts"><span class="sep">The work</span>
+      ${opt(c.doc, 'DOC', 'Hooks, scripts & creative direction', 'The full case study in Google Docs', true, true)}
+      <span class="sep">The research</span>${researchOpts(c)}</div></div>`,
+  enter(el) {
+    el.animate({ opacity: [0, 1] }, { duration: 180, easing: 'ease-out' });
+    if (reduce()) return;
+    const s = spring({ duration: 0.3, bounce: 0 });
+    el.animate({ scale: [0.96, 1] }, s);
+  },
+  exit(el) {
+    const a = el.animate({ opacity: [1, 0], scale: reduce() ? [1, 1] : [1, 0.98] }, { duration: 150, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' });
+    return a.finished;
+  }
+};
+
+/* ---------- 2 · Drawer: light bounce (0.1), drag to dismiss with velocity hand-off ---------- */
+const drawer = {
+  html: c => `<div class="m-drawer"><span class="grip" aria-hidden="true"></span>
+    <div class="top"><div class="top-row"><span class="label">Case study</span><button type="button" class="x" aria-label="Close">×</button></div>
+      <h3>${c.brand}</h3><span class="sub">${c.sub}</span><p class="hook">${c.hook}</p>
+      <div class="facts">${c.facts.map(([b, s]) => `<span><b>${b}</b>${s}</span>`).join('')}</div></div>
+    <div class="opts"><span class="sep">The work</span>
+      ${opt(c.doc, 'DOC', 'Hooks, scripts & creative direction', 'The full case study in Google Docs', true, true)}
+      <span class="sep">The research</span>${researchOpts(c)}</div></div>`,
+  enter(el, _from, state) {
+    if (reduce()) { el.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out' }); return; }
+    el.animate({ translate: ['calc(100% + 24px) 0', '0 0'] }, spring({ duration: 0.45, bounce: 0.1 }));
+    // Drag to dismiss: follows the pointer 1:1, a flick or 30% travel closes it
+    let x0 = 0, dx = 0, lastP = 0, lastT = 0, vel = 0, dragging = false;
+    el.addEventListener('pointerdown', e => {
+      if (e.target.closest('a,button') || e.button !== 0) return;
+      // Catch it mid-flight: start the drag from wherever the spring currently has it
+      const base = parseFloat(getComputedStyle(el).translate) || 0;
+      el.getAnimations().forEach(a => a.cancel());
+      dragging = true; x0 = e.clientX - base; lastP = e.clientX; lastT = performance.now(); dx = base; vel = 0;
+      el.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing';
+    });
+    el.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const raw = e.clientX - x0;
+      dx = raw > 0 ? raw : raw / (1 + Math.abs(raw) / 40); // rubber-band past the open position
+      const now = performance.now(); vel = (e.clientX - lastP) / Math.max(1, now - lastT); lastP = e.clientX; lastT = now;
+      el.style.translate = `${dx}px 0`;
+    });
+    const release = () => {
+      if (!dragging) return; dragging = false; el.style.cursor = '';
+      const w = el.offsetWidth + 24;
+      if (dx > w * 0.3 || vel > 0.5) { state.flingFrom = dx; state.flingVel = vel * 1000; state.hide(); return; }
+      el.style.translate = '';
+      el.animate({ translate: [`${dx}px 0`, '0 0'] }, spring({ duration: 0.4, bounce: 0.15 }));
+    };
+    el.addEventListener('pointerup', release); el.addEventListener('pointercancel', release);
+  },
+  exit(el, _from, state) {
+    if (reduce()) return el.animate({ opacity: [1, 0] }, { duration: 150, easing: 'ease-out', fill: 'forwards' }).finished;
+    // Leaves the way it came: back out to the right, carrying any flick velocity
+    const w = el.offsetWidth + 24, from = state.flingFrom || 0, dist = w - from;
+    const s = spring({ duration: 0.35, bounce: 0, v0: (state.flingVel || 0) / dist });
+    el.style.translate = '';
+    return el.animate({ translate: [`${from}px 0`, `${w}px 0`] }, { ...s, fill: 'forwards' }).finished;
+  }
+};
+
+/* ---------- 3 · Spotlight: grows out of the clicked button, bouncier spring (0.25) ---------- */
+const offsetFrom = (el, from) => {
+  const a = from.getBoundingClientRect(), b = el.getBoundingClientRect();
+  return [a.left + a.width / 2 - (b.left + b.width / 2), a.top + a.height / 2 - (b.top + b.height / 2)];
+};
+const spot = {
+  html: c => `<div class="m-spot">
+    <div class="work"><span class="label">Case study · ${c.sub}</span><h3>${c.brand}</h3><p class="hook">${c.hook}</p>
+      <a class="cta" href="${c.doc}" target="_blank" rel="noopener"><span>Read the work<small>Hooks, scripts & creative direction · Google Docs</small></span><span aria-hidden="true">→</span></a></div>
+    <div class="research"><div class="research-head"><span class="sep">The research</span><button type="button" class="x" aria-label="Close">×</button></div>
+      ${researchOpts(c)}</div></div>`,
+  enter(el, from) {
+    el.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out' });
+    if (reduce()) return;
+    const [dx, dy] = offsetFrom(el, from);
+    // translate composes with the base -50% centring, so add the offset on top of it
+    el.animate({ translate: [`calc(-50% + ${dx}px) calc(-50% + ${dy}px)`, '-50% -50%'], scale: [0.6, 1] }, spring({ duration: 0.5, bounce: 0.25 }));
+  },
+  exit(el, from) {
+    if (reduce()) return el.animate({ opacity: [1, 0] }, { duration: 150, easing: 'ease-out', fill: 'forwards' }).finished;
+    const [dx, dy] = offsetFrom(el, from);
+    // Exits are quicker and never bounce
+    return el.animate({ translate: ['-50% -50%', `calc(-50% + ${dx * 0.4}px) calc(-50% + ${dy * 0.4}px)`], scale: [1, 0.85], opacity: [1, 0] },
+      { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' }).finished;
+  }
+};
+
+/* Expose hide to the drawer's drag handler */
+const withHide = v => ({ ...v, enter(el, from, state) { state.hide = () => el.closest('#stage').querySelector('.backdrop')?.click(); v.enter(el, from, state); } });
+
+let abort = new AbortController();
+const variants = [quiet, withHide(drawer), spot].map(v => () => { abort.abort(); abort = new AbortController(); return { html: page(), init: () => makeModal(v) }; });
+
+/* ---------- Picker wiring (reference wiring; mount also runs the variant's init) ---------- */
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+const replay = picker.querySelector('.proto-picker-replay');
+let current = 0;
+
+function moveHighlight() {
+  const el = items[current];
+  highlight.style.width = el.offsetWidth + 'px';
+  highlight.style.transform = `translateX(${el.offsetLeft}px)`;
+}
+function mount(i) {
+  stage.innerHTML = '';
+  requestAnimationFrame(() => { const v = variants[i](); stage.innerHTML = v.html; v.init(); });
+}
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => {
+    el.toggleAttribute('data-active', j === i);
+    if (j === i) el.setAttribute('aria-current', 'true');
+    else el.removeAttribute('aria-current');
+  });
+  moveHighlight();
+  const url = new URL(location);
+  url.searchParams.set('v', i + 1);
+  history.replaceState(null, '', url);
+  mount(i);
+}
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+replay?.addEventListener('click', () => mount(current));
+window.addEventListener('resize', moveHighlight);
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+</script>
+</body>
+</html>
