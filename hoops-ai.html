@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hoops AI · Case Study · Jolly Daniel Tenorio</title>
-<meta name="description" content="Two Meta ad scripts for Hoops AI, an AI basketball training app: research, hooks, full scripts, filming and editing direction.">
+<meta name="description" content="Research and strategy for Hoops AI, an AI basketball training app: audience, customer language, messaging pillars and testing plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -66,45 +66,8 @@
   .quote{font-family:var(--f-head);font-size:17px;font-weight:600;color:var(--ink);line-height:1.4}
   .quote cite{display:block;font-family:var(--f-mono);font-style:normal;font-size:11px;font-weight:500;color:var(--ink-faint);margin-top:6px;letter-spacing:.06em}
 
-  .ad{margin-top:56px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-  .ad-head{padding:30px;display:grid;grid-template-columns:1fr auto;gap:20px;border-bottom:1px solid var(--line)}
-  .ad-head > div{min-width:0;display:grid;gap:10px}
-  .ad-head h3{font-size:clamp(26px,3.6vw,38px);line-height:1.1}
-  .ad-num{font-family:var(--f-name);font-size:84px;line-height:.8;color:var(--accent)}
-  .specs{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}
-  .specs div{padding:16px 18px;border-right:1px solid var(--line);min-width:0}
-  .specs div:last-child{border-right:0}
-  .specs b{display:block;color:var(--ink);font-size:14.5px;margin-top:4px}
-  .why{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
-  .why > div{padding:24px 30px;display:grid;gap:8px;align-content:start;min-width:0}
-  .why > div + div{border-left:1px solid var(--line)}
-  .why p{font-size:15px}
-  .hooks{padding:24px 30px;border-bottom:1px solid var(--line);display:grid;gap:14px;background:var(--card2)}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap}
-  .tabs button{font-family:var(--f-mono);font-size:12px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-dim);cursor:pointer}
-  .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-  .hook-line{font-family:var(--f-head);font-weight:700;font-size:clamp(19px,2.4vw,25px);line-height:1.3;color:var(--ink)}
-  .hook-why{font-size:14.5px}
 
-  .av-wrap{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;min-width:660px}
-  th{text-align:left;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);padding:12px 18px;border-bottom:1px solid var(--line)}
-  td{vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
-  tr:last-child td{border-bottom:0}
-  td.tc{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap;width:64px;font-variant-numeric:tabular-nums}
-  td.vis{color:var(--ink-dim);width:42%}
-  td.vis em{font-style:normal;font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-right:6px;white-space:nowrap}
-  td.aud{color:var(--ink);font-weight:500}
-  tr.hl td{background:var(--accent-soft)}
 
-  .prod{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-  .prod > div{padding:24px 30px;display:grid;gap:12px;align-content:start;min-width:0}
-  .prod > div + div{border-left:1px solid var(--line)}
-  .prod ul{margin:0;padding-left:18px;display:grid;gap:7px;color:var(--ink-dim);font-size:14.5px}
-  .prod b{color:var(--ink)}
-  .refs{padding:18px 30px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-  .refs a{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);text-decoration:none}
-  .refs a:hover{text-decoration:underline}
 
   .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .metric{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:6px;align-content:start}
@@ -117,19 +80,9 @@
 
   @media (max-width:860px){
     .research,.metrics{grid-template-columns:1fr 1fr}
-    .specs{grid-template-columns:repeat(3,1fr)}
-    .specs div:nth-child(3){border-right:0}
-    .specs div:nth-child(-n+3){border-bottom:1px solid var(--line)}
   }
   @media (max-width:640px){
-    .two,.research,.why,.prod,.metrics{grid-template-columns:1fr}
-    .why > div + div,.prod > div + div{border-left:0;border-top:1px solid var(--line)}
-    .ad-head{grid-template-columns:1fr}
-    .ad-num{display:none}
-    .specs{grid-template-columns:1fr 1fr}
-    .specs div{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .specs div:nth-child(even){border-right:0}
-    .ad-head,.why > div,.hooks,.prod > div,.refs{padding-left:20px;padding-right:20px}
+    .two,.research,.metrics{grid-template-columns:1fr}
     dl{grid-template-columns:1fr;gap:2px}
     dd{margin-bottom:8px}
     .life-toggle{padding:14px 9px;font-size:10px}
@@ -152,9 +105,9 @@
   <div class="hero">
     <span class="label">Case study · Creative strategy test</span>
     <h1>Hoops <span>AI</span></h1>
-    <p class="sub">Two paid Meta ad scripts for an AI basketball training app, featuring cofounder Roi, a D1 basketball player. Concept and hooks, full scripts, filming and editing direction, and video references.</p>
+    <p class="sub">The research and strategy behind two paid Meta ads for an AI basketball training app, featuring cofounder Roi, a D1 basketball player. The concepts, hooks and full scripts are in the Google Doc.</p>
     <nav class="toc" aria-label="On this page">
-      <a href="#brief">The brief</a><a href="#research">Research</a><a href="#ad1">Ad 01</a><a href="#ad2">Ad 02</a><a href="#testing">Testing plan</a>
+      <a href="#brief">The brief</a><a href="#research">Research</a><a href="#testing">Testing plan</a>
     </nav>
   </div>
 
@@ -212,155 +165,6 @@
     </div>
   </section>
 
-  <!-- AD 1 -->
-  <article class="ad" id="ad1" data-ad="0">
-    <div class="ad-head">
-      <div>
-        <span class="label">Ad 01 · Founder UGC</span>
-        <h3>"I'm done gatekeeping this."</h3>
-        <p><b style="color:var(--ink)">Concept.</b> Roi speaks as a D1 player who still trains every day. He names the real reason players stall, repeating mistakes nobody points out, then shows the app catching those mistakes while the ball is in the air.</p>
-      </div>
-      <span class="ad-num" aria-hidden="true">01</span>
-    </div>
-    <div class="specs">
-      <div><span class="mlabel">Awareness</span><b>Problem aware</b></div>
-      <div><span class="mlabel">Market</span><b>Stage 2 to 3</b></div>
-      <div><span class="mlabel">Format</span><b>Founder UGC</b></div>
-      <div><span class="mlabel">Length</span><b>About 40 sec</b></div>
-      <div><span class="mlabel">Placement</span><b>Reels & Stories</b></div>
-      <div><span class="mlabel">Talent</span><b>Roi</b></div>
-    </div>
-    <div class="why">
-      <div><span class="mlabel">Why this angle</span><p>The brand is fresh, so the job is introduction. Competitor research showed winning ads use UGC with a problem and solution flow. A D1 player admitting he still trains daily earns trust before any product appears.</p></div>
-      <div><span class="mlabel">Belief to shift</span><p>From "I just need more reps" to "I need to know what I'm doing wrong in each rep." The ad supports the player's drive instead of selling against it.</p></div>
-    </div>
-    <div class="hooks">
-      <span class="mlabel">Hook variations · tap to swap into the script</span>
-      <div class="tabs" role="tablist"></div>
-      <p class="hook-line"></p>
-      <p class="hook-why"></p>
-    </div>
-    <div class="av-wrap">
-      <table>
-        <thead><tr><th>Time</th><th>Visual</th><th>Audio · Roi</th></tr></thead>
-        <tbody>
-          <tr class="hl"><td class="tc">0:00</td><td class="vis"><em>Talking head</em>Eye level, medium close up. Hook as bold on screen text in the top third.</td><td class="aud hook-cell"></td></tr>
-          <tr><td class="tc">0:03</td><td class="vis"><em>Talking head</em>Slight punch in on "every day".</td><td class="aud">My name's Roi. I play D1 basketball, and I still train every day.</td></tr>
-          <tr><td class="tc">0:07</td><td class="vis"><em>Talking head</em>Hard cut to a tighter frame.</td><td class="aud">The problem most players have isn't that they don't put in the work.</td></tr>
-          <tr><td class="tc">0:10</td><td class="vis"><em>B roll</em>Roi's jump shot, slow motion on the release. Ball rims out.</td><td class="aud">It's repeating the same mistake they didn't even know was a mistake.</td></tr>
-          <tr><td class="tc">0:14</td><td class="vis"><em>B roll</em>Empty gym, one player shooting. Parent rebounding.</td><td class="aud">And when you're training alone, or even with a parent, it's not easy to see what you're doing wrong.</td></tr>
-          <tr><td class="tc">0:19</td><td class="vis"><em>Talking head</em>Hoops AI logo as a lower third.</td><td class="aud">That's why we built Hoops AI.</td></tr>
-          <tr><td class="tc">0:21</td><td class="vis"><em>B roll</em>Roi sets his phone on a stand. Screen recording of the app starting to track.</td><td class="aud">Set your phone down. Start shooting. The AI watches every rep.</td></tr>
-          <tr><td class="tc">0:26</td><td class="vis"><em>Split screen</em>Shot on top, app overlay below showing release point, arc and a form callout.</td><td class="aud">It sees your release, your arc, your form, and tells you what's off while you're still in the air.</td></tr>
-          <tr><td class="tc">0:32</td><td class="vis"><em>Talking head</em>Back to the original frame, relaxed delivery.</td><td class="aud">So instead of taking hundreds of shots and hoping you get better, you know exactly what to work on.</td></tr>
-          <tr><td class="tc">0:36</td><td class="vis"><em>Talking head</em>On screen text: "Know what to fix."</td><td class="aud">Putting in the work matters. Knowing what to improve matters too.</td></tr>
-          <tr class="hl"><td class="tc">0:39</td><td class="vis"><em>End card</em>Roi shooting in the background, app icon and App Store badge.</td><td class="aud">Next time you hit the court, bring Hoops AI with you and see what you can improve.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="prod">
-      <div>
-        <span class="mlabel">Filming direction</span>
-        <ul>
-          <li><b>Lighting:</b> natural window light, Roi facing the window so his face is evenly lit.</li>
-          <li><b>Location:</b> a room where he's comfortable talking to camera, like a home studio.</li>
-          <li><b>Camera:</b> eye level, medium close up (chest to head), phone vertical in 4K.</li>
-          <li><b>Audio:</b> clip on mic. Talking head lines recorded in one take, then cut.</li>
-          <li><b>B roll:</b> slow motion jump shots, phone placed on a stand, screen recordings of the app analyzing form and arc.</li>
-        </ul>
-      </div>
-      <div>
-        <span class="mlabel">Editing direction</span>
-        <ul>
-          <li><b>Pacing:</b> quick opening, then conversational. A cut or punch in every 2 to 3 seconds.</li>
-          <li><b>Captions:</b> burned in, two to four words per line, key words highlighted.</li>
-          <li><b>Sound:</b> net swish and ball bounce under the B roll, low beat under the voice.</li>
-          <li><b>App proof:</b> real screen recordings only. Zoom into the feedback callout so it reads on a phone.</li>
-          <li><b>Safe zones:</b> keep text out of the bottom 20% for the Reels interface.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="refs">
-      <span class="mlabel">Video references · Meta Ad Library</span>
-      <a href="https://www.facebook.com/ads/library/?id=1121226244149327" target="_blank" rel="noopener">Ref 1 · founder UGC</a>
-      <a href="https://www.facebook.com/ads/library/?id=1569352541620599" target="_blank" rel="noopener">Ref 2 · problem and solution</a>
-      <a href="https://www.facebook.com/ads/library/?id=29132771746355775" target="_blank" rel="noopener">Ref 3 · B roll style</a>
-    </div>
-  </article>
-
-  <!-- AD 2 -->
-  <article class="ad" id="ad2" data-ad="1">
-    <div class="ad-head">
-      <div>
-        <span class="label">Ad 02 · Player story UGC</span>
-        <h3>"One summer to make JV."</h3>
-        <p><b style="color:var(--ink)">Concept.</b> Roi tells the story of James, a 16 year old with one summer to make his JV team. He practices every day, but nobody is watching his shot, so he keeps repeating the same mistakes. The message: don't just put in more reps, learn from them.</p>
-      </div>
-      <span class="ad-num" aria-hidden="true">02</span>
-    </div>
-    <div class="specs">
-      <div><span class="mlabel">Awareness</span><b>Problem aware</b></div>
-      <div><span class="mlabel">Market</span><b>Stage 2 to 3</b></div>
-      <div><span class="mlabel">Format</span><b>Player led UGC</b></div>
-      <div><span class="mlabel">Length</span><b>About 45 sec</b></div>
-      <div><span class="mlabel">Placement</span><b>Reels & Stories</b></div>
-      <div><span class="mlabel">Talent</span><b>Roi + young player</b></div>
-    </div>
-    <div class="why">
-      <div><span class="mlabel">Why this angle</span><p>James is based on a real review found during research. His situation matches the core buyer: wants to make a team fast, has no coach, trains alone or with a parent. The one summer deadline adds stakes without fake urgency.</p></div>
-      <div><span class="mlabel">Belief to shift</span><p>From "more practice will get me there" to "practice without feedback just repeats mistakes." The story lets viewers see themselves before the app appears.</p></div>
-    </div>
-    <div class="hooks">
-      <span class="mlabel">Hook variations · tap to swap into the script</span>
-      <div class="tabs" role="tablist"></div>
-      <p class="hook-line"></p>
-      <p class="hook-why"></p>
-    </div>
-    <div class="av-wrap">
-      <table>
-        <thead><tr><th>Time</th><th>Visual</th><th>Audio · Roi</th></tr></thead>
-        <tbody>
-          <tr class="hl"><td class="tc">0:00</td><td class="vis"><em>Talking head</em>Roi to camera, medium close up. Hook as on screen text.</td><td class="aud hook-cell"></td></tr>
-          <tr><td class="tc">0:05</td><td class="vis"><em>B roll</em>Young player alone on an outdoor court, early morning, shooting.</td><td class="aud">He's putting in the hours. But he's training alone, and nobody is watching his shooting form or telling him what to fix.</td></tr>
-          <tr><td class="tc">0:12</td><td class="vis"><em>B roll</em>Same miss, same hitch, shown three times in quick cuts.</td><td class="aud">Every day looks the same. Same reps. Same misses.</td></tr>
-          <tr><td class="tc">0:16</td><td class="vis"><em>Talking head</em>Tighter frame.</td><td class="aud">That's the problem. When nobody points out your mistakes, you just keep repeating them.</td></tr>
-          <tr><td class="tc">0:21</td><td class="vis"><em>Talking head</em>Hoops AI logo as a lower third.</td><td class="aud">That's one of the reasons we built Hoops AI.</td></tr>
-          <tr><td class="tc">0:24</td><td class="vis"><em>B roll</em>Player props his phone against his bag, taps start, begins shooting.</td><td class="aud">Set your phone down, start shooting, and the AI gives you feedback while the ball is still in the air.</td></tr>
-          <tr><td class="tc">0:30</td><td class="vis"><em>Screen + court</em>App overlay flags his elbow on release. Next shot, he adjusts and it drops.</td><td class="aud">Now he knows what to fix on the very next rep, instead of guessing.</td></tr>
-          <tr><td class="tc">0:37</td><td class="vis"><em>Talking head</em>On screen text: "Don't just do more reps. Learn from them."</td><td class="aud">Don't just put in more reps. Learn from them.</td></tr>
-          <tr class="hl"><td class="tc">0:41</td><td class="vis"><em>End card</em>Player walking off court, app icon and App Store badge.</td><td class="aud">Got tryouts coming up? Bring Hoops AI to your next workout and see what you can improve.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="prod">
-      <div>
-        <span class="mlabel">Filming direction</span>
-        <ul>
-          <li><b>Lighting:</b> natural window light for Roi, facing the window so his face is evenly lit. Early morning or golden hour for the court B roll.</li>
-          <li><b>Location:</b> a comfortable indoor setting for Roi, an outdoor public court for the player.</li>
-          <li><b>Camera:</b> eye level, medium close up (chest to head) for talking head. Wide and handheld for B roll.</li>
-          <li><b>Casting:</b> a teen player, 14 to 17, with an imperfect shot so the fix is visible on camera.</li>
-          <li><b>B roll:</b> solo practice, repeated misses, phone setup, app feedback, the adjusted make.</li>
-        </ul>
-      </div>
-      <div>
-        <span class="mlabel">Editing direction</span>
-        <ul>
-          <li><b>Pacing:</b> engaging and conversational. Faster cuts on the "same reps, same misses" beat.</li>
-          <li><b>Story beat:</b> match cut from the missed shot to the made shot after the app feedback.</li>
-          <li><b>Captions:</b> burned in, with "one summer" and "learn from them" highlighted.</li>
-          <li><b>Sound:</b> quiet court ambience early, music lifts when the app appears.</li>
-          <li><b>Safe zones:</b> keep text out of the bottom 20% for the Reels interface.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="refs">
-      <span class="mlabel">Video references · Meta Ad Library</span>
-      <a href="https://www.facebook.com/ads/library/?id=29132771746355775" target="_blank" rel="noopener">Ref 1 · B roll style</a>
-      <a href="https://www.facebook.com/ads/library/?id=2335087340659032" target="_blank" rel="noopener">Ref 2 · player story</a>
-    </div>
-  </article>
-
   <section id="testing">
     <div class="sec-head">
       <span class="label">Testing plan</span>
@@ -389,28 +193,6 @@
   t.onclick = () => { b.classList.toggle('life'); try { localStorage.setItem('lifeMode', b.classList.contains('life') ? 'on' : 'off'); } catch(e){} lab(); };
   addEventListener('scroll', () => { const h = document.documentElement; document.getElementById('scroll-progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; }, {passive:true});
 
-  const HOOKS = [
-    [
-      {n:'Insider', t:"As a D1 basketball player, I'm done gatekeeping this.", w:"Borrows Roi's authority and opens a curiosity gap: what has a D1 player been keeping to himself?"},
-      {n:'Specific', t:"As a D1 hooper, I'm done gatekeeping the app that calls out my shot mistakes mid air.", w:"Same authority, but names the mechanism up front. Filters for players who care about their shot."},
-      {n:'Transformation', t:"My 30 day jumper transformation. Zero trainer needed.", w:"Promises a visible result and removes the biggest objection: the cost of a private trainer."}
-    ],
-    [
-      {n:'Stakes', t:"You have one summer to go from getting cut to making JV, and you're spending it dribbling around plastic cones?", w:"Calls out the exact situation and the deadline. Any player with tryouts coming feels it immediately."},
-      {n:'Contrarian', t:"If a 16 year old only has one summer to make JV, I'm banning him from 90% of the drills he sees on TikTok.", w:"Challenges a habit the audience already has, which earns a second look."},
-      {n:'Story', t:"I came across a 16 year old who's trying to make his JV team. He's got one summer to get ready.", w:"A softer story open. Works for parents as well as players, and lets the narrative carry the ad."}
-    ]
-  ];
-  document.querySelectorAll('.ad').forEach(ad => {
-    const set = HOOKS[+ad.dataset.ad], tabs = ad.querySelector('.tabs');
-    const line = ad.querySelector('.hook-line'), why = ad.querySelector('.hook-why'), cell = ad.querySelector('.hook-cell');
-    const show = i => {
-      [...tabs.children].forEach((x,j) => x.setAttribute('aria-selected', String(i===j)));
-      line.textContent = '"' + set[i].t + '"'; why.textContent = set[i].w; cell.textContent = set[i].t;
-    };
-    set.forEach((h,i) => { const x = document.createElement('button'); x.type='button'; x.setAttribute('role','tab'); x.textContent = 'Hook ' + 'ABC'[i] + ' · ' + h.n; x.onclick = () => show(i); tabs.appendChild(x); });
-    show(0);
-  });
 </script>
 </body>
 </html>
