@@ -133,10 +133,21 @@
 
   /* static ads */
   /* Jollie animatic */
-  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 26px;padding:0;list-style:none}
-  .flow li{font-family:var(--f-head);font-size:14px;font-weight:600;color:var(--ink-dim);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px}
-  .flow li.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
-  .flow .sep{border:0;background:none;padding:0;color:var(--ink-faint)}
+  .vtabs{display:inline-flex;gap:4px;padding:4px;margin:0 0 24px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  .vtab{font:600 15px var(--f-head);color:var(--ink-dim);background:none;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;transition:color .2s,background-color .2s}
+  .vtab[aria-selected="true"]{color:var(--on-accent);background:var(--accent)}
+  .vtab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .tabpanel:not([hidden]){animation:tabIn .2s var(--ease-out)}
+  @keyframes tabIn{from{opacity:0}to{opacity:1}}
+  .anim-side{display:grid;gap:18px;align-content:start;min-width:0}
+  .beats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .beats li{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;display:grid;gap:4px}
+  .beats p{font-size:15px;color:var(--ink)}
+  .shotlist summary{cursor:pointer;font:600 15px var(--f-head);color:var(--accent);list-style:none;display:inline-flex;gap:8px;align-items:center}
+  .shotlist summary::-webkit-details-marker{display:none}
+  .shotlist summary::after{content:'↓';transition:transform .2s var(--ease-out)}
+  .shotlist[open] summary::after{transform:rotate(180deg)}
+  .shotlist[open] .shots{margin-top:14px}
   .anim{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:40px;align-items:start}
   .reel{margin:0;position:sticky;top:90px;display:grid;gap:12px}
   .reel .screen{border:10px solid #17181B;border-radius:34px;overflow:hidden;background:#17181B;box-shadow:0 24px 60px rgba(0,0,0,.25)}
@@ -517,28 +528,34 @@
       </div>
     </section>
 
-    <!-- JOLLIE ANIMATIC -->
+    <!-- ANIMATICS -->
     <section id="animatic">
       <div class="sec-head reveal">
-        <span class="label">Video concept · Jollie</span>
-        <h2>From script to shoot: the Jollie animatic</h2>
-        <p>An animatic is a rough animated version of a script. I make one before production so the brand can see the hook, the pacing and the proof points before paying for a shoot. The real ad would be filmed by a Filipina creator, following the shot list.</p>
+        <span class="label">Video concepts</span>
+        <h2>From script to shoot: animatics</h2>
+        <p>An animatic is a rough animated version of a script. I make one before production so the brand can see the hook, the pacing and the proof before paying for a shoot. The real ads would be filmed by creators, following the shot list.</p>
       </div>
-      <ol class="flow reveal" aria-label="How this concept was built">
-        <li>Brief</li><li class="sep" aria-hidden="true">→</li>
-        <li>Script</li><li class="sep" aria-hidden="true">→</li>
-        <li class="on">Animatic</li><li class="sep" aria-hidden="true">→</li>
-        <li class="on">Shot list</li><li class="sep" aria-hidden="true">→</li>
-        <li>Statics</li>
-      </ol>
-      <div class="anim">
-        <figure class="reel reveal">
-          <div class="screen"><video src="jollie-animatic.mp4" poster="jollie-animatic-poster.jpg" controls playsinline muted preload="none" width="540" height="960" aria-label="Jollie ad animatic: a cartoon creator eats a collagen jelly stick, shows the box, the ingredients and three flavours, with Taglish captions and English subtitles."></video></div>
-          <figcaption>35 sec · 9:16 · silent, the captions carry the script</figcaption>
-        </figure>
-        <div class="reveal">
-          <ol class="shots" aria-label="Shot list">
-            <li class="shot head" aria-hidden="true"><span>Time</span><span>What the creator does · line</span><span>Why</span></li>
+      <div class="vtabs reveal" role="tablist" aria-label="Choose an animatic">
+        <button type="button" class="vtab" role="tab" id="tab-jollie" aria-controls="tp-jollie" aria-selected="true">Jollie</button>
+        <button type="button" class="vtab" role="tab" id="tab-hoops" aria-controls="tp-hoops" aria-selected="false" tabindex="-1">Hoops AI</button>
+      </div>
+      <div class="reveal">
+      <div class="tabpanel" id="tp-jollie" role="tabpanel" aria-labelledby="tab-jollie">
+        <div class="anim">
+          <figure class="reel">
+            <div class="screen"><video src="jollie-animatic.mp4" poster="jollie-animatic-poster.jpg" controls playsinline muted preload="none" width="540" height="960" aria-label="Jollie ad animatic: a cartoon creator eats a collagen jelly stick, shows the box, the ingredients and three flavours, with Taglish captions and English subtitles."></video></div>
+            <figcaption>Jollie · creator UGC · 35 sec · silent, captions carry the script</figcaption>
+          </figure>
+          <div class="anim-side">
+            <ol class="beats">
+            <li><span class="label">Hook</span><p>She eats the stick in the first second, before a word is said.</p></li>
+            <li><span class="label">Proof</span><p>2000mg collagen on screen, then “third box”: the habit powder never built.</p></li>
+            <li><span class="label">Ask</span><p>“Try muna langga.” Low pressure, like a friend’s tip.</p></li>
+            </ol>
+            <details class="shotlist">
+              <summary>See the full shot list</summary>
+              <ol class="shots" aria-label="Shot list">
+                <li class="shot head" aria-hidden="true"><span>Time</span><span>What happens · line</span><span>Why</span></li>
             <li class="shot"><time>0:00</time><div class="do"><b>Bites the stick on camera, then smiles</b><q>“Yun na yun ganun lang”</q><small>Thats it</small></div><p class="why">Shows the product in the first second. The bite stops the scroll before she says a word.</p></li>
             <li class="shot"><time>0:03</time><div class="do"><b>Holds the box up to the camera</b><q>“Ito yung ginagamit kung collagen stick galing kay Jollie syempri galing korea”</q><small>This is the collagen stick I’ve been using from Jollie. Of course, it’s made in Korea.</small></div><p class="why">Names the brand early and leans on “made in Korea”, a trust cue for K-beauty buyers.</p></li>
             <li class="shot"><time>0:09</time><div class="do"><b>Touches her cheek, sparkle on screen</b><q>“Maganda talaga to sa skin. Mala pang korean ang kinis yyeeee”</q><small>It really works well on the skin. It gives that smooth, Korean kind of glow.</small></div><p class="why">Sells the result she wants, in her own words, before any claims.</p></li>
@@ -546,9 +563,45 @@
             <li class="shot"><time>0:20</time><div class="do"><b>Tears a stick open and eats it straight away</b><q>“Ang gusto ko dito, open mo lang, kainin mo na. No mixing, no preparation. Pwede mo pa siyang dalhin kahit saan.”</q><small>The best part? You just open it and eat it. No mixing, no preparation. You can even bring it anywhere.</small></div><p class="why">The core angle: powder is a chore, this isn't. Show the tear instead of just saying it.</p></li>
             <li class="shot"><time>0:27</time><div class="do"><b>Shows the three flavour boxes</b><q>“ikatlung box kuna to hindi lang peach ang flavor may manga at strawberry this sila check mo jan sa baba”</q><small>This is already my third box. It’s not just peach they also have mango and strawberry. You can check them below.</small></div><p class="why">“Third box” proves she kept going, the habit powder never built. Flavours widen the appeal.</p></li>
             <li class="shot"><time>0:33</time><div class="do"><b>Waves at the camera</b><q>“Try muna langga”</q><small>Just try it first.</small></div><p class="why">A low-pressure ask that sounds like a friend, not a brand.</p></li>
-          </ol>
-          <div class="links" style="margin-top:18px"><button type="button" class="more" data-case="jollie">Read the full Jollie case study →</button> <a class="more" href="#statics">See the four statics →</a></div>
+              </ol>
+            </details>
+            <div class="links"><button type="button" class="more" data-case="jollie">Read the full Jollie case study →</button></div>
+          </div>
         </div>
+      </div>
+      <div class="tabpanel" id="tp-hoops" role="tabpanel" aria-labelledby="tab-hoops" hidden>
+        <div class="anim">
+          <figure class="reel">
+            <div class="screen"><video src="hoops-animatic.mp4" poster="hoops-animatic-poster.jpg" controls playsinline muted preload="none" width="540" height="960" aria-label="Hoops AI ad animatic: a cartoon basketball player talks to camera, misses the same shot twice, sets a phone on a tripod, and the app draws his form and arc with feedback while the ball is in the air."></video></div>
+            <figcaption>Hoops AI · founder UGC · 58 sec · silent, captions carry the script</figcaption>
+          </figure>
+          <div class="anim-side">
+            <ol class="beats">
+            <li><span class="label">Hook</span><p>“D1” earns the stop, “done gatekeeping” makes them want the secret.</p></li>
+            <li><span class="label">Proof</span><p>The app calls out the shot while the ball is still in the air, shown on the phone.</p></li>
+            <li><span class="label">Ask</span><p>“Bring Hoops AI with you.” Supportive, not salesy, as the brief asked.</p></li>
+            </ol>
+            <details class="shotlist">
+              <summary>See the full shot list</summary>
+              <ol class="shots" aria-label="Shot list">
+                <li class="shot head" aria-hidden="true"><span>Time</span><span>What happens · line</span><span>Why</span></li>
+            <li class="shot"><time>0:00</time><div class="do"><b>Talking head, leans into the camera</b><q>“As a D1 basketball player, I’m done gatekeeping this.”</q></div><p class="why">Authority plus a secret. “D1” earns the attention, “gatekeeping” makes them want what’s behind it.</p></li>
+            <li class="shot"><time>0:03</time><div class="do"><b>Talking head, hand on chest</b><q>“Name is Roi D1 player … and I still train every day.”</q></div><p class="why">Founder credibility: he’s a player first, so it doesn’t sound like a pitch.</p></li>
+            <li class="shot"><time>0:07</time><div class="do"><b>Talking head</b><q>“The problem most players have isn’t that they don’t put in the work.”</q></div><p class="why">Respects the viewer’s effort before naming the problem. No blame.</p></li>
+            <li class="shot"><time>0:11</time><div class="do"><b>B-roll: the same shot misses twice</b><q>“Instead, it’s redoing the same mistake they didn’t even know was a mistake.”</q></div><p class="why">The real enemy is the mistake you can’t see. Two identical misses show it.</p></li>
+            <li class="shot"><time>0:16</time><div class="do"><b>B-roll: shooting alone, another miss</b><q>“And when you're training alone, or even with a parent, it's not always easy to know what you're doing wrong.”</q></div><p class="why">Names the exact situation, alone or with a parent, so the right player sees himself.</p></li>
+            <li class="shot"><time>0:22</time><div class="do"><b>Talking head</b><q>“That's actually why we built Hoops AI.”</q></div><p class="why">The product only shows up after the problem has landed.</p></li>
+            <li class="shot"><time>0:25</time><div class="do"><b>B-roll: phone goes on a tripod</b><q>“Place your phone and that’s it”</q></div><p class="why">Kills the setup objection: no sensors, no trainer, no gear.</p></li>
+            <li class="shot"><time>0:27</time><div class="do"><b>B-roll: shooting while the phone records</b><q>“start shooting, and the AI watches every rep.”</q></div><p class="why">Shows the app working in a real session, not a feature list.</p></li>
+            <li class="shot"><time>0:30</time><div class="do"><b>Phone screen: AI draws the form and arc, feedback pops up mid-air</b><q>“It sees your release, your arc, your form… and it tells you what’s wrong while you’re still in mid air.”</q></div><p class="why">The one thing competitors can’t claim: feedback before the ball lands. Shown on screen, not just said.</p></li>
+            <li class="shot"><time>0:37</time><div class="do"><b>Talking head, then the app confirms a fixed rep</b><q>“So instead of just taking hundreds of shots and hoping you're getting better, you have something that can help you understand your movement and what to work on. Because putting in the work matters. But knowing what to improve matters too.”</q></div><p class="why">Turns “more reps” into “smarter reps” and ends on a line every player already agrees with.</p></li>
+            <li class="shot"><time>0:50</time><div class="do"><b>B-roll: a clean make, phone recording</b><q>“Next time you hit the court, bring Hoops AI with you and see what you can improve”</q></div><p class="why">A soft, practical ask that fits the brief: supportive, not salesy.</p></li>
+              </ol>
+            </details>
+            <div class="links"><button type="button" class="more" data-case="hoops">Read the full Hoops AI case study →</button></div>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -783,6 +836,23 @@
   document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => openCase(b.dataset.case)));
   document.getElementById('chClose').addEventListener('click', closeDlg);
   dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+
+  // Animatic tabs (arrow keys move between tabs; switching pauses the video)
+  const tabs = [...document.querySelectorAll('#animatic .vtab')];
+  const pickTab = t => {
+    tabs.forEach(x => {
+      const on = x === t, panel = document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; panel.hidden = !on;
+      if (!on) panel.querySelectorAll('video').forEach(v => v.pause());
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pickTab(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; pickTab(n); n.focus();
+    });
+  });
 
   // Only one video plays at a time
   const vids = document.querySelectorAll('video');
