@@ -4,6 +4,7 @@ import '@fontsource/space-grotesk/700.css';
 import type React from 'react';
 import {AbsoluteFill, Easing, interpolate, Sequence, spring, Track, useCurrentFrame, useVideoConfig} from 'remotion';
 import {FeedUI} from '../shared/FeedUI';
+import {type Cue, SfxTrack, shotCues} from '../shared/Sfx';
 import {Court} from './Court';
 import {Player} from './Player';
 
@@ -38,6 +39,34 @@ const TIMED = SEGS.reduce<(Seg & {from: number; dur: number})[]>((acc, s) => {
 const END_CARD = 60;
 export const HOOPS_DURATION = TIMED[TIMED.length - 1].from + TIMED[TIMED.length - 1].dur + END_CARD;
 const seg = (name: string) => TIMED.find((t) => t.name === name)!;
+
+const SFX: Cue[] = (() => {
+  const b3 = seg('Body 3');
+  const b4 = seg('Body 4');
+  const b6 = seg('Body 6');
+  const b7 = seg('Body 7');
+  const b8 = seg('Body 8a');
+  const b9b = seg('Body 9b');
+  const cta = seg('CTA');
+  return [
+    ...shotCues(b3.from + 4, false),
+    ...shotCues(b3.from + 60, false),
+    ...shotCues(b4.from + 10, false, 1, true),
+    {at: b4.from + 100, sound: 'pop'},
+    {at: b6.from + 8, sound: 'click'},
+    {at: b7.from + 2, sound: 'rec'},
+    ...shotCues(b7.from + 8, true),
+    {at: b8.from, sound: 'whoosh'},
+    ...shotCues(b8.from, true, 0.42),
+    {at: b8.from + 110, sound: 'ding', volume: 0.8},
+    {at: seg('Body 8b').from + 60, sound: 'tick'},
+    {at: b9b.from, sound: 'whoosh'},
+    ...shotCues(b9b.from + 4, true, 0.8),
+    {at: b9b.from + 44, sound: 'ding', volume: 0.8},
+    ...shotCues(cta.from + 20, true),
+    {at: cta.from + cta.dur, sound: 'pop'},
+  ];
+})();
 
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -247,6 +276,9 @@ export const HoopsAnimatic: React.FC = () => {
             <Caption say={t.say} />
           </Sequence>
         ))}
+      </Track>
+      <Track name="Sound effects">
+        <SfxTrack cues={SFX} />
       </Track>
       <Track name="Feed UI">
         <Sequence name="Feed overlay">
