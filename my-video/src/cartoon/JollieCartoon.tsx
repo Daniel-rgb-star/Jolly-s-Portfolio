@@ -184,12 +184,12 @@ const Sparkle: React.FC<{x: number; y: number; delay: number}> = ({x, y, delay})
 };
 
 /* ---------- Captions: the script, word for word ---------- */
-const Caption: React.FC<{say: string; en: string}> = ({say, en}) => {
+const Caption: React.FC<{say: string; en: string; pad?: string}> = ({say, en, pad = '0 80px 170px'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const p = spring({frame, fps, config: {damping: 200}, durationInFrames: 10});
   return (
-    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', padding: '0 80px 170px'}}>
+    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', padding: pad}}>
       <div style={{opacity: p, transform: `translateY(${(1 - p) * 24}px)`, textAlign: 'center'}}>
         <p
           style={{
@@ -228,7 +228,7 @@ const Caption: React.FC<{say: string; en: string}> = ({say, en}) => {
 };
 
 /* ---------- The video ---------- */
-export const JollieCartoon: React.FC = () => {
+export const JollieCartoon: React.FC<{captionPad?: string}> = ({captionPad}) => {
   const frame = useCurrentFrame();
   const hand = handAt(frame);
   const talking = inRange(frame, TALK);
@@ -274,43 +274,50 @@ export const JollieCartoon: React.FC = () => {
 
       <Track name="Captions">
         <Sequence name="Hook" from={55} durationInFrames={50}>
-          <Caption say="Yun na yun ganun lang" en="Thats it" />
+          <Caption pad={captionPad}
+ say="Yun na yun ganun lang" en="Thats it" />
         </Sequence>
         <Sequence name="Body 1" from={108} durationInFrames={162}>
-          <Caption
+          <Caption pad={captionPad}
             say="Ito yung ginagamit kung collagen stick galing kay Jollie syempri galing korea"
             en="This is the collagen stick I’ve been using from Jollie. Of course, it’s made in Korea."
           />
         </Sequence>
         <Sequence name="Body 2a" from={272} durationInFrames={66}>
-          <Caption say="Maganda talaga to sa skin." en="It really works well on the skin." />
+          <Caption pad={captionPad}
+ say="Maganda talaga to sa skin." en="It really works well on the skin." />
         </Sequence>
         <Sequence name="Body 2b" from={338} durationInFrames={82}>
-          <Caption say="Mala pang korean ang kinis yyeeee" en="It gives that smooth, Korean kind of glow." />
+          <Caption pad={captionPad}
+ say="Mala pang korean ang kinis yyeeee" en="It gives that smooth, Korean kind of glow." />
         </Sequence>
         <Sequence name="Body 3" from={472} durationInFrames={128}>
-          <Caption
+          <Caption pad={captionPad}
             say="ang kagandahan dito is may 2000mg collagen, glutathione, probiotics (skin care ingredient)"
             en="What I like about this is it has 2,000 mg of collagen, glutathione, and probiotics actual skincare ingredients."
           />
         </Sequence>
         <Sequence name="Body 4a" from={616} durationInFrames={80}>
-          <Caption say="Ang gusto ko dito, open mo lang, kainin mo na." en="The best part? You just open it and eat it." />
+          <Caption pad={captionPad}
+ say="Ang gusto ko dito, open mo lang, kainin mo na." en="The best part? You just open it and eat it." />
         </Sequence>
         <Sequence name="Body 4b" from={696} durationInFrames={52}>
-          <Caption say="No mixing, no preparation." en="No mixing, no preparation." />
+          <Caption pad={captionPad}
+ say="No mixing, no preparation." en="No mixing, no preparation." />
         </Sequence>
         <Sequence name="Body 4c" from={748} durationInFrames={62}>
-          <Caption say="Pwede mo pa siyang dalhin kahit saan." en="You can even bring it anywhere." />
+          <Caption pad={captionPad}
+ say="Pwede mo pa siyang dalhin kahit saan." en="You can even bring it anywhere." />
         </Sequence>
         <Sequence name="Body 5" from={810} durationInFrames={180}>
-          <Caption
+          <Caption pad={captionPad}
             say="ikatlung box kuna to hindi lang peach ang flavor may manga at strawberry this sila check mo jan sa baba"
             en="This is already my third box. It’s not just peach they also have mango and strawberry. You can check them below."
           />
         </Sequence>
         <Sequence name="CTA" from={992} durationInFrames={73}>
-          <Caption say="Try muna langga" en="Just try it first." />
+          <Caption pad={captionPad}
+ say="Try muna langga" en="Just try it first." />
         </Sequence>
       </Track>
     </AbsoluteFill>
