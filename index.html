@@ -113,6 +113,11 @@
   .mini-script small{font-size:13px;color:var(--ink-faint)}
   .judge{font-size:14px;color:var(--ink-dim);border-left:2px solid var(--accent);padding-left:12px}
   .judge b{color:var(--ink)}
+  .next-step{display:grid;gap:6px;font-size:14px;color:var(--ink-dim);border-left:2px solid var(--line);padding-left:12px}
+  .next-step b{color:var(--ink)}
+  .hero-offer{margin-top:14px;font-size:14.5px;color:var(--ink-dim)}
+  .hero-offer a{color:var(--accent);font-weight:600;text-decoration:none}
+  .hero-offer a:hover{text-decoration:underline}
   .beliefs{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .beliefs li{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);font-size:14.5px;color:var(--ink-dim)}
   .beliefs b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
@@ -328,6 +333,7 @@
   .name span{background:linear-gradient(100deg,var(--accent) 40%,#FFD2A8 50%,var(--accent) 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s linear 1.2s infinite}
   /* rotating word */
   .rotator{display:inline-block;color:var(--accent);font-weight:600;white-space:nowrap;transition:opacity .3s ease,transform .3s ease}
+  .rotator[hidden]{display:none}
   .rotator.out{opacity:0;transform:translateY(-8px)}
   .rotator.pre{opacity:0;transform:translateY(8px);transition:none}
   /* motion: cursor spotlight on cards */
@@ -391,6 +397,7 @@
           <a href="#featured" class="btn primary">See the work →</a>
           <button class="btn" type="button" data-copy="tjollydaniel@gmail.com">Copy my email</button>
         </div>
+        <p class="hero-offer">Have a product? <a href="mailto:tjollydaniel@gmail.com?subject=Three%20free%20hooks">Send me the link</a> and I’ll reply with three free hooks.</p>
       </div>
       <div class="portrait">
         <div class="ring"></div>
@@ -419,6 +426,7 @@
             <small>Collagen jelly stick · Meta ad brief</small>
             <p>People don't quit collagen because it fails. They quit because the powder is a chore.</p>
             <div class="mini-facts"><span><b>Solution aware</b>Awareness</span><span><b>~40 sec</b>UGC script</span><span><b>240 ads</b>Researched</span></div>
+            <div class="next-step"><span><b>If it wins:</b> keep the opening and test new bodies: taste first against no mixing.</span><span><b>If it loses:</b> keep the body and swap the opening for the “most collagen dies in the cabinet” angle from the statics.</span></div>
           </div>
           <div class="mini-foot"><button type="button" class="btn primary small" data-case="jollie">Read the full case study →</button></div>
         </article>
@@ -430,6 +438,7 @@
             <small>AI basketball coach app · Two Meta ads</small>
             <p>Players don't lack effort. They repeat mistakes nobody points out.</p>
             <div class="mini-facts"><span><b>Problem aware</b>Awareness</span><span><b>2 scripts</b>40 and 45 sec</span><span><b>6 hooks</b>To test</span></div>
+            <div class="next-step"><span><b>If it wins:</b> keep the hook and cut a shorter version of the body for more placements.</span><span><b>If it loses:</b> if people don’t stop, test the next hook on the same body. If they stop but leave, the body is the problem, so show the app sooner.</span></div>
           </div>
           <div class="mini-foot"><button type="button" class="btn primary small" data-case="hoops">Read the full case study →</button></div>
         </article>
@@ -449,6 +458,7 @@
           <p>Two top of funnel, problem aware concepts: postpartum breakouts, and dull, tired looking skin. Full hooks, scripts and visual direction.</p>
           <p class="insight">Topical skincare fixed the surface. It didn't bring back the glow other people used to notice. Name that gap before the product shows up.</p>
           <p class="judge"><b>How I'd judge it:</b> top of funnel, so the first job is the stop. Hook rate first, then hold rate past the opening, then CTR.</p>
+          <div class="next-step"><span><b>If it wins:</b> run the same hook for the other avatar to see which pain is bigger.</span><span><b>If it loses:</b> if people stop but leave before the product, it arrives too late, so bring it in earlier.</span></div>
           <div class="links"><button type="button" class="more" data-case="purest">Read the full case study →</button></div>
         </article>
         <article class="case reveal">
@@ -456,6 +466,7 @@
           <p>A song ad for Ben, 35: an office dad who lost his drive and keeps landing in the same place. Hooks, lyrics, a month by month arc, CTA and editor notes.</p>
           <p class="insight">"Where did that guy go?" lands harder than "boost your testosterone." Name the private loop first.</p>
           <p class="judge"><b>How I'd judge it:</b> a song ad lives or dies on watch time. Hold rate to the chorus first, then CTR.</p>
+          <div class="next-step"><span><b>If it wins:</b> cut 15 second versions around the chorus for more placements.</span><span><b>If it loses:</b> if people drop before the chorus, open on “Where did that guy go?” instead of the setup.</span></div>
           <div class="links"><button type="button" class="more" data-case="marsmen">Read the full case study →</button></div>
         </article>
       </div>
@@ -529,13 +540,12 @@
       <div class="sec-head reveal">
         <span class="label">Where I learned</span>
         <h2>What shaped how I work</h2>
-        <p>The books I've read and the people I learn from.</p>
+        <p>Two books and three people I keep going back to.</p>
       </div>
       <div class="shaped">
         <div class="books">
           <div class="book reveal"><img src="book-breakthrough-advertising.jpg" alt="Breakthrough Advertising cover"><div><h4>Breakthrough Advertising</h4><p>Eugene M. Schwartz. A copywriting classic on mass desire and market awareness.</p></div></div>
           <div class="book reveal"><div class="cover-cash" role="img" aria-label="Cashvertising cover"><small>Drew Eric Whitman</small><b>CASH<br>VERTI<br>SING</b><i>$</i></div><div><h4>Cashvertising</h4><p>Drew Eric Whitman. The psychology behind why people buy, and how to write ads that tap into it.</p></div></div>
-          <div class="book reveal"><img src="book-think-and-grow-rich.jpg" alt="Think and Grow Rich cover"><div><h4>Think and Grow Rich</h4><p>Napoleon Hill. A classic on mindset, definite goals and persistence.</p></div></div>
         </div>
         <div>
           <div class="people">
