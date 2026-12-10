@@ -1,0 +1,7 @@
+# Files the website should not publish
+exclude:
+  - CLAUDE.md
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
+  - vendor
